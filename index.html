@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f7fa">
+<meta name="description" content="小艺输入法 5.0 皮肤按键字图制作工具。导入字体，校准主文本和辅助文本，按命名规范导出透明 PNG。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235c49bf'/%3E%3Cpath d='m8 14 12-6 12 6-12 6zM8 20l12 6 12-6M8 26l12 6 12-6' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>字键工坊 · 小艺输入法字图工作台</title><style>:root{--ink:#202331;--muted:#666b7c;--line:#e3e4ec;--accent:#6251c4;--accent-ink:#5040aa;--soft:#f1eeff;--mono:"Cascadia Code",Consolas,"SFMono-Regular",monospace;--ui:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-family:var(--ui);color:var(--ink);background:#f7f7fa;font-synthesis:weight}*{box-sizing:border-box}body{margin:0;min-width:300px;font-size:14px;line-height:1.5}button,input,select{font:inherit;color:inherit}button,select,input[type=color],input[type=checkbox],input[type=range]{cursor:pointer}button{border:0;background:none}button:disabled,input:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #9e8df3;outline-offset:2px}button{transition:background .15s,color .15s,box-shadow .15s}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;vertical-align:-2px;margin:0}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.svg-bank{position:absolute;width:0;height:0;overflow:hidden}h1,h2,h3,p{margin:0}h2,h3{font-weight:650}button svg{pointer-events:none}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}.topbar{background:#fff;border-bottom:1px solid var(--line)}.topwrap,.shell{max-width:1620px;margin:auto;padding-inline:clamp(16px,3vw,50px)}.topwrap{height:67px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px}.logomark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#5b49b6;box-shadow:inset 0 0 0 1px #ffffff21;color:white}.logomark svg{width:25px;height:25px;stroke-width:2}.brand b{display:block;font-size:17px;letter-spacing:1.8px;line-height:1.35}.brand small{display:block;font:700 8px/1.4 var(--mono);letter-spacing:1.3px;color:#66647e}.brand-divider{width:1px;height:23px;background:var(--line)}.topcontext{font-size:12px;color:var(--muted)}.topactions{margin-left:auto;display:flex;align-items:center;gap:18px}.local-badge,.live-pill{font-size:11px;display:inline-flex;align-items:center;gap:6px}.local-badge{color:#496359}.local-badge i,.live-pill i,.stage-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#52947b}.btn{background:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;border-radius:8px;border:1px solid #dcdde6;padding:8px 15px;font-weight:600;white-space:nowrap;font-size:13px}.btn:hover:not(:disabled){background:#f5f4f9;border-color:#c8c5d9}.btn.primary{color:white;background:var(--accent);border-color:var(--accent);box-shadow:0 2px 4px #45388122}.btn.primary:hover:not(:disabled){background:#5040ad;border-color:#5040ad}.btn.quiet{border-color:transparent;color:#545767;font-weight:500;min-height:33px;padding:4px 0 4px 8px}.btn.quiet svg{width:16px}.btn.small{min-height:33px;padding:5px 10px;font-size:12px}.btn.small svg{width:14px;height:14px}.textbtn{color:var(--accent-ink);padding:3px 0;font-size:12px;font-weight:600}.textbtn:hover{text-decoration:underline}.hero{padding:31px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow,.tinycap,.stage-kicker,.stage-code,.unit,.dimension{font-family:var(--mono)}.eyebrow{color:var(--accent-ink);font-weight:650;letter-spacing:1.7px;font-size:10px;display:flex;align-items:center;gap:8px}.dash{width:18px;height:2px;background:#8777d5}.edition{color:#858092;letter-spacing:1px}.hero h1{font-size:clamp(26px,2.5vw,37px);line-height:1.3;letter-spacing:-1.5px;margin:6px 0 4px;font-weight:700}.hero p{color:var(--muted);font-size:13px}.hero-actions{display:flex;gap:10px}.workbench{display:grid;grid-template-columns:clamp(163px,14vw,212px) minmax(0,1fr) clamp(259px,21vw,314px);gap:16px;align-items:start}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 5px #23213404;overflow:hidden}.cardhead{min-height:53px;padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ececf1}.cardhead h2{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}.cardhead h2 svg{color:#66647d;width:17px;height:17px}.count{background:#f1f1f6;color:#666778;border-radius:5px;font:600 11px var(--mono);padding:4px 7px}.nav-groups{padding:3px 10px 13px}.nav-section{margin-top:17px}.nav-label{padding:0 8px 6px;display:flex;align-items:center;justify-content:space-between;color:#666978;font-size:11px;font-weight:650;letter-spacing:.5px}.nav-label span:last-child{font:10px var(--mono);letter-spacing:.8px;color:#878b99}.nav-item{min-height:31px;width:100%;display:flex;align-items:center;justify-content:space-between;border-radius:6px;padding:4px 9px 4px 14px;text-align:left;font-size:12px;margin:1px 0;color:#4a4d5b;border-left:2px solid transparent}.nav-item:hover{background:#f6f6f9}.nav-item[aria-current=true]{color:var(--accent-ink);background:var(--soft);border-left-color:#7664d5;font-weight:650}.nav-item .num{font:11px var(--mono);color:#898b97}.nav-item[aria-current=true] .num{color:var(--accent-ink)}.library-foot{border-top:1px solid var(--line);color:#767987;display:flex;gap:7px;align-items:center;padding:12px 15px;font-size:10px}.library-foot svg{width:13px;height:13px}.mobile-groups{display:none}.center-pane{display:grid;gap:16px;min-width:0}.live-pill{color:#4e7160;background:#f0f7f3;border:1px solid #ddece4;padding:2px 7px;border-radius:20px;font-size:10px}.stage{--key-bg:#f0f0f6;--key-edge:#c7c6d4;--selected-key:#e3ddff;--ghost-bg:#313443;--ghost-text:#a1a1b6;position:relative;isolation:isolate;overflow:hidden;margin:13px 13px 0;border-radius:10px;background-color:#242635;background-image:radial-gradient(ellipse at 80% 8%,#55507335,transparent 60%),radial-gradient(#a8a1c02c .75px,transparent .9px);background-size:auto,12px 12px;padding:18px clamp(12px,1.8vw,29px) 13px;color:white}.stage.dark-keys{--key-bg:#363944;--key-edge:#21232b;--selected-key:#4a455f;--ghost-bg:#2a2d39}.stage-meta,.stage-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}.stage-kicker{font-size:9px;letter-spacing:1.8px;color:#b6b1ca}.stage-meta h3{font-size:clamp(16px,1.4vw,21px);letter-spacing:.2px;margin-top:1px}.stage-code{align-self:flex-start;font-size:10px;letter-spacing:.6px;border:1px solid #ffffff36;color:#ccc9db;border-radius:5px;padding:2px 7px}.keyboard{position:relative;container-type:inline-size;margin:18px 0 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px}.keyrow{display:flex;justify-content:center;gap:clamp(3px,.72cqw,6px)}.key,.ghost{border-radius:clamp(4px,.95cqw,8px);display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden}.key{background:var(--key-bg);border:1px solid #ffffff72;box-shadow:0 2px 0 var(--key-edge);padding:0;flex:0 0 auto;width:9.25cqw;height:clamp(48px,11.2cqw,73px);position:relative}.key canvas{height:100%;width:100%;object-fit:contain;pointer-events:none}.key:hover{filter:brightness(1.06)}.key[aria-pressed=true]{background:var(--selected-key);border:1px solid #b5a5ff;box-shadow:0 0 0 2px #a48df3,0 2px 0 #9481ce}.ghost{pointer-events:none;background:var(--ghost-bg);border:1px solid #ffffff19;color:var(--ghost-text);font-size:12px}.ghost svg{width:clamp(12px,2.8cqw,20px);height:18px}.ghost.side{width:12.1cqw}.keyboard.g14 .key{width:17cqw;height:clamp(44px,10cqw,68px)}.keyboard.g14 .key.narrow{width:12cqw}.keyboard.g9 .key{width:clamp(55px,21cqw,136px);height:clamp(43px,10.1cqw,66px)}.keyboard.g9.has-zero .key{height:clamp(37px,8.6cqw,58px)}.keyboard.misc .key{width:clamp(45px,17cqw,111px);height:clamp(48px,12cqw,78px)}.empty-key{position:absolute;color:#666374;font-size:10px;line-height:1.2}.stage-bottom{color:#c1bfd0;font-size:10px;justify-content:flex-start;gap:7px}.stage-dot{background:#b8a3ff;border-radius:2px}.stage-rule{flex:1;height:1px;background:#ffffff24}.stage-bottom span:last-child{font-family:var(--mono);font-size:10px}.preview-foot{min-height:39px;display:flex;padding:5px 17px;gap:12px;align-items:center;justify-content:space-between;font-size:11px;color:#737687}.preview-foot span,.page-foot span{display:flex;align-items:center;gap:5px}.preview-foot svg{width:14px;height:14px}.preview-foot .textbtn{font-weight:500;font-size:11px}.guide-toggle{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:5px}.guide-toggle input{width:13px;height:13px}.proof-body{display:grid;grid-template-columns:minmax(122px,.8fr) minmax(0,1.35fr);gap:clamp(12px,1.5vw,24px);padding:16px}.proof-wrap{min-width:0}.proof-bed{position:relative;min-height:167px;height:100%;max-height:198px;display:grid;place-items:center;border:1px solid #e4e4ec;border-radius:8px;background-color:#fbfbfd;background-image:conic-gradient(#edeef3 25%,transparent 0 50%,#edeef3 0 75%,transparent 0);background-size:16px 16px;overflow:hidden;padding:7px;margin-bottom:3px}.proof-paper{width:min(100%,calc(var(--ratio,.625) * 142px));aspect-ratio:var(--ratio,.625);position:relative;outline:1px dashed #a694d9}.proof-paper canvas{width:100%;height:100%;display:block;touch-action:none;cursor:move}.guide-x,.guide-y{pointer-events:none;position:absolute;display:none}.guides .guide-x,.guides .guide-y{display:block}.guide-x{left:0;right:0;top:50%;border-top:1px dashed #9179d372}.guide-y{top:0;bottom:0;left:50%;border-left:1px dashed #9179d372}.dimension{color:#747586;font-size:10px;text-align:center;letter-spacing:.2px;margin-top:4px;white-space:nowrap}.tinycap{font-size:9px;color:#868897;font-weight:600;letter-spacing:1.25px}.proof-detail{min-width:0}.proof-detail h3{font-size:19px;line-height:1.3;margin:2px 0 8px}.layers-list{display:grid;gap:3px}.layerfile{color:#65697a;background:#f6f6fa;border:1px solid transparent;border-radius:5px;padding:4px 7px;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 5px;width:100%;min-width:0}.layerfile.active{background:#f4f1ff;border-color:#e6defc;color:#6353a3}.layerfile b{font-size:10px;font-weight:600}.layerfile code{font:10px/1.4 var(--mono);overflow-wrap:anywhere}.info-line{color:var(--muted);font-size:11px;margin:7px 0;line-height:1.5}.info-line.warn,.warn{color:#995323}.cardnote{border-top:1px solid #ededf3;padding:8px 16px;background:#fbfbfd;font-size:11px;color:#74778a}.controls{padding:14px 16px 15px}.controls+.controls{border-top:1px solid var(--line)}.section-title,.labelline{display:flex;align-items:center;justify-content:space-between;gap:6px}.section-title{margin-bottom:10px}.section-title h3,.help-content h3{font-size:13px}.section-title>span,.field label small{color:#7d8190;font-size:10px;font-weight:400}.dropzone{width:100%;min-height:62px;border:1px dashed #bcb2de;background:#f8f6ff;border-radius:8px;display:flex;align-items:center;padding:8px 10px;gap:9px;text-align:left;color:var(--accent-ink)}.dropzone:hover,.dropzone.dragover{background:#eee9ff;border-color:var(--accent)}.font-icon{font-family:Georgia,serif;letter-spacing:-2px;font-size:27px;line-height:1}.drop-copy{min-width:0;flex:1}.drop-copy b,.drop-copy small{display:block}.drop-copy b{font-size:12px}.drop-copy small{color:#79748d;font-size:10px;margin-top:1px}.dropzone>svg{width:16px;height:16px}.font-current{display:flex;align-items:center;gap:9px;margin-top:9px}.font-current label{white-space:nowrap;color:var(--muted);font-size:11px}.font-current select,.map-select select,.mobile-groups select{min-width:0;flex:1;width:0}select{background:#fff;border:1px solid #dedfe8;border-radius:5px;padding:4px 5px;font-size:12px}.font-status{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.font-status:not(:empty){margin-top:5px}.font-status.error,.error{color:#aa3c38}.scope{font-size:10px;background:#f6f6fa;border:1px solid #e6e6ed;color:#565968}.segment{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#ededf3;border-radius:7px;gap:3px}.segment button{padding:5px 3px;border-radius:5px;font-size:12px;color:#676978}.segment button[aria-pressed=true]{background:white;color:var(--accent-ink);box-shadow:0 1px 4px #302c4d1a;font-weight:650}.field{margin-top:12px}.field>label,.labelline>label{font-size:12px;font-weight:600}.field>label{display:flex;align-items:center;gap:6px;margin-bottom:4px}.field>input[type=text],.map-select select,table input{width:100%;border:1px solid #dedfe8;border-radius:6px;padding:5px 9px;background:#fff;line-height:1.4;min-height:31px}.unit{font-size:9px;letter-spacing:1px;color:#898b99}.colorline{display:flex;align-items:center;gap:7px;margin-top:4px}.color-chip{position:relative;flex:none;border-radius:5px;border:1px solid #0002;width:24px;height:24px;overflow:hidden}.color-chip input{position:absolute;inset:-8px;width:40px;height:40px;opacity:0}.color-chip:focus-within{outline:2px solid var(--accent)}#colorHex{height:28px;min-width:0;width:78px;border:1px solid #dedfe8;border-radius:5px;font:12px var(--mono);padding:4px 6px}.swatches{display:flex;gap:5px;margin-left:auto}.swatch{width:17px;height:17px;border-radius:50%;border:1px solid #0002;padding:0;box-shadow:0 0 0 1px #fff}.swatch:hover{outline:2px solid #c9c2e6}.num-unit{display:flex;align-items:center;border:1px solid #dedfe8;border-radius:5px;gap:2px;padding-right:6px;font:10px var(--mono);color:#77798a}.num-unit input{border:0;background:none;width:48px;text-align:center;font:12px var(--mono);color:var(--ink);padding:4px 0 4px 5px}.field input[type=range]{appearance:none;width:100%;height:4px;display:block;margin:10px 0 6px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--fill),#e8e7ef var(--fill))}.field input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 1px #9c91d3}.field input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 1px #9c91d3}.aligns{display:flex;padding:2px;gap:1px;background:#f0f0f5;border-radius:5px}.aligns button{width:28px;height:23px;display:grid;place-items:center;border-radius:3px;color:#717588}.aligns svg{width:15px;height:15px}.aligns button[aria-pressed=true]{color:var(--accent-ink);background:white;box-shadow:0 1px 2px #0001}.offsets{display:flex;gap:7px;margin-top:5px}.offsets label{font:11px var(--mono);display:flex;align-items:center;flex:1;min-width:0;border:1px solid #dedfe8;border-radius:6px;padding:3px 5px 3px 8px;color:#7b7e8e}.offsets input{border:0;min-width:0;width:100%;text-align:right;font:12px var(--mono);color:var(--ink)}.resetbtn{display:flex;align-items:center;gap:5px;margin-top:13px;color:#717487;font-size:10px;font-weight:500}.resetbtn svg{width:13px;height:13px}.page-foot{display:flex;justify-content:space-between;gap:15px;color:#777a89;font-size:11px;margin:17px 0 24px}.page-foot svg{width:13px;height:13px}.muted{color:var(--muted);font-size:12px}
+/* Dialogs keep their actions in view, even on a short mobile viewport. */
+dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;border-radius:15px;width:min(580px,calc(100% - 24px));max-width:none;max-height:min(86vh,800px);max-height:min(86dvh,800px);box-shadow:0 20px 80px #1e193b38}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#211f35a1}.dialog-head,.dialog-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 21px}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{font-size:22px;letter-spacing:-.5px;margin-top:3px}.dialog-head .eyebrow{font-size:9px}.iconbtn{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:#6b6c7c}.iconbtn:hover{background:#f0f0f6}.dialog-scroll{min-height:0;overflow:auto;padding:16px 21px}.dialog-intro,.help-content p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:14px}.dialog-actions{border-top:1px solid var(--line);justify-content:flex-end;background:#fafafd}.dialog-actions .muted{margin-right:auto}fieldset{border:0;padding:0;margin:0;min-width:0}.quick-choices,.export-layers{display:flex;gap:10px;align-items:center}.quick-choices .textbtn{font-size:11px}.export-groups{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:17px}.exp-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;min-height:32px;padding:5px 8px;font-size:12px}.exp-item:has(input:checked){border-color:#c6bbf0;background:#f5f2ff}.exp-item small{margin-left:auto;color:#818395;font:10px var(--mono)}.export-layers{font-size:12px}.export-stats{border-radius:8px;background:#f4f3f9;padding:10px 12px;font-size:12px}.export-stats strong{color:var(--accent-ink);font-family:var(--mono);font-size:16px}.export-status:not(:empty){margin-top:10px}.export-status{font-size:12px;color:#626779}.issue-list{font-size:11px;overflow-wrap:anywhere}.issue-list details{margin-top:8px}.issue-list summary{cursor:pointer;color:#875324}.issue-list ul{padding-left:18px;max-height:135px;overflow:auto}.issue-list button{text-align:left;overflow-wrap:anywhere;color:var(--accent-ink);padding:3px}.dialog-scroll progress{width:100%;accent-color:var(--accent);height:8px}.map-select{display:flex;gap:9px;align-items:center;font-weight:600;font-size:12px;margin-bottom:10px}.map-select select{flex:0 1 220px;width:auto}.table-wrap{border:1px solid var(--line);border-radius:7px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}th,td{text-align:left;border-bottom:1px solid #ededf3;padding:5px 8px}th{background:#f3f3f8;color:#555b6c;font-size:11px}th:first-child{width:38%}tr:last-child td{border-bottom:0}td small{display:block;color:#808397;font-size:10px}td input{min-width:0;width:100%;font-family:var(--ui);font-size:12px}td.no-layer{color:#888b98}.help-content h3{margin:3px 0 4px}.help-content p{margin-bottom:12px}.preset-tools{background:#f6f5fa;border-radius:8px;padding:10px 12px}.preset-tools .btn{margin-right:5px}.toast{position:fixed;z-index:8;left:50%;bottom:18px;transform:translateX(-50%);background:#282638;color:#fff;border:1px solid #ffffff35;box-shadow:0 3px 12px #1e1a3a33;border-radius:8px;padding:9px 15px;max-width:calc(100vw - 25px);font-size:12px;overflow-wrap:anywhere;pointer-events:none}[hidden]{display:none!important}
+@media(min-width:1500px){.key{height:80px}.stage{padding-top:23px;padding-bottom:18px}.keyboard{margin:24px 0}.proof-bed{min-height:180px}.controls{padding:17px 20px}.field{margin-top:15px}.nav-item{min-height:34px}}
+@media(max-width:1150px){.workbench{grid-template-columns:144px minmax(0,1fr) 248px;gap:12px}.topwrap,.shell{padding-inline:18px}.cardhead,.controls{padding-inline:12px}.stage{margin:10px 9px 0;padding-inline:12px}.nav-groups{padding-inline:6px}.proof-body{grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);padding:12px;gap:12px}.font-current{gap:6px}.hero{padding:23px 0 19px}.hero h1{font-size:29px}}
+@media(max-width:950px){.workbench{grid-template-columns:minmax(0,1fr) 252px}.library{grid-column:1/-1;display:flex;align-items:center;padding:8px 12px}.library .cardhead{border:0;padding:0;min-height:0;gap:8px}.library .cardhead h2{font-size:13px}.library-foot,.nav-groups{display:none}.mobile-groups{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.mobile-groups select{width:176px;flex:auto;max-width:55vw}.hero{padding:19px 0}.stage{padding-top:15px}.hero p{font-size:12px}}
+@media(max-width:720px){.workbench{display:flex;flex-direction:column;gap:12px}.workbench>*{width:100%}.center-pane{gap:12px}.topwrap{height:57px}.topactions{gap:10px}.topcontext,.brand-divider{display:none}.topwrap,.shell{padding-inline:12px}.hero{align-items:flex-start;flex-wrap:wrap;gap:13px}.hero h1{font-size:27px}.hero-actions .btn{min-height:35px;font-size:12px;padding:6px 12px}.hero-actions{gap:7px}.cardhead{min-height:45px}.stage{margin:8px 8px 0;padding-inline:10px}.keyboard{margin:14px 0}.key{height:clamp(45px,13cqw,67px)}.proof-body{grid-template-columns:minmax(100px,.8fr) minmax(0,1.3fr)}.proof-bed{min-height:145px}.proof-paper{width:min(100%,calc(var(--ratio,.625) * 126px))}.controls{padding:13px 16px}.dialog-head,.dialog-scroll,.dialog-actions{padding:13px}.mobile-groups{font-size:0;gap:0}.export-layers{gap:7px}.section-title h3{font-size:12px}.stage-meta h3{font-size:16px}.brand b{font-size:15px}.topactions .btn{font-size:12px}.export-groups{column-gap:4px}.exp-item{font-size:11px}.colorline{justify-content:flex-start}.swatches{margin-left:4px}.font-current select{max-width:280px}.page-foot{flex-wrap:wrap;gap:6px}.local-badge{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.proof-options{display:flex;align-items:center;gap:11px}.proof-bed.dark-proof{background-color:#333542;background-image:conic-gradient(#3d3f4f 25%,transparent 0 50%,#3d3f4f 0 75%,transparent 0)}.map-note{font-size:11px;line-height:1.6;margin:0 0 9px;color:#777789}.proof-wrap{display:flex;flex-direction:column}.proof-bed{height:auto;flex:1;min-height:158px;margin-bottom:0}.dimension{flex:none;margin-top:5px}
+.mode-switch button { min-width: 64px; padding: 5px 8px; white-space: nowrap; }
+.mode-switch [data-mode="dark"][aria-pressed="true"] { background: #363944; color: #fff; }
+.editing-mode { color: var(--accent-ink); font-size: 12px; font-weight: 600; }
+</style>
+</head><body>
+<svg class="svg-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 32 32"><path d="m3.5 10 12.5-6 12.5 6L16 16zM3.5 16 16 22l12.5-6M3.5 22 16 28l12.5-6"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-4-3-9-1v14q5-2 9 1 4-3 9-1V5q-5-2-9 1Zm0 0v14"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+<symbol id="i-dots" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11m0-6h12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="i-shift" viewBox="0 0 24 24"><path d="m3 12 9-9 9 9h-5v8H8v-8z"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M9 5h12v14H9l-7-7zM11 9l6 6m0-6-6 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 7z"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8.3 8.3 0 1 1 .5 6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M4 4v16m4-12h12M8 12h7m-7 4h10"/></symbol>
+<symbol id="i-center" viewBox="0 0 24 24"><path d="M4 7h16M8 12h8M5 17h14"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M20 4v16M4 8h12m-7 4h7m-10 4h10"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</defs></svg>
+<header class="topbar"><div class="topwrap"><div class="brand"><span class="logomark"><svg><use href="#i-logo"/></svg></span><span><b>字键工坊</b><small>KEYTYPE STUDIO</small></span></div><span class="brand-divider"></span><span class="topcontext">皮肤设计工具</span><div class="topactions"><span class="local-badge"><i></i>本地处理</span><button id="helpOpen" class="btn quiet"><svg><use href="#i-book"/></svg>使用说明</button></div></div></header>
+<main class="shell"><section class="hero"><div><div class="eyebrow"><span class="dash"></span>GLYPH WORKSPACE <span class="edition">/ 5.0</span></div><h1>按键字图工作台</h1><p>为小艺输入法皮肤制作主文本与辅助文本，按规范导出透明字图。</p></div><div class="hero-actions"><button class="btn" id="mapOpen"><svg><use href="#i-grid"/></svg>键文对照</button><button class="btn primary" id="exportOpen"><svg><use href="#i-download"/></svg>批量导出</button></div></section>
+<div class="workbench">
+<nav class="card library" aria-labelledby="libTitle"><header class="cardhead"><h2 id="libTitle"><svg><use href="#i-dots"/></svg>资源目录</h2><span class="count" id="catalogCount"></span></header><label class="mobile-groups" for="mobileGroup">选择资源分组<select id="mobileGroup"></select></label><div id="navGroups" class="nav-groups"></div><div class="library-foot"><svg><use href="#i-file"/></svg><span>规范要求 · 常规态资源</span></div></nav>
+<div class="center-pane"><section class="card preview-card"><header class="cardhead"><h2><svg><use href="#i-board"/></svg>键盘预览</h2><div class="segment mode-switch" id="modeTabs" role="group" aria-label="编辑键盘模式">
+<button type="button" data-mode="base" aria-pressed="true">浅色模式</button>
+<button type="button" data-mode="dark" aria-pressed="false">深色模式</button></div></header>
+<div class="stage"><div class="stage-meta"><div><div class="stage-kicker">LAYOUT PREVIEW</div><h3 id="layoutTitle"></h3></div><span id="layoutCode" class="stage-code"></span></div><div id="keyboard" class="keyboard" aria-label="点击键位编辑"></div><div class="stage-bottom"><span class="stage-dot"></span>选中键位<span class="stage-rule"></span><span id="stageSpec"></span></div></div>
+<div class="preview-foot"><span><svg><use href="#i-pointer"/></svg>点击键位切换校样</span></div></section>
+<section class="card proof-card"><header class="cardhead"><h2><svg><use href="#i-cross"/></svg>单键校样</h2><div class="proof-options"><label class="guide-toggle"><input id="isolate" type="checkbox">仅看当前层</label><label class="guide-toggle"><input id="guides" type="checkbox" checked>参考线</label></div></header><div class="proof-body"><div class="proof-wrap"><div class="proof-bed" id="proofBed"><div class="proof-paper" id="proofPaper"><canvas id="proof" tabindex="0" aria-label="当前按键校样，拖动或使用方向键调整当前层的位置"></canvas><span class="guide-x"></span><span class="guide-y"></span></div></div><div class="dimension" id="proofSize"></div></div><div class="proof-detail"><div class="tinycap">SELECTED KEY</div><h3 id="keyName"></h3><div class="layers-list" id="layerFiles"></div><p class="info-line" id="proofStatus"></p><button id="singleExport" class="btn small"><svg><use href="#i-download"/></svg>导出当前层 PNG</button></div></div><div class="cardnote" id="dragHint"></div></section></div>
+<aside class="card inspector"><header class="cardhead"><h2><svg><use href="#i-sliders"/></svg>字图设置</h2><span class="editing-mode" id="editingMode">浅色模式</span></header><section class="controls fontbox"><div class="section-title"><h3>字库</h3><span>两种模式共用字库</span></div><button class="dropzone" id="fontPick"><span class="font-icon">Aa</span><span class="drop-copy"><b>导入字体文件</b><small>点选或拖入字体 / ZIP 包</small></span><svg><use href="#i-upload"/></svg></button><input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2,.zip" hidden multiple><div class="font-current"><label for="fontSelect">当前字体</label><select id="fontSelect"><option value="system">系统默认</option></select></div><p class="font-status" id="fontStatus" role="status"></p></section>
+<section class="controls stylebox"><div class="section-title"><h3>图层样式</h3><label class="sr-only" for="scope">样式作用范围</label><select id="scope" class="scope"><option value="group">作用于本组</option><option value="key">仅此键</option><option value="all">作用于所有组</option></select></div><div class="segment" id="roleTabs" aria-label="正在编辑的图层"><button data-role="main">主文本</button><button data-role="sub">辅助文本</button></div>
+<div class="field"><label for="legend">键面文字 <small>仅此键</small></label><input id="legend" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="留空则跳过本层"></div>
+<div class="field"><div class="labelline"><label for="colorHex">字体颜色</label><span class="unit">HEX</span></div><div class="colorline"><label class="color-chip" title="打开调色板"><input id="colorPick" type="color" aria-label="打开字体颜色选择器"></label><input id="colorHex" type="text" maxlength="7" spellcheck="false" aria-label="字体颜色十六进制值"><div id="swatches" class="swatches"></div></div></div>
+<div class="field"><div class="labelline"><label for="fontSize">字号</label><span class="num-unit"><input type="number" min="4" max="256" step="1" id="fontSize"><span>px</span></span></div><input id="sizeRange" type="range" min="4" max="256" step="1" aria-label="字号滑块"></div>
+<div class="field"><div class="labelline"><label>水平对齐</label><div id="alignButtons" class="aligns"><button data-align="left" aria-label="左对齐" title="左对齐"><svg><use href="#i-left"/></svg></button><button data-align="center" aria-label="居中对齐" title="居中对齐"><svg><use href="#i-center"/></svg></button><button data-align="right" aria-label="右对齐" title="右对齐"><svg><use href="#i-right"/></svg></button></div></div></div><div class="field"><div class="labelline"><label>位置偏移</label><span class="unit">PX</span></div><div class="offsets"><label><span>X</span><input id="offsetX" type="number" min="-512" max="512" step="1" aria-label="水平位置偏移 X"></label><label><span>Y</span><input id="offsetY" type="number" min="-512" max="512" step="1" aria-label="垂直位置偏移 Y"></label></div></div><button class="textbtn resetbtn" id="resetStyle"><svg><use href="#i-reset"/></svg>还原当前范围的图层样式</button></section></aside>
+</div><footer class="page-foot"><span><svg><use href="#i-lock"/></svg>字体不离开浏览器</span><span>刷新后恢复默认设置</span></footer></main>
+<dialog id="exportDialog" aria-labelledby="exportTitle"><div class="dialog-head"><div><div class="eyebrow">EXPORT ASSETS</div><h2 id="exportTitle">批量导出字图</h2></div><button class="iconbtn" data-close aria-label="关闭导出窗口"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">所选图层同时导出两套透明 PNG。浅色字图放在 <code>base/</code>，深色字图放在 <code>dark/</code>，两个目录使用相同的资源命名。</p><fieldset id="exportSettings"><legend class="sr-only">导出范围</legend><div class="section-title"><h3>选择分组</h3><div class="quick-choices"><button type="button" class="textbtn" data-pick="current">本组</button><button type="button" class="textbtn" data-pick="core">常用七组</button><button type="button" class="textbtn" data-pick="all">全选</button></div></div><div class="export-groups" id="exportGroups"></div><div class="section-title"><h3>导出图层</h3><div class="export-layers"><label><input type="checkbox" id="expMain" checked> 主文本</label><label><input type="checkbox" id="expSub" checked> 辅助文本</label></div></div></fieldset><div class="export-stats" id="exportStats" aria-live="polite"></div><div id="exportIssues" class="issue-list"></div><p class="export-status" id="exportStatus" role="status"></p><progress id="exportProgress" value="0" max="1" hidden></progress></div><div class="dialog-actions"><button class="btn" data-close>关闭</button><button class="btn primary" id="exportGo"><svg><use href="#i-download"/></svg><span>下载 ZIP</span></button></div></dialog>
+<dialog id="mapDialog" aria-labelledby="mapTitle"><div class="dialog-head"><div><div class="eyebrow">KEY MAPPING</div><h2 id="mapTitle">键文对照</h2></div><button class="iconbtn" data-close aria-label="关闭键文对照"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">只改图片上显示的文字，不改文件名。空白图层不导出；「—」表示规范没有这一层。</p><label class="map-select">资源分组<select id="mapGroup"></select></label><p class="map-note" id="mapNote"></p><div class="table-wrap"><table><thead><tr><th>表内换肤项</th><th>主文本</th><th>辅助文本</th></tr></thead><tbody id="mapRows"></tbody></table></div></div><div class="dialog-actions"><span class="muted">可从表格粘贴主、辅两列 · 修改即生效</span><button class="btn primary" data-close>完成</button></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><div class="eyebrow">STUDIO NOTES</div><h2 id="helpTitle">工作台使用说明</h2></div><button class="iconbtn" data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll help-content"><h3>01　选模式与字库</h3><p>在键盘预览上方选择浅色或深色模式。键文、颜色、字号、对齐和偏移按模式独立编辑。切换时会保留所选键位和图层。</p><p>两种模式共用已导入的 TTF、OTF、WOFF、WOFF2 或 ZIP 字库。深色模式默认跟随浅色字体，也可在「当前字体」里另选。刷新后需重新导入字体。</p><h3>02　排主字和辅助字</h3><p>点击预览键帽或文件名选层。「键面文字」只改一个键；字号、颜色、对齐和偏移默认改本组同类图层，也可切换为「仅此键」或「所有组」。范围内修改的属性会覆盖该属性原来的单键微调。</p><p>拖动校样或用方向键微调当前层，Shift + 方向键移动 10 px。X 向右、Y 向下。预览键帽、参考线和棋盘底纹不会导出。</p><h3>03　核对并导出</h3><p>文件名、最大分辨率、大小上限逐项取自《资源文件命名规范.xlsx》的「规范要求」表。PNG 按表中最大画布输出；每张单独检查边界和大小。这里只生成常规态文字资源，不生成完整皮肤安装包。</p><p>表中没有逐键规定所有实显文字；26 键和 9 键字母参考设计示意；14 键辅助字、笔画等是可编辑预设，不是规范强制值。九键笔画的 8、9 键默认使用半角冒号和分号。键文对照支持从表格粘贴两列。</p><div class="preset-tools"><h3>备份我的设置</h3><p>保存一份方案 JSON 即可备份两种模式的键文、字号、颜色、对齐和位置。旧版单模式方案会载入浅色模式。自定义字体需单独导入。</p><div><button class="btn small" id="savePreset">保存方案 JSON</button><button class="btn small" id="loadPreset">载入方案 JSON</button><input id="presetInput" hidden type="file" accept=".json"></div></div></div><div class="dialog-actions"><button class="btn primary" data-close>开始制作</button></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div><noscript>请启用 JavaScript 以使用字体预览和 PNG 导出。</noscript>
+<script type="application/json" id="assetCatalog">[
+  ["26-upper","q","main","q","26key_q_normal_title_image",140,224,500,61,"Q"],
+  ["26-upper","q","sub","q","26key_q_normal_sub_title_image",140,224,500,62,"1"],
+  ["26-upper","w","main","w","26key_w_normal_title_image",140,224,500,67,"W"],
+  ["26-upper","w","sub","w","26key_w_normal_sub_title_image",140,224,500,68,"2"],
+  ["26-upper","e","main","e","26key_e_normal_title_image",140,224,500,73,"E"],
+  ["26-upper","e","sub","e","26key_e_normal_sub_title_image",140,224,500,74,"3"],
+  ["26-upper","r","main","r","26key_r_normal_title_image",140,224,500,79,"R"],
+  ["26-upper","r","sub","r","26key_r_normal_sub_title_image",140,224,500,80,"4"],
+  ["26-upper","t","main","t","26key_t_normal_title_image",140,224,500,85,"T"],
+  ["26-upper","t","sub","t","26key_t_normal_sub_title_image",140,224,500,86,"5"],
+  ["26-upper","y","main","y","26key_y_normal_title_image",140,224,500,91,"Y"],
+  ["26-upper","y","sub","y","26key_y_normal_sub_title_image",140,224,500,92,"6"],
+  ["26-upper","u","main","u","26key_u_normal_title_image",140,224,500,97,"U"],
+  ["26-upper","u","sub","u","26key_u_normal_sub_title_image",140,224,500,98,"7"],
+  ["26-upper","i","main","i","26key_i_normal_title_image",140,224,500,103,"I"],
+  ["26-upper","i","sub","i","26key_i_normal_sub_title_image",140,224,500,104,"8"],
+  ["26-upper","o","main","o","26key_o_normal_title_image",140,224,500,109,"O"],
+  ["26-upper","o","sub","o","26key_o_normal_sub_title_image",140,224,500,110,"9"],
+  ["26-upper","p","main","p","26key_p_normal_title_image",140,224,500,115,"P"],
+  ["26-upper","p","sub","p","26key_p_normal_sub_title_image",140,224,500,116,"0"],
+  ["26-upper","a","main","a","26key_a_normal_title_image",140,224,500,121,"A"],
+  ["26-upper","a","sub","a","26key_a_normal_sub_title_image",140,224,500,122,"~"],
+  ["26-upper","s","main","s","26key_s_normal_title_image",140,224,500,127,"S"],
+  ["26-upper","s","sub","s","26key_s_normal_sub_title_image",140,224,500,128,"@"],
+  ["26-upper","d","main","d","26key_d_normal_title_image",140,224,500,133,"D"],
+  ["26-upper","d","sub","d","26key_d_normal_sub_title_image",140,224,500,134,"#"],
+  ["26-upper","f","main","f","26key_f_normal_title_image",140,224,500,139,"F"],
+  ["26-upper","f","sub","f","26key_f_normal_sub_title_image",140,224,500,140,"$"],
+  ["26-upper","g","main","g","26key_g_normal_title_image",140,224,500,145,"G"],
+  ["26-upper","g","sub","g","26key_g_normal_sub_title_image",140,224,500,146,"%"],
+  ["26-upper","h","main","h","26key_h_normal_title_image",140,224,500,151,"H"],
+  ["26-upper","h","sub","h","26key_h_normal_sub_title_image",140,224,500,152,"&"],
+  ["26-upper","j","main","j","26key_j_normal_title_image",140,224,500,157,"J"],
+  ["26-upper","j","sub","j","26key_j_normal_sub_title_image",140,224,500,158,"*"],
+  ["26-upper","k","main","k","26key_k_normal_title_image",140,224,500,163,"K"],
+  ["26-upper","k","sub","k","26key_k_normal_sub_title_image",140,224,500,164,"("],
+  ["26-upper","l","main","l","26key_l_normal_title_image",140,224,500,169,"L"],
+  ["26-upper","l","sub","l","26key_l_normal_sub_title_image",140,224,500,170,")"],
+  ["26-upper","z","main","z","26key_z_normal_title_image",140,224,500,175,"Z"],
+  ["26-upper","z","sub","z","26key_z_normal_sub_title_image",140,224,500,176,"'"],
+  ["26-upper","x","main","x","26key_x_normal_title_image",140,224,500,181,"X"],
+  ["26-upper","x","sub","x","26key_x_normal_sub_title_image",140,224,500,182,"/"],
+  ["26-upper","c","main","c","26key_c_normal_title_image",140,224,500,187,"C"],
+  ["26-upper","c","sub","c","26key_c_normal_sub_title_image",140,224,500,188,"-"],
+  ["26-upper","v","main","v","26key_v_normal_title_image",140,224,500,193,"V"],
+  ["26-upper","v","sub","v","26key_v_normal_sub_title_image",140,224,500,194,"_"],
+  ["26-upper","b","main","b","26key_b_normal_title_image",140,224,500,199,"B"],
+  ["26-upper","b","sub","b","26key_b_normal_sub_title_image",140,224,500,200,":"],
+  ["26-upper","n","main","n","26key_n_normal_title_image",140,224,500,205,"N"],
+  ["26-upper","n","sub","n","26key_n_normal_sub_title_image",140,224,500,206,";"],
+  ["26-upper","m","main","m","26key_m_normal_title_image",140,224,500,211,"M"],
+  ["26-upper","m","sub","m","26key_m_normal_sub_title_image",140,224,500,212,"`"],
+  ["26-extra","symbol","main","符号","26key_symbol_normal_title_image",112,112,500,225,"符号"],
+  ["26-extra","comma","main",",","26key_comma_normal_title_image",140,224,500,234,"，"],
+  ["26-extra","comma","sub",",","26key_comma_normal_sub_title_image",140,224,500,235,"!"],
+  ["26-extra","period","main",".","26key_period_normal_title_image",140,224,500,244,"。"],
+  ["26-extra","period","sub",".","26key_period_normal_sub_title_image",140,224,500,245,"?"],
+  ["26-extra","number","main","123（数字）","26key_number_normal_title_image",112,112,500,250,"123"],
+  ["26-lower","a","main","a（小写）","26key_a_lower_normal_title_image",140,224,500,325,"a"],
+  ["26-lower","a","sub","a（小写）","26key_a_lower_normal_sub_title_image",140,224,500,326,"~"],
+  ["26-lower","b","main","b（小写）","26key_b_lower_normal_title_image",140,224,500,327,"b"],
+  ["26-lower","b","sub","b（小写）","26key_b_lower_normal_sub_title_image",140,224,500,328,":"],
+  ["26-lower","c","main","c（小写）","26key_c_lower_normal_title_image",140,224,500,329,"c"],
+  ["26-lower","c","sub","c（小写）","26key_c_lower_normal_sub_title_image",140,224,500,330,"-"],
+  ["26-lower","d","main","d（小写）","26key_d_lower_normal_title_image",140,224,500,331,"d"],
+  ["26-lower","d","sub","d（小写）","26key_d_lower_normal_sub_title_image",140,224,500,332,"#"],
+  ["26-lower","e","main","e（小写）","26key_e_lower_normal_title_image",140,224,500,333,"e"],
+  ["26-lower","e","sub","e（小写）","26key_e_lower_normal_sub_title_image",140,224,500,334,"3"],
+  ["26-lower","f","main","f（小写）","26key_f_lower_normal_title_image",140,224,500,335,"f"],
+  ["26-lower","f","sub","f（小写）","26key_f_lower_normal_sub_title_image",140,224,500,336,"$"],
+  ["26-lower","g","main","g（小写）","26key_g_lower_normal_title_image",140,224,500,337,"g"],
+  ["26-lower","g","sub","g（小写）","26key_g_lower_normal_sub_title_image",140,224,500,338,"%"],
+  ["26-lower","h","main","h（小写）","26key_h_lower_normal_title_image",140,224,500,339,"h"],
+  ["26-lower","h","sub","h（小写）","26key_h_lower_normal_sub_title_image",140,224,500,340,"&"],
+  ["26-lower","i","main","i（小写）","26key_i_lower_normal_title_image",140,224,500,341,"i"],
+  ["26-lower","i","sub","i（小写）","26key_i_lower_normal_sub_title_image",140,224,500,342,"8"],
+  ["26-lower","j","main","j（小写）","26key_j_lower_normal_title_image",140,224,500,343,"j"],
+  ["26-lower","j","sub","j（小写）","26key_j_lower_normal_sub_title_image",140,224,500,344,"*"],
+  ["26-lower","k","main","k（小写）","26key_k_lower_normal_title_image",140,224,500,345,"k"],
+  ["26-lower","k","sub","k（小写）","26key_k_lower_normal_sub_title_image",140,224,500,346,"("],
+  ["26-lower","l","main","l（小写）","26key_l_lower_normal_title_image",140,224,500,347,"l"],
+  ["26-lower","l","sub","l（小写）","26key_l_lower_normal_sub_title_image",140,224,500,348,")"],
+  ["26-lower","m","main","m（小写）","26key_m_lower_normal_title_image",140,224,500,349,"m"],
+  ["26-lower","m","sub","m（小写）","26key_m_lower_normal_sub_title_image",140,224,500,350,"`"],
+  ["26-lower","n","main","n（小写）","26key_n_lower_normal_title_image",140,224,500,351,"n"],
+  ["26-lower","n","sub","n（小写）","26key_n_lower_normal_sub_title_image",140,224,500,352,";"],
+  ["26-lower","o","main","o（小写）","26key_o_lower_normal_title_image",140,224,500,353,"o"],
+  ["26-lower","o","sub","o（小写）","26key_o_lower_normal_sub_title_image",140,224,500,354,"9"],
+  ["26-lower","p","main","p（小写）","26key_p_lower_normal_title_image",140,224,500,355,"p"],
+  ["26-lower","p","sub","p（小写）","26key_p_lower_normal_sub_title_image",140,224,500,356,"0"],
+  ["26-lower","q","main","q（小写）","26key_q_lower_normal_title_image",140,224,500,357,"q"],
+  ["26-lower","q","sub","q（小写）","26key_q_lower_normal_sub_title_image",140,224,500,358,"1"],
+  ["26-lower","r","main","r（小写）","26key_r_lower_normal_title_image",140,224,500,359,"r"],
+  ["26-lower","r","sub","r（小写）","26key_r_lower_normal_sub_title_image",140,224,500,360,"4"],
+  ["26-lower","s","main","s（小写）","26key_s_lower_normal_title_image",140,224,500,361,"s"],
+  ["26-lower","s","sub","s（小写）","26key_s_lower_normal_sub_title_image",140,224,500,362,"@"],
+  ["26-lower","t","main","t（小写）","26key_t_lower_normal_title_image",140,224,500,363,"t"],
+  ["26-lower","t","sub","t（小写）","26key_t_lower_normal_sub_title_image",140,224,500,364,"5"],
+  ["26-lower","u","main","u（小写）","26key_u_lower_normal_title_image",140,224,500,365,"u"],
+  ["26-lower","u","sub","u（小写）","26key_u_lower_normal_sub_title_image",140,224,500,366,"7"],
+  ["26-lower","v","main","v（小写）","26key_v_lower_normal_title_image",140,224,500,367,"v"],
+  ["26-lower","v","sub","v（小写）","26key_v_lower_normal_sub_title_image",140,224,500,368,"_"],
+  ["26-lower","w","main","w（小写）","26key_w_lower_normal_title_image",140,224,500,369,"w"],
+  ["26-lower","w","sub","w（小写）","26key_w_lower_normal_sub_title_image",140,224,500,370,"2"],
+  ["26-lower","x","main","x（小写）","26key_x_lower_normal_title_image",140,224,500,371,"x"],
+  ["26-lower","x","sub","x（小写）","26key_x_lower_normal_sub_title_image",140,224,500,372,"/"],
+  ["26-lower","y","main","y（小写）","26key_y_lower_normal_title_image",140,224,500,373,"y"],
+  ["26-lower","y","sub","y（小写）","26key_y_lower_normal_sub_title_image",140,224,500,374,"6"],
+  ["26-lower","z","main","z（小写）","26key_z_lower_normal_title_image",140,224,500,375,"z"],
+  ["26-lower","z","sub","z（小写）","26key_z_lower_normal_sub_title_image",140,224,500,376,"'"],
+  ["14-extra","symbol","main","符号键","14key_symbol_normal_title_image",112,112,500,395,"符号"],
+  ["14-extra","number","main","123键","14key_number_normal_title_image",112,112,500,400,"123"],
+  ["14-extra","comma","main","，键","14key_comma_normal_title_image",140,224,500,417,"，"],
+  ["14-extra","comma","sub","，键","14key_comma_normal_sub_title_image",140,224,500,418,"!"],
+  ["14-extra","period","main","。键","14key_period_normal_title_image",140,224,500,423,"。"],
+  ["14-extra","period","sub","。键","14key_period_normal_sub_title_image",140,224,500,424,"?"],
+  ["14-upper","as","main","AS键","14key_a_normal_title_image",261,176,500,429,"AS"],
+  ["14-upper","as","sub","AS键","14key_a_normal_sub_title_image",261,176,500,430,"6"],
+  ["14-upper","bn","main","BN键","14key_b_normal_title_image",251,176,500,435,"BN"],
+  ["14-upper","bn","sub","BN键","14key_b_normal_sub_title_image",251,176,500,436,"…"],
+  ["14-upper","cv","main","CV键","14key_c_normal_title_image",251,176,500,441,"CV"],
+  ["14-upper","cv","sub","CV键","14key_c_normal_sub_title_image",251,176,500,442,"@"],
+  ["14-upper","df","main","DF键","14key_d_normal_title_image",261,176,500,447,"DF"],
+  ["14-upper","df","sub","DF键","14key_d_normal_sub_title_image",261,176,500,448,"7"],
+  ["14-upper","er","main","ER键","14key_e_normal_title_image",261,176,500,453,"ER"],
+  ["14-upper","er","sub","ER键","14key_e_normal_sub_title_image",261,176,500,454,"2"],
+  ["14-upper","gh","main","GH键","14key_g_normal_title_image",261,176,500,459,"GH"],
+  ["14-upper","gh","sub","GH键","14key_g_normal_sub_title_image",261,176,500,460,"8"],
+  ["14-upper","jk","main","JK键","14key_j_normal_title_image",261,176,500,465,"JK"],
+  ["14-upper","jk","sub","JK键","14key_j_normal_sub_title_image",261,176,500,466,"9"],
+  ["14-upper","l","main","L键","14key_l_normal_title_image",261,176,500,471,"L"],
+  ["14-upper","l","sub","L键","14key_l_normal_sub_title_image",261,176,500,472,"0"],
+  ["14-upper","m","main","M键","14key_m_normal_title_image",140,176,500,477,"M"],
+  ["14-upper","m","sub","M键","14key_m_normal_sub_title_image",140,176,500,478,":"],
+  ["14-upper","op","main","OP键","14key_o_normal_title_image",261,176,500,483,"OP"],
+  ["14-upper","op","sub","OP键","14key_o_normal_sub_title_image",261,176,500,484,"5"],
+  ["14-upper","qw","main","QW键","14key_q_normal_title_image",261,176,500,489,"QW"],
+  ["14-upper","qw","sub","QW键","14key_q_normal_sub_title_image",261,176,500,490,"1"],
+  ["14-upper","ty","main","TY键","14key_t_normal_title_image",261,176,500,495,"TY"],
+  ["14-upper","ty","sub","TY键","14key_t_normal_sub_title_image",261,176,500,496,"3"],
+  ["14-upper","ui","main","UI键","14key_u_normal_title_image",261,176,500,501,"UI"],
+  ["14-upper","ui","sub","UI键","14key_u_normal_sub_title_image",261,176,500,502,"4"],
+  ["14-upper","zx","main","ZX键","14key_z_normal_title_image",251,176,500,507,"ZX"],
+  ["14-upper","zx","sub","ZX键","14key_z_normal_sub_title_image",251,176,500,508,"~"],
+  ["14-lower","as","main","as（小写）","14key_a_lower_normal_title_image",261,176,500,509,"as"],
+  ["14-lower","as","sub","as（小写）","14key_a_lower_normal_sub_title_image",261,176,500,510,"6"],
+  ["14-lower","bn","main","bn（小写）","14key_b_lower_normal_title_image",251,176,500,511,"bn"],
+  ["14-lower","bn","sub","bn（小写）","14key_b_lower_normal_sub_title_image",251,176,500,512,"…"],
+  ["14-lower","cv","main","cv（小写）","14key_c_lower_normal_title_image",251,176,500,513,"cv"],
+  ["14-lower","cv","sub","cv（小写）","14key_c_lower_normal_sub_title_image",251,176,500,514,"@"],
+  ["14-lower","df","main","df（小写）","14key_d_lower_normal_title_image",261,176,500,515,"df"],
+  ["14-lower","df","sub","df（小写）","14key_d_lower_normal_sub_title_image",261,176,500,516,"7"],
+  ["14-lower","er","main","er（小写）","14key_e_lower_normal_title_image",261,176,500,517,"er"],
+  ["14-lower","er","sub","er（小写）","14key_e_lower_normal_sub_title_image",261,176,500,518,"2"],
+  ["14-lower","gh","main","gh（小写）","14key_g_lower_normal_title_image",261,176,500,519,"gh"],
+  ["14-lower","gh","sub","gh（小写）","14key_g_lower_normal_sub_title_image",261,176,500,520,"8"],
+  ["14-lower","jk","main","jk（小写）","14key_j_lower_normal_title_image",261,176,500,521,"jk"],
+  ["14-lower","jk","sub","jk（小写）","14key_j_lower_normal_sub_title_image",261,176,500,522,"9"],
+  ["14-lower","l","main","l（小写）","14key_l_lower_normal_title_image",261,176,500,523,"l"],
+  ["14-lower","l","sub","l（小写）","14key_l_lower_normal_sub_title_image",261,176,500,524,"0"],
+  ["14-lower","m","main","m（小写）","14key_m_lower_normal_title_image",140,176,500,525,"m"],
+  ["14-lower","m","sub","m（小写）","14key_m_lower_normal_sub_title_image",140,176,500,526,":"],
+  ["14-lower","op","main","op（小写）","14key_o_lower_normal_title_image",261,176,500,527,"op"],
+  ["14-lower","op","sub","op（小写）","14key_o_lower_normal_sub_title_image",261,176,500,528,"5"],
+  ["14-lower","qw","main","qw（小写）","14key_q_lower_normal_title_image",261,176,500,529,"qw"],
+  ["14-lower","qw","sub","qw（小写）","14key_q_lower_normal_sub_title_image",261,176,500,530,"1"],
+  ["14-lower","ty","main","ty（小写）","14key_t_lower_normal_title_image",261,176,500,531,"ty"],
+  ["14-lower","ty","sub","ty（小写）","14key_t_lower_normal_sub_title_image",261,176,500,532,"3"],
+  ["14-lower","ui","main","ui（小写）","14key_u_lower_normal_title_image",261,176,500,533,"ui"],
+  ["14-lower","ui","sub","ui（小写）","14key_u_lower_normal_sub_title_image",261,176,500,534,"4"],
+  ["14-lower","zx","main","zx（小写）","14key_z_lower_normal_title_image",251,176,500,535,"zx"],
+  ["14-lower","zx","sub","zx（小写）","14key_z_lower_normal_sub_title_image",251,176,500,536,"~"],
+  ["9-alpha","1","main","1","9key_1_normal_title_image",296,218,500,545,"分词"],
+  ["9-alpha","1","sub","1","9key_1_normal_sub_title_image",296,218,500,546,"1"],
+  ["9-alpha","2","main","2","9key_2_normal_title_image",296,218,500,551,"ABC"],
+  ["9-alpha","2","sub","2","9key_2_normal_sub_title_image",296,218,500,552,"2"],
+  ["9-alpha","3","main","3","9key_3_normal_title_image",296,218,500,557,"DEF"],
+  ["9-alpha","3","sub","3","9key_3_normal_sub_title_image",296,218,500,558,"3"],
+  ["9-alpha","4","main","4","9key_4_normal_title_image",296,218,500,563,"GHI"],
+  ["9-alpha","4","sub","4","9key_4_normal_sub_title_image",296,218,500,564,"4"],
+  ["9-alpha","5","main","5","9key_5_normal_title_image",296,218,500,569,"JKL"],
+  ["9-alpha","5","sub","5","9key_5_normal_sub_title_image",296,218,500,570,"5"],
+  ["9-alpha","6","main","6","9key_6_normal_title_image",296,218,500,575,"MNO"],
+  ["9-alpha","6","sub","6","9key_6_normal_sub_title_image",296,218,500,576,"6"],
+  ["9-alpha","7","main","7","9key_7_normal_title_image",296,218,500,581,"PQRS"],
+  ["9-alpha","7","sub","7","9key_7_normal_sub_title_image",296,218,500,582,"7"],
+  ["9-alpha","8","main","8","9key_8_normal_title_image",296,218,500,587,"TUV"],
+  ["9-alpha","8","sub","8","9key_8_normal_sub_title_image",296,218,500,588,"8"],
+  ["9-alpha","9","main","9","9key_9_normal_title_image",296,218,500,593,"WXYZ"],
+  ["9-alpha","9","sub","9","9key_9_normal_sub_title_image",296,218,500,594,"9"],
+  ["9-extra","clear","main","清空","9key_clear_normal_title_image",296,218,500,599,"清空"],
+  ["9-extra","symbol","main","符号","9key_symbol_normal_title_image",112,112,500,608,"符号"],
+  ["9-extra","space","sub","空格","9key_space_normal_sub_title_image",296,218,500,617,"0"],
+  ["9-extra","number","main","123（数字）","9key_number_normal_title_image",112,112,500,622,"123"],
+  ["9-number","0","main","0","9key_0_normal_title_image",296,218,500,632,"0"],
+  ["9-extra","at","main","@","9key_at_normal_title_image",260,218,500,637,"@"],
+  ["9-extra","dot","main",".","9key_dot_normal_title_image",260,218,500,642,"."],
+  ["9-extra","back","main","返回","9key_back_normal_title_image",112,112,500,647,"返回"],
+  ["9-number","1","main","1键（数字）","9key_1_number_normal_title_image",296,218,500,694,"1"],
+  ["9-number","2","main","2键（数字）","9key_2_number_normal_title_image",296,218,500,695,"2"],
+  ["9-number","3","main","3键（数字）","9key_3_number_normal_title_image",296,218,500,696,"3"],
+  ["9-number","4","main","4键（数字）","9key_4_number_normal_title_image",296,218,500,697,"4"],
+  ["9-number","5","main","5键（数字）","9key_5_number_normal_title_image",296,218,500,698,"5"],
+  ["9-number","6","main","6键（数字）","9key_6_number_normal_title_image",296,218,500,699,"6"],
+  ["9-number","7","main","7键（数字）","9key_7_number_normal_title_image",296,218,500,700,"7"],
+  ["9-number","8","main","8键（数字）","9key_8_number_normal_title_image",296,218,500,701,"8"],
+  ["9-number","9","main","9键（数字）","9key_9_number_normal_title_image",296,218,500,702,"9"],
+  ["9-strokes","1","main","1键（笔画）","9key_1_strokes_normal_title_image",296,218,500,703,"一"],
+  ["9-strokes","1","sub","1键（笔画）","9key_1_strokes_normal_sub_title_image",296,218,500,704,"1"],
+  ["9-strokes","2","main","2键（笔画）","9key_2_strokes_normal_title_image",296,218,500,705,"丨"],
+  ["9-strokes","2","sub","2键（笔画）","9key_2_strokes_normal_sub_title_image",296,218,500,706,"2"],
+  ["9-strokes","3","main","3键（笔画）","9key_3_strokes_normal_title_image",296,218,500,707,"丿"],
+  ["9-strokes","3","sub","3键（笔画）","9key_3_strokes_normal_sub_title_image",296,218,500,708,"3"],
+  ["9-strokes","4","main","4键（笔画）","9key_4_strokes_normal_title_image",296,218,500,709,"丶"],
+  ["9-strokes","4","sub","4键（笔画）","9key_4_strokes_normal_sub_title_image",296,218,500,710,"4"],
+  ["9-strokes","5","main","5键（笔画）","9key_5_strokes_normal_title_image",296,218,500,711,"乛"],
+  ["9-strokes","5","sub","5键（笔画）","9key_5_strokes_normal_sub_title_image",296,218,500,712,"5"],
+  ["9-strokes","6","main","6键（笔画）","9key_6_strokes_normal_title_image",296,218,500,713,"通配"],
+  ["9-strokes","6","sub","6键（笔画）","9key_6_strokes_normal_sub_title_image",296,218,500,714,"6"],
+  ["9-strokes","7","main","7键（笔画）","9key_7_strokes_normal_title_image",296,218,500,715,"分词"],
+  ["9-strokes","7","sub","7键（笔画）","9key_7_strokes_normal_sub_title_image",296,218,500,716,"7"],
+  ["9-strokes","8","main","8键（笔画）","9key_8_strokes_normal_title_image",296,218,500,717,":"],
+  ["9-strokes","8","sub","8键（笔画）","9key_8_strokes_normal_sub_title_image",296,218,500,718,"8"],
+  ["9-strokes","9","main","9键（笔画）","9key_9_strokes_normal_title_image",296,218,500,719,";"],
+  ["9-strokes","9","sub","9键（笔画）","9key_9_strokes_normal_sub_title_image",296,218,500,720,"9"],
+  ["hand","symbol","main","符号","handwriting_symbol_normal_title_image",112,112,500,727,"符号"],
+  ["hand","full","main","全屏","handwriting_full_normal_title_image",172,224,500,740,"全屏"],
+  ["hand","number","main","123（数字）","handwriting_number_normal_title_image",112,112,500,745,"123"],
+  ["hand","fullsetting_free","main","全屏手写设置（自由手写）","handwriting_fullsetting_free_normal_title_image",304,176,500,768,"自由手写"],
+  ["hand","fullsetting_continuity","main","全屏手写设置（多字连写）","handwriting_fullsetting_continuity_normal_title_image",304,176,500,769,"多字连写"],
+  ["hand","fullsetting_overlap","main","全屏手写设置（多字叠写）","handwriting_fullsetting_overlap_normal_title_image",304,176,500,770,"多字叠写"],
+  ["hand","comma","main","，键","handwriting_comma_normal_title_image",153,176,500,775,"，"],
+  ["hand","period","main","。键","handwriting_period_normal_title_image",153,176,500,780,"。"],
+  ["hand","question","main","？键","handwriting_question_normal_title_image",153,176,500,785,"？"],
+  ["hand","exclamation","main","！键","handwriting_exclamation_normal_title_image",153,176,500,790,"！"],
+  ["hand","colon","main","：键","handwriting_colon_normal_title_image",153,176,500,795,"："],
+  ["hand","half","main","半屏键","handwriting_half_normal_title_image",172,224,500,800,"半屏"],
+  ["symbol","more","main","更多","symbol_more_normal_title_image",112,112,500,809,"更多"],
+  ["symbol","back","main","返回","symbol_back_normal_title_image",112,112,500,818,"返回"],
+  ["candidates","switch","main","单全切换","more_candidates_switch_normal_title_image",260,210,500,876,"全"],
+  ["candidates","single","main","单全切换（单/全）","more_candidates_single_normal_title_image",260,210,500,881,"单"]
+]
+</script><script>/* Minimal ZIP support for this tool: our PNGs are already compressed, so store
+ * them verbatim. Import reads just a chosen font from an ordinary ZIP32. No
+ * paths from an archive are ever written to the user's filesystem. */
+const StudioZip = (() => {
+  'use strict';
+  const table = Uint32Array.from({length:256}, (_,i) => { for(let j=0;j<8;j++) i=i&1?0xedb88320^(i>>>1):i>>>1;return i>>>0; });
+  const crc32 = bytes => {let n=0xffffffff;for(const x of bytes)n=(n>>>8)^table[(n^x)&255];return (n^0xffffffff)>>>0;};
+  const fontLimit=64*1024*1024, archiveLimit=128*1024*1024;
+  function store(files) {
+    let offset=0,centralSize=0;const pieces=[],central=[],seen=new Set(),enc=new TextEncoder();
+    if(!files.length || files.length>65534) throw Error('没有可打包的资源。');
+    const now=new Date(),tim=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1),day=((Math.max(1980,Math.min(2107,now.getFullYear()))-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+    for(const {name,bytes} of files){
+      const directory = name === 'base/' || name === 'dark/';
+      const valid = directory ? bytes.byteLength === 0 : /^(?:base|dark)\/[A-Za-z0-9_]+\.png$/.test(name);
+      if (!valid || seen.has(name)) throw Error('资源路径重复或无效：' + name);
+      seen.add(name);
+      const nm=enc.encode(name),len=bytes.byteLength,crc=crc32(bytes),lo=new Uint8Array(30+nm.length),ce=new Uint8Array(46+nm.length),a=new DataView(lo.buffer),b=new DataView(ce.buffer);
+      a.setUint32(0,0x04034b50,true);a.setUint16(4,20,true);a.setUint16(6,0x800,true);a.setUint16(10,tim,true);a.setUint16(12,day,true);a.setUint32(14,crc,true);a.setUint32(18,len,true);a.setUint32(22,len,true);a.setUint16(26,nm.length,true);lo.set(nm,30);
+      b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true);ce.set(lo.subarray(4,28),6);b.setUint32(42,offset,true);ce.set(nm,46);
+      if (directory) b.setUint32(38, 0x10, true);
+      pieces.push(lo,bytes);central.push(ce);offset+=lo.length+len;centralSize+=ce.length;
+    }
+    const end=new Uint8Array(22),d=new DataView(end.buffer);d.setUint32(0,0x06054b50,true);d.setUint16(8,files.length,true);d.setUint16(10,files.length,true);d.setUint32(12,centralSize,true);d.setUint32(16,offset,true);
+    return new Blob([...pieces,...central,end],{type:'application/zip'});
+  }
+  async function listFonts(file){
+    if(file.size>archiveLimit)throw Error('ZIP 超过 128 MB，请先解压并单独导入字体。');
+    const buf=await file.arrayBuffer(), bytes=new Uint8Array(buf),d=new DataView(buf),n=bytes.length;
+    const u16=p=>d.getUint16(p,true),u32=p=>d.getUint32(p,true);
+    let end=-1;for(let p=n-22;p>=Math.max(0,n-65557);p--){if(u32(p)===0x06054b50&&p+22+u16(p+20)===n){end=p;break;}}
+    if(end<0)throw Error('读不到 ZIP 目录，请检查文件或解压后导入。');
+    let p=u32(end+16);const count=u16(end+10),stop=p+u32(end+12);
+    if(u16(end+4)||u16(end+6)||u16(end+8)!==count||count>4096||stop>end)throw Error('不支持分卷、ZIP64 或过大的目录，请先解压。');
+    const entries=[];
+    for(let i=0;i<count;i++){
+      if(p+46>stop || u32(p)!==0x02014b50)throw Error('ZIP 目录已损坏。');
+      const flags=u16(p+8),method=u16(p+10),crc=u32(p+16),packed=u32(p+20),size=u32(p+24),nn=u16(p+28),off=u32(p+42),next=p+46+nn+u16(p+30)+u16(p+32);
+      if(next>stop)throw Error('ZIP 项目已损坏。');
+      const raw=bytes.subarray(p+46,p+46+nn);let path;
+      try{path=new TextDecoder('utf-8',{fatal:!(flags&0x800)}).decode(raw);}catch{path=new TextDecoder('gb18030').decode(raw);}
+      p=next;
+      if(!/\.(ttf|otf|woff2?)$/i.test(path)||/(^|[\\/])(__MACOSX[\\/]|\._)/.test(path))continue;
+      if(entries.length>=128)throw Error('单个 ZIP 最多读取 128 个字体，请缩小字体包。');
+      entries.push({name:path,read:async()=>{
+        if(flags&1)throw Error('不支持加密 ZIP，请先解压。');
+        if(!size||size>fontLimit)throw Error('字体为空或超过 64 MB，请换一个字体。');
+        if(off+30>n||u32(off)!==0x04034b50)throw Error('字体在 ZIP 中的索引无效。');
+        const at=off+30+u16(off+26)+u16(off+28);if(at+packed>n)throw Error('字体压缩数据不完整。');
+        const compressed=bytes.subarray(at,at+packed);let res;
+        if(method===0){if(packed!==size)throw Error('ZIP 长度校验失败。');res=compressed;}
+        else if(method===8){
+          let ds;try{ds=new DecompressionStream('deflate-raw');}catch{throw Error('当前浏览器无法解压此 ZIP，请先解压后选择字体文件。');}
+          const reader=new Blob([compressed]).stream().pipeThrough(ds).getReader();res=new Uint8Array(size);let pos=0;
+          try{for(;;){const {value,done}=await reader.read();if(done)break;if(pos+value.length>size)throw Error('解压大小异常。');res.set(value,pos);pos+=value.length;}if(pos!==size)throw Error('字体解压不完整。');}
+          catch(err){await reader.cancel().catch(()=>{});throw err;}finally{reader.releaseLock();}
+        }else throw Error('不支持此 ZIP 压缩方式，请先解压。');
+        if(crc32(res)!==crc)throw Error('字体 CRC 校验失败，请重新选择文件。');return res;
+      }});
+    }
+    if(!entries.length)throw Error('ZIP 中没有找到 TTF、OTF、WOFF 或 WOFF2 字体。');return entries;
+  }
+  return {store,listFonts,fontLimit};
+})();
+</script><script>(() => {
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const icon=id=>{const n=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(n.namespaceURI,'use');u.setAttribute('href','#i-'+id);n.setAttribute('aria-hidden','true');n.append(u);return n;};
+const say=(id,msg)=>$(id).textContent=msg, roleName={main:'主文本',sub:'辅助文本'}, scopeName={key:'此键',group:'本组',all:'所有组'};
+const sections=[['26 键','QWERTY',[['26-upper','大写字母'],['26-lower','小写字母'],['26-extra','功能与标点']]],['14 键','DUAL',[['14-upper','大写字母'],['14-lower','小写字母'],['14-extra','功能与标点']]],['9 键','T9',[['9-alpha','字母'],['9-number','数字'],['9-strokes','笔画'],['9-extra','功能与标点']]],['扩展资源','MORE',[['hand','手写面板'],['symbol','符号面板'],['candidates','候选词展开页']]]];
+const core=new Set(['26-upper','26-lower','14-upper','14-lower','9-alpha','9-number','9-strokes']);
+const groups=new Map();for(const [section,code,items] of sections)for(const [id,title] of items)groups.set(id,{id,title,section,code,full:section==='扩展资源'?title:`${section} · ${title}`,assets:[],keys:new Map()});
+const assets=JSON.parse($('assetCatalog').textContent).map(([group,key,role,label,name,w,h,kb,row,text])=>({group,key,role,label,name,w,h,kb,row,text}));
+const byName=new Map(assets.map(a=>[a.name,a]));for(const a of assets){const g=groups.get(a.group);g.assets.push(a);if(!g.keys.has(a.key))g.keys.set(a.key,{id:a.key,group:a.group,label:a.label});g.keys.get(a.key)[a.role]=a;}
+const qRows=['qwertyuiop','asdfghjkl','zxcvbnm'].map(s=>[...s]), dualRows=[['qw','er','ty','ui','op'],['as','df','gh','jk','l'],['zx','cv','bn','m']], nineRows=[['1','2','3'],['4','5','6'],['7','8','9']];
+function rowsOf(g){if(g.id.match(/^26-(upper|lower)$/))return qRows;if(g.id.match(/^14-(upper|lower)$/))return dualRows;if(['9-alpha','9-number','9-strokes'].includes(g.id))return g.id==='9-number'?[...nineRows,['0']]:nineRows;const ids=[...g.keys.keys()],rows=[];for(let i=0;i<ids.length;i+=4)rows.push(ids.slice(i,i+4));return rows;}
+const modes = {
+  base: {label:'浅色模式', main:'#26283A', sub:'#645B7B'},
+  dark: {label:'深色模式', main:'#FFFFFF', sub:'#CEC8DE'}
+};
+const modeIds = Object.keys(modes);
+const blankSettings = () => ({groups:{}, keys:{}, text:{}});
+const settingsByMode = {base:blankSettings(), dark:blankSettings()};
+const view = {group:'26-upper', key:'q', role:'main', scope:'group', mode:'base'};
+const activeGroup=()=>groups.get(view.group),activeKey=()=>activeGroup().keys.get(view.key),activeAsset=()=>activeKey()[view.role];
+function legend(asset, mode = view.mode) {
+  const overrides = settingsByMode[mode].text;
+  return Object.hasOwn(overrides, asset.name) ? overrides[asset.name] : asset.text;
+}
+function defaultStyle(a, mode) {
+  let size;
+  if (a.role === 'sub') size = a.group.startsWith('14-') ? 30 : 34;
+  else if (/^26-(upper|lower)$/.test(a.group)) size = 90;
+  else if (/^14-(upper|lower)$/.test(a.group)) size = 70;
+  else if (a.group === '9-alpha') size = 68;
+  else if (a.group === '9-number') size = 84;
+  else if (a.group === '9-strokes') size = 72;
+  else if (a.group === 'hand') size = a.w <= 112 ? 41 : 52;
+  else size = a.w <= 112 ? 40 : 58;
+  return {size, color:modes[mode][a.role], align:'center', x:0, y:0};
+}
+const sKey = asset => asset.group + '/' + asset.role;
+const pngPath = (mode, asset) => `${mode}/${asset.name}.png`;
+function style(asset, mode = view.mode) {
+  const settings = settingsByMode[mode];
+  return Object.assign(defaultStyle(asset, mode), settings.groups[sKey(asset)], settings.keys[asset.name]);
+}
+const validators={size:n=>Number.isInteger(n)&&n>=4&&n<=256,x:n=>Number.isInteger(n)&&Math.abs(n)<=512,y:n=>Number.isInteger(n)&&Math.abs(n)<=512,color:n=>typeof n==='string'&&/^#[\da-f]{6}$/i.test(n),align:n=>['left','center','right'].includes(n)};
+function sanitizeSettings(input){
+  if(!input||![input.groups,input.keys,input.text].every(v=>v&&typeof v==='object'&&!Array.isArray(v)))throw Error('方案缺少分组、键位或键文设置。');
+  const out=blankSettings(),validGroups=new Set(assets.map(sKey));
+  for(const type of ['groups','keys'])for(const [id,d] of Object.entries(input[type])){if(!(type==='groups'?validGroups.has(id):byName.has(id)))continue;if(!d||typeof d!=='object')throw Error('样式数据无效。');const obj={};for(const [k,check] of Object.entries(validators))if(Object.hasOwn(d,k)){if(!check(d[k]))throw Error('方案含无效的样式值：'+k);obj[k]=d[k];}out[type][id]=obj;}
+  for(const [name,t] of Object.entries(input.text))if(byName.has(name)){if(typeof t!=='string'||t.length>40||/[\r\n\0]/.test(t))throw Error('键面文字格式无效。');out.text[name]=t;}return out;
+}
+function setText(a,t){const settings=settingsByMode[view.mode];if(t===a.text)delete settings.text[a.name];else settings.text[a.name]=t;}
+function applyStyle(changes){const settings=settingsByMode[view.mode],a=activeAsset();if(!a)return;const props=Object.keys(changes);if(props.some(p=>!validators[p]?.(changes[p])))return;
+  if(view.scope==='key')Object.assign(settings.keys[a.name]??={},changes);
+  else {const target=view.scope==='group'?[activeGroup()]:[...groups.values()];for(const g of target){const layer=g.assets.filter(b=>b.role===a.role);if(!layer.length)continue;Object.assign(settings.groups[g.id+'/'+a.role]??={},changes);for(const b of layer){const o=settings.keys[b.name];if(!o)continue;for(const p of props)delete o[p];if(!Object.keys(o).length)delete settings.keys[b.name];}}}updateControls();schedulePaint();}
+function resetStyle(){const settings=settingsByMode[view.mode],a=activeAsset(),target=view.scope==='key'?[a]:(view.scope==='all'?assets:activeGroup().assets).filter(b=>b.role===view.role);if(view.scope==='all'&&!confirm('还原'+modes[view.mode].label+'下所有分组的'+roleName[view.role]+'样式？'))return;for(const b of target){delete settings.keys[b.name];if(view.scope!=='key')delete settings.groups[sKey(b)];}updateControls();schedulePaint();toast(view.scope==='key'?'此键已恢复使用分组样式':'已还原所选范围的图层样式');}
+let toastTimer;function toast(msg){const n=$('toast');n.textContent=msg;n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.hidden=true,3500);}
+function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+const familySystem='"Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif';let busyFont=false,busyExport=false;let fontCount=0;const fontList=new Map();
+const fontChoices = {base:'system', dark:'follow-base'};
+const followBaseOption = new Option('跟随浅色模式的字体', 'follow-base');
+function fontId(mode) {
+  return fontChoices[mode] === 'follow-base' ? fontChoices.base : fontChoices[mode];
+}
+function fontFamily(mode) {
+  const face = fontList.get(fontId(mode))?.face;
+  return face ? `"${face.family}", ${familySystem}` : familySystem;
+}
+const paintCanvas=document.createElement('canvas'),measure=paintCanvas.getContext('2d');
+/* Use a stable Latin cap/baseline reference so j, a, commas and periods don't
+ * float to unrelated heights. Horizontal centering uses each run's ink bounds. */
+function layout(a,ctx=measure,mode=view.mode){const t=legend(a,mode),s=style(a,mode);ctx.font=`${s.size}px ${fontFamily(mode)}`;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.direction='ltr';const m=ctx.measureText(t),ref=ctx.measureText('H'),left=m.actualBoundingBoxLeft,right=m.actualBoundingBoxRight,ascent=m.actualBoundingBoxAscent,descent=m.actualBoundingBoxDescent;
+  const pad=Math.max(2,Math.round(a.w*.055)),x=(s.align==='left'?pad+left:s.align==='right'?a.w-pad-right:(a.w+left-right)/2)+s.x;
+  const k=groups.get(a.group).keys.get(a.key),pos=a.role==='sub' ? 0.19 : k.sub ? 0.62 : 0.50;
+  const y=a.h*pos+(ref.actualBoundingBoxAscent-ref.actualBoundingBoxDescent)/2+s.y;
+  const empty=!t.trim(),bounds={l:x-left,r:x+right,t:y-ascent,b:y+descent};
+  return {t,s,x,y,empty,bounds,clipped:!empty&&(bounds.l<-.01||bounds.r>a.w+.01||bounds.t<-.01||bounds.b>a.h+.01)};
+}
+function drawLayer(ctx,a,mode=view.mode){const l=layout(a,ctx,mode);if(!l.empty){ctx.fillStyle=l.s.color;ctx.fillText(l.t,l.x,l.y);}return l;}
+function sizeCanvas(c,w,h){if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);return ctx;}
+function drawKey(canvas, key, previewBounds) {
+  const asset = key.main || key.sub;
+  // Match the keycap's object-fit: contain box in device pixels. Sampling a
+  // full-size bitmap into a small key can skip a whole stroke between rows.
+  const scale = previewBounds
+    ? window.devicePixelRatio * Math.min(previewBounds.width / asset.w, previewBounds.height / asset.h)
+    : 1;
+  const width = Math.max(1, Math.round(asset.w * scale));
+  const height = Math.max(1, Math.round(asset.h * scale));
+  const ctx = sizeCanvas(canvas, width, height);
+  for (const layer of [key.main, key.sub]) {
+    if (!layer) continue;
+    ctx.save();
+    ctx.scale(width / layer.w, height / layer.h);
+    drawLayer(ctx, layer);
+    ctx.restore();
+  }
+}
+let willPaint=false;function schedulePaint(){if(!willPaint){willPaint=true;requestAnimationFrame(()=>{willPaint=false;paint();});}}
+function paint() {
+  const group = activeGroup();
+  for (const button of $('keyboard').querySelectorAll('button.key')) {
+    const key = group.keys.get(button.dataset.key);
+    const canvas = button.querySelector('canvas');
+    drawKey(canvas, key, canvas.getBoundingClientRect());
+    const empty = ![key.main, key.sub].some(layer => layer && legend(layer).trim());
+    const hint = button.querySelector('.empty-key');
+    if (empty && !hint) button.append(el('span', 'empty-key', '待填'));
+    else if (!empty) hint?.remove();
+  }
+  const key = activeKey(), asset = activeAsset(), proof = $('proof');
+  if ($('isolate').checked) drawLayer(sizeCanvas(proof, asset.w, asset.h), asset);
+  else drawKey(proof, key);
+  const result = layout(asset);
+  $('proofStatus').classList.toggle('warn', result.empty || result.clipped);
+  say('proofStatus', result.empty ? '此层未填文字，导出时跳过。' : result.clipped ? '当前层文字超出画布，请减小字号或调整偏移。' : `透明 PNG · ≤ ${asset.kb} KB · 规范表第 ${asset.row} 行`);
+  $('singleExport').disabled = result.empty || result.clipped || busyFont || busyExport;
+}
+function initNavigation(){const nav=$('navGroups');for(const [section,code,items] of sections){const div=el('div','nav-section'),head=el('div','nav-label');head.append(el('span','',section),el('span','',code));div.append(head);for(const [id,title] of items){const g=groups.get(id),btn=el('button','nav-item');btn.dataset.group=id;btn.append(el('span','',title),el('span','num',g.assets.length));btn.setAttribute('aria-label',g.full+'，'+g.assets.length+' 项资源');div.append(btn);for(const sel of ['mobileGroup','mapGroup'])$(sel).add(new Option(g.full,id));}nav.append(div);}say('catalogCount',assets.length);}
+function ghost(which){const span=el('span','ghost side');span.setAttribute('aria-hidden','true');span.append(icon(which));return span;}
+function selectGroup(id,key=null,role=null){if(!groups.has(id))return;view.group=id;const g=activeGroup();const rows=rowsOf(g);view.key=key&&g.keys.has(key)?key:rows[0][0];const k=activeKey();view.role=role&&k[role]?role:k[view.role]?view.role:k.main?'main':'sub';say('layoutTitle',g.full);say('layoutCode',g.code+' / '+String(g.keys.size).padStart(2,'0'));say('stageSpec',`${g.keys.size} 键位 / ${g.assets.length} 图层`);$('mobileGroup').value=id;
+  for(const b of $('navGroups').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.group===id));
+  const board=$('keyboard');board.replaceChildren();board.className='keyboard '+(/^26-(upper|lower)$/.test(id)?'g26':/^14-(upper|lower)$/.test(id)?'g14':core.has(id)?'g9':'misc')+(id==='9-number'?' has-zero':'');
+  rows.forEach((arr,i)=>{const row=el('div','keyrow'),sides=i===2&&(board.classList.contains('g26')||board.classList.contains('g14'));if(sides)row.append(ghost('shift'));for(const key of arr){const item=g.keys.get(key);if(!item)continue;const a=item.main||item.sub,b=el('button','key'+(id.startsWith('14-')&&key==='m'?' narrow':''));b.type='button';b.dataset.key=key;b.setAttribute('aria-label',`${item.label} · 选择此键`);b.title=`${item.label} · ${a.w} × ${a.h} px`;const c=el('canvas');c.setAttribute('aria-hidden','true');b.append(c);row.append(b);}if(sides)row.append(ghost('del'));board.append(row);});updateSelection();}
+function chooseKey(id,role){const k=activeGroup().keys.get(id);if(!k)return;view.key=id;view.role=k[role]?role:k[view.role]?view.role:k.main?'main':'sub';updateSelection();}
+function updateSelection(){const k=activeKey(),a=activeAsset(),g=activeGroup();for(const b of $('keyboard').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===k.id));const display=/^\d+-(upper|lower)$/.test(g.id)?(g.id.endsWith('upper')?k.id.toUpperCase():k.id):k.label;say('keyName',display+(core.has(g.id)&&!display.includes('键')?' 键':''));
+  $('proofPaper').style.setProperty('--ratio',a.w/a.h);say('proofSize',`${a.w} × ${a.h} px`);$('proofBed').classList.toggle('guides',$('guides').checked);const list=$('layerFiles');list.replaceChildren();for(const role of ['main','sub'])if(k[role]){const f=k[role],b=el('button','layerfile'+(role===view.role?' active':''));b.dataset.role=role;b.title=`规范要求 · 第 ${f.row} 行 · 切换到${roleName[role]}`;b.setAttribute('aria-pressed',String(role===view.role));b.append(el('b','',roleName[role]),el('code','',pngPath(view.mode,f)));list.append(b);}else{/* Missing layers are intentionally not synthesized. */}
+  for(const b of $('roleTabs').querySelectorAll('button')){b.disabled=!k[b.dataset.role];b.setAttribute('aria-pressed',String(b.dataset.role===view.role));b.title=b.disabled?'规范中没有此图层':'';}updateControls();paint();}
+function updateControls(){const a=activeAsset(),s=style(a);const set=(id,v)=>{if($(id).value!==String(v))$(id).value=v;};set('legend',legend(a));set('fontSize',s.size);set('sizeRange',s.size);$('sizeRange').style.setProperty('--fill',(s.size-4)/252*100+'%');set('colorHex',s.color.toUpperCase());set('colorPick',s.color);$('colorPick').parentElement.style.background=s.color;set('offsetX',s.x);set('offsetY',s.y);set('scope',view.scope);for(const b of $('alignButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.align===s.align));say('dragHint',`拖动校样可移动${roleName[view.role]}，当前作用于${scopeName[view.scope]}。方向键微调 1 px。`);}
+function editRole(role){if(activeKey()[role]){view.role=role;updateSelection();}}
+$('navGroups').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)selectGroup(b.dataset.group);});$('mobileGroup').onchange=e=>selectGroup(e.target.value);
+$('keyboard').onclick=e=>{const b=e.target.closest('.key');if(b)chooseKey(b.dataset.key);};for(const id of ['roleTabs','layerFiles'])$(id).onclick=e=>{const b=e.target.closest('[data-role]');if(b)editRole(b.dataset.role);};
+function selectMode(mode, group = view.group, key = view.key, role = view.role) {
+  view.mode = mode;
+  drag = null;
+  const dark = mode === 'dark';
+  document.querySelector('.stage').classList.toggle('dark-keys', dark);
+  $('proofBed').classList.toggle('dark-proof', dark);
+  for (const button of $('modeTabs').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+  say('editingMode', modes[mode].label);
+  say('mapTitle', modes[mode].label + ' · 键文对照');
+  if (dark) $('fontSelect').prepend(followBaseOption);
+  else followBaseOption.remove();
+  $('fontSelect').value = fontChoices[mode];
+  fontMessage('');
+  selectGroup(group, key, role);
+}
+$('modeTabs').onclick = event => {
+  const button = event.target.closest('button[data-mode]');
+  if (button && button.dataset.mode !== view.mode) selectMode(button.dataset.mode);
+};
+$('isolate').onchange=paint;$('guides').onchange=e=>$('proofBed').classList.toggle('guides',e.target.checked);
+$('scope').onchange=e=>{view.scope=e.target.value;updateControls();};$('legend').oninput=e=>{setText(activeAsset(),e.target.value);schedulePaint();};$('colorPick').oninput=e=>applyStyle({color:e.target.value.toUpperCase()});
+$('colorHex').onchange=e=>{let x=e.target.value.trim().replace(/^#/,'');if(/^[\da-f]{3}$/i.test(x))x=[...x].map(c=>c+c).join('');if(/^[\da-f]{6}$/i.test(x))applyStyle({color:'#'+x.toUpperCase()});else{toast('请输入 3 位或 6 位十六进制颜色');updateControls();}};
+for(const val of ['#26283A','#FFFFFF','#6755C7','#CB664B']){const b=el('button','swatch');b.style.background=val;b.title='使用 '+val;b.setAttribute('aria-label',b.title);b.onclick=()=>applyStyle({color:val});$('swatches').append(b);}
+$('sizeRange').oninput=e=>applyStyle({size:Number(e.target.value)});
+for(const [id,prop,min,max] of [['fontSize','size',4,256],['offsetX','x',-512,512],['offsetY','y',-512,512]]){const n=$(id);n.oninput=()=>{const v=n.valueAsNumber;if(Number.isInteger(v)&&v>=min&&v<=max)applyStyle({[prop]:v});};n.onchange=()=>{if(!Number.isFinite(n.valueAsNumber)){updateControls();return;}applyStyle({[prop]:Math.max(min,Math.min(max,Math.round(n.valueAsNumber)))});};n.onblur=updateControls;}
+$('alignButtons').onclick=e=>{const b=e.target.closest('[data-align]');if(b)applyStyle({align:b.dataset.align});};$('resetStyle').onclick=resetStyle;
+let drag=null;const proof=$('proof'),clamp=n=>Math.max(-512,Math.min(512,Math.round(n)));
+proof.onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;const a=activeAsset(),r=proof.getBoundingClientRect(),s=style(a);drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,ox:s.x,oy:s.y,rx:a.w/r.width,ry:a.h/r.height};proof.setPointerCapture(e.pointerId);proof.focus({preventScroll:true});};
+proof.onpointermove=e=>{if(!drag||drag.pointer!==e.pointerId)return;applyStyle({x:clamp(drag.ox+(e.clientX-drag.x)*drag.rx),y:clamp(drag.oy+(e.clientY-drag.y)*drag.ry)});};proof.onlostpointercapture=()=>drag=null;proof.onpointerup=proof.onpointercancel=e=>{if(proof.hasPointerCapture(e.pointerId))proof.releasePointerCapture(e.pointerId);drag=null;};proof.onkeydown=e=>{const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!dir)return;e.preventDefault();const s=style(activeAsset()),step=e.shiftKey?10:1;applyStyle({[dir[0]?'x':'y']:clamp(dir[0]?s.x+dir[0]*step:s.y+dir[1]*step)});};
+/* Fonts are session-only. A ZIP keeps entries lazy: only the selected face is
+ * decompressed. Commit a new face only after load succeeds. */
+function fontBusy(on) {
+  busyFont = on;
+  for (const id of ['fontPick','fontSelect','exportOpen']) $(id).disabled = on;
+  for (const button of $('modeTabs').querySelectorAll('button')) button.disabled = on;
+  paint();
+}
+function fontMessage(msg,error=false){say('fontStatus',msg);$('fontStatus').classList.toggle('error',error);}
+async function activateFont(id, mode = view.mode) {
+  if (id !== 'system' && id !== 'follow-base') {
+    const entry = fontList.get(id);
+    if (!entry) throw Error('未找到选中的字体。');
+    fontMessage('正在读取 ' + entry.label + '…');
+    if (!entry.face) {
+      const face = new FontFace('KeytypeFace' + entry.idx, await entry.read());
+      await face.load();
+      document.fonts.add(face);
+      entry.face = face;
+    }
+  }
+  fontChoices[mode] = id;
+  if (mode === view.mode) {
+    $('fontSelect').value = id;
+    fontMessage(fontId(mode) === 'system' ? '' : '已使用所选字体，缺字可能由系统补齐。');
+  }
+  paint();
+}
+$('fontSelect').onchange=async e=>{const id=e.target.value;if(busyFont)return;fontBusy(true);try{await activateFont(id);}catch(err){fontMessage('无法加载：'+(err.message||'无效的字体文件'),true);$('fontSelect').value=fontChoices[view.mode];}finally{fontBusy(false);}};
+async function importFonts(files){if(busyFont||busyExport||!files.length)return;fontBusy(true);fontMessage('正在读取字体文件…');const mode=view.mode,errors=[],added=[];try{
+  for(const file of files){try{let entries;if(/\.zip$/i.test(file.name))entries=await StudioZip.listFonts(file);else if(/\.(ttf|otf|woff2?)$/i.test(file.name)){if(!file.size||file.size>StudioZip.fontLimit)throw Error('字体为空或超过 64 MB');entries=[{name:file.name,read:()=>file.arrayBuffer()}];}else throw Error('支持 TTF、OTF、WOFF、WOFF2 或 ZIP');
+    for(const e of entries){if(fontList.size>=192)throw Error('本次会话字体数量过多，请刷新后重试');const idx=++fontCount,id='f'+idx,entry={...e,idx,label:e.name.split(/[\\/]/).pop()};fontList.set(id,entry);const opt=new Option(entry.label,id);opt.title=file.name+(file.name===e.name?'':' / '+e.name);$('fontSelect').add(opt);added.push(id);}
+  }catch(err){errors.push(file.name+'：'+err.message);}}
+  let success=false;for(const id of added){try{await activateFont(id,mode);success=true;break;}catch(err){errors.push(fontList.get(id).label+'：'+(err.message||'字体无法解析'));}}
+  if(errors.length){fontMessage((success?'部分文件未能导入。':'未切换字体。')+errors[0]+(errors.length>1?`（共 ${errors.length} 个问题）`:''),true);$('fontSelect').value=fontChoices[view.mode];}else if(added.length>1)fontMessage(`已加入 ${added.length} 款字体；可用「当前字体」切换。`);
+}finally{fontBusy(false);$('fontInput').value='';}}
+$('fontPick').onclick=()=>$('fontInput').click();$('fontInput').onchange=e=>importFonts([...e.target.files]);const drop=$('fontPick');for(const type of ['dragenter','dragover'])drop.addEventListener(type,e=>{e.preventDefault();drop.classList.add('dragover');});drop.ondragleave=()=>drop.classList.remove('dragover');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragover');importFonts([...e.dataTransfer.files]);};window.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault();});window.addEventListener('drop',e=>{if(e.dataTransfer?.files.length)e.preventDefault();});
+function openDialog(id){$(id).showModal();}for(const d of document.querySelectorAll('dialog')){d.addEventListener('cancel',e=>{if(busyExport)e.preventDefault();});d.addEventListener('click',e=>{if(busyExport)return;if(e.target.closest('[data-close]')){d.close();return;}if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});}
+$('helpOpen').onclick = () => openDialog('helpDialog');
+$('savePreset').onclick = () => {
+  const json = JSON.stringify({version:2, ...settingsByMode}, null, 2);
+  saveBlob(new Blob([json], {type:'application/json'}), '字键工坊-样式方案.json');
+};
+$('loadPreset').onclick = () => $('presetInput').click();
+$('presetInput').onchange = async event => {
+  const input = event.target, file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 1024 * 1024) throw Error('方案文件过大。');
+    const data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+    const legacy = data?.version === 1;
+    if (!legacy && data?.version !== 2) throw Error('不支持此版本的设置方案。');
+    const next = legacy ? {base:sanitizeSettings(data)} : {
+      base:sanitizeSettings(data.base), dark:sanitizeSettings(data.dark)
+    };
+    const target = legacy ? '将旧版方案载入浅色模式，替换其键文和样式？' : '替换浅色和深色模式的键文和样式？';
+    if (!confirm(target)) return;
+    Object.assign(settingsByMode, next);
+    selectMode(legacy ? 'base' : view.mode);
+    $('helpDialog').close();
+    toast(legacy ? '已将旧版方案载入浅色模式' : '已载入两种模式的设置');
+  } catch (err) { alert('载入失败：' + err.message); }
+  finally { input.value = ''; }
+};
+function renderMap(){const g=groups.get($('mapGroup').value),body=$('mapRows');body.replaceChildren();say('mapNote',g.id==='9-strokes'?'主文本显示笔形、功能文字或标点，辅助文本默认显示对应键号。':g.id.startsWith('14-')?'14 键的键位和画布尺寸取自原表。辅助字可按皮肤修改。':'表内换肤项用于定位资源；主、辅两列是实际绘制的文字，可按皮肤修改。');for(const id of rowsOf(g).flat()){const k=g.keys.get(id),tr=el('tr'),name=el('td','',k.label);name.append(el('small','',('行 '+[k.main?.row,k.sub?.row].filter(Boolean).join(' / '))));tr.append(name);for(const role of ['main','sub']){const a=k[role],td=el('td');if(!a){td.className='no-layer';td.textContent='—';}else{const input=el('input');input.type='text';input.maxLength=40;input.autocomplete='off';input.spellcheck=false;input.value=legend(a);input.placeholder='待填 / 跳过';input.dataset.name=a.name;input.setAttribute('aria-label',g.full+' '+k.label+' '+roleName[role]);input.title=a.name+'.png';td.append(input);}tr.append(td);}body.append(tr);}}
+$('mapOpen').onclick=()=>{$('mapGroup').value=view.group;renderMap();openDialog('mapDialog');};$('mapGroup').onchange=renderMap;$('mapRows').oninput=e=>{const a=byName.get(e.target.dataset.name);if(!a)return;setText(a,e.target.value);if(a.group===view.group){updateControls();schedulePaint();}};
+// Native single-cell paste stays native; TSV fills the visible key order.
+$('mapRows').addEventListener('paste',e=>{
+  const a=byName.get(e.target.dataset.name),raw=e.clipboardData?.getData('text/plain');if(!a||!raw||!/[\t\r\n]/.test(raw))return;
+  e.preventDefault();const g=groups.get(a.group),keys=rowsOf(g).flat(),start=keys.indexOf(a.key),col=a.role==='main'?0:1;
+  const lines=raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n'),changes=[];
+  for(const [i,line] of lines.entries()){const cells=line.split('\t');if(i+start>=keys.length||col+cells.length>2||cells.some(t=>t.length>40)){alert('粘贴范围超出当前表格，或单格超过 40 个字符。此次未修改。');return;}
+    for(const [j,t] of cells.entries()){const k=g.keys.get(keys[start+i]),b=k[['main','sub'][col+j]];if(b)changes.push([b,t]);}}
+  for(const [asset,text] of changes)setText(asset,text);
+  renderMap();updateControls();schedulePaint();
+});
+let exportChoice='current';
+function exportAssets(){const ids=new Set([...$('exportGroups').querySelectorAll('input:checked')].map(n=>n.value));return assets.filter(a=>ids.has(a.group)&&$(a.role==='main'?'expMain':'expSub').checked);}
+function inspectExport() {
+  const selected = exportAssets(), ready = [], empty = [], clipped = [];
+  for (const mode of modeIds) {
+    for (const asset of selected) {
+      const item = {mode, asset};
+      const layer = layout(asset, measure, mode);
+      if (layer.empty) empty.push(item);
+      else if (layer.clipped) clipped.push(item);
+      else ready.push(item);
+    }
+  }
+  return {selected, ready, empty, clipped};
+}
+function issueLinks(title, items, open = false) {
+  if (!items.length) return;
+  const details = el('details'), list = el('ul');
+  details.open = open;
+  details.append(el('summary', '', `${title}（${items.length}）`));
+  for (const {mode, asset} of items) {
+    const label = `${modes[mode].label} · ${groups.get(asset.group).full} / ${asset.label} · ${roleName[asset.role]}（第 ${asset.row} 行）`;
+    const item = el('li'), button = el('button', '', label);
+    button.type = 'button';
+    button.dataset.issue = asset.name;
+    button.dataset.mode = mode;
+    button.title = pngPath(mode, asset);
+    item.append(button);
+    list.append(item);
+  }
+  details.append(list);
+  $('exportIssues').append(details);
+}
+function refreshExport() {
+  const {selected, ready, empty, clipped} = inspectExport();
+  const baseCount = ready.filter(item => item.mode === 'base').length;
+  const counts = [`浅色 ${baseCount} 张`, `深色 ${ready.length - baseCount} 张`];
+  if (empty.length) counts.push(`留空跳过 ${empty.length} 项`);
+  if (clipped.length) counts.push(`越界 ${clipped.length} 项`);
+  $('exportStats').replaceChildren(el('span', '', `已选 ${selected.length} 项资源 · `),
+    el('strong', '', `可导出 ${ready.length} 张 PNG`), el('div', '', counts.join(' · ')));
+  $('exportIssues').replaceChildren();
+  issueLinks('文字越界，请点击定位并调小字号或移动文字', clipped, true);
+  issueLinks('以下键文为空，本次不生成', empty);
+  $('exportGo').disabled = busyFont || busyExport || !ready.length || !!clipped.length;
+  say('exportStatus', clipped.length ? '请先修正越界项，或取消对应分组 / 图层。' : !selected.length ? '请选择至少一个分组和一个图层。' : '');
+  $('exportProgress').hidden = true;
+}
+$('exportIssues').onclick = event => {
+  const button = event.target.closest('[data-issue]');
+  if (!button || busyExport) return;
+  const asset = byName.get(button.dataset.issue);
+  $('exportDialog').close();
+  view.scope = 'key';
+  selectMode(button.dataset.mode, asset.group, asset.key, asset.role);
+  $('legend').focus();
+};
+function chooseExport(which){exportChoice=which;for(const n of $('exportGroups').querySelectorAll('input'))n.checked=which==='all'||(which==='core'?core.has(n.value):n.value===view.group);refreshExport();}
+function prepareExport(){const n=$('exportGroups');n.replaceChildren();for(const g of groups.values()){const lab=el('label','exp-item');const cb=el('input');cb.type='checkbox';cb.value=g.id;lab.append(cb,el('span','',g.full),el('small','',g.assets.length));n.append(lab);}for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>chooseExport(b.dataset.pick);$('exportSettings').onchange=e=>{if(e.target.closest('#exportGroups'))exportChoice='custom';refreshExport();};}
+$('exportOpen').onclick=()=>{if(exportChoice==='current')chooseExport('current');else refreshExport();openDialog('exportDialog');};
+function pngBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('浏览器未能编码 PNG。')),'image/png'));}
+async function makePng(asset, mode) {
+  const canvas = el('canvas'), ctx = sizeCanvas(canvas, asset.w, asset.h);
+  const layer = drawLayer(ctx, asset, mode);
+  if (layer.empty || layer.clipped) throw Error(pngPath(mode, asset) + ' 的键文为空或超出画布，请先修正。');
+  const blob = await pngBlob(canvas);
+  if (blob.size > asset.kb * 1024) throw Error(pngPath(mode, asset) + ' 超过 ' + asset.kb + ' KB。');
+  return blob;
+}
+$('singleExport').onclick = async () => {
+  if (busyFont || busyExport) return;
+  const asset = activeAsset(), mode = view.mode;
+  try {
+    const blob = await makePng(asset, mode);
+    saveBlob(blob, asset.name + '.png');
+    toast(`已生成${modes[mode].label}的 ${asset.name}.png`);
+  } catch (err) { toast(err.message); }
+};
+function lockExport(on){busyExport=on;$('exportSettings').disabled=on;for(const b of $('exportDialog').querySelectorAll('[data-close]'))b.disabled=on;$('exportGo').disabled=on;$('exportGo').querySelector('span').textContent=on?'正在生成…':'下载 ZIP';}
+$('exportGo').onclick = async () => {
+  if (busyExport || busyFont) return;
+  const {ready, clipped} = inspectExport();
+  if (!ready.length || clipped.length) { refreshExport(); return; }
+  lockExport(true);
+  const progress = $('exportProgress');
+  progress.hidden = false;
+  progress.max = ready.length;
+  progress.value = 0;
+  try {
+    // An explicitly empty mode still has a directory in the archive.
+    const files = modeIds.map(mode => ({name:mode + '/', bytes:new Uint8Array(0)}));
+    for (const [i, {mode, asset}] of ready.entries()) {
+      const name = pngPath(mode, asset);
+      say('exportStatus', `正在生成 ${i + 1} / ${ready.length} · ${name}`);
+      const blob = await makePng(asset, mode);
+      files.push({name, bytes:new Uint8Array(await blob.arrayBuffer())});
+      progress.value = i + 1;
+      if (i % 8 === 7) await new Promise(resolve => setTimeout(resolve, 0));
+    }
+    const zip = StudioZip.store(files);
+    const ids = new Set(ready.map(item => item.asset.group));
+    const groupLabel = ids.size === 1 ? groups.get(ready[0].asset.group).full.replace(/ · | /g, '') : '多组';
+    saveBlob(zip, `小艺字图-${groupLabel}-${ready.length}张.zip`);
+    say('exportStatus', `已生成 ${ready.length} 张透明 PNG（${(zip.size / 1024).toFixed(0)} KB），ZIP 已交给浏览器下载。`);
+  } catch (err) { say('exportStatus', '导出未完成：' + err.message); }
+  finally { lockExport(false); paint(); }
+};
+initNavigation();prepareExport();selectMode('base');
+new ResizeObserver(schedulePaint).observe($('keyboard'));
+window.addEventListener('resize', schedulePaint);
+})();
+</script></body></html>
