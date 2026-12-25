@@ -51,6 +51,139 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
 .mode-switch button { min-width: 64px; padding: 5px 8px; white-space: nowrap; }
 .mode-switch [data-mode="dark"][aria-pressed="true"] { background: #363944; color: #fff; }
 .editing-mode { color: var(--accent-ink); font-size: 12px; font-weight: 600; }
+/* Layer effects. The full editor is a draft so canceling does not touch any keys. */
+.fx-open,.fx-heading,.fx-row,.fx-actions,.fx-field,.fx-item,.fx-preset {display:flex;align-items:center}
+.fx-open {margin-top:14px;padding:7px 8px;width:100%;gap:8px;border:1px solid #e2ddf5;border-radius:7px;background:#f8f7ff;color:var(--accent-ink);font-size:12px}
+.fx-open:hover,.fx-open.has-fx {border-color:#bcb1eb;background:var(--soft)}
+.fx-icon,.fx-mini {display:grid;place-content:center;font:italic 600 17px/1 Georgia,serif;letter-spacing:-1px;color:var(--accent);padding-right:2px;flex:none}
+.fx-open svg {width:14px;height:14px}
+#fxSummary {margin-left:auto;font-size:11px;color:#736e8b}
+.has-fx #fxSummary {color:var(--accent-ink)}
+#fxDialog {width:min(932px,calc(100% - 28px));max-height:min(94vh,820px);max-height:min(94dvh,820px)}
+#fxScopeHint {flex:none;margin:0;padding:5px 15px;background:#f5f3ff;color:var(--accent-ink);font-size:11px;text-align:center}
+#fxColorHint {margin-top:4px;font-size:11px;color:var(--muted)}
+#fxDialog .dialog-head {padding:16px 22px}
+#fxDialog .dialog-actions {justify-content:space-between}
+#fxRamp {height:11px;border-radius:4px;box-shadow:inset 0 0 0 1px #0001}
+#fxCover {color:#975022;margin-top:5px}
+.fx-heading {gap:13px}
+.fx-heading .fx-icon {width:40px;height:40px;border-radius:11px;font-size:25px;background:var(--soft)}
+#fxTitle {font-size:18px;margin:0 0 2px}
+#fxContext,.fx-note {color:var(--muted);font-size:12px}
+#fxDialog .fx-scroll {padding:17px 22px 19px}
+.fx-presets {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:17px}
+.fx-preset {padding:0;overflow:hidden;background:var(--sample);border-radius:9px;flex-direction:column;position:relative}
+.fx-preset:after {content:'';position:absolute;inset:0;border:1px solid #25204214;border-radius:inherit}
+.fx-preset:hover:after {border-color:#9885df}
+.fx-preset[aria-pressed=true]:after {border:2px solid var(--accent)}
+.fx-preset[aria-pressed=true] span {color:var(--accent-ink);background:var(--soft)}
+.fx-preset canvas {height:54px;width:auto;max-width:100%;object-fit:contain}
+.fx-preset span {padding:5px 0 6px;width:100%;font-size:12px;font-weight:550;background:white;color:#4c5062}
+.fx-body {display:grid;grid-template-columns:158px minmax(0,1fr) 266px;grid-template-areas:'nav settings preview';align-items:start;gap:0}
+#fxNav {grid-area:nav;display:grid;gap:2px;background:#f6f6fa;border-radius:10px;padding:6px}
+.fx-item {gap:9px;padding:0 10px;border-radius:6px}
+.fx-item:hover {background:#efedf7}
+.fx-item.active {background:#e8e3fd;color:var(--accent-ink)}
+.fx-item.active button {font-weight:650}
+.fx-name {min-height:33px;flex:1;white-space:nowrap;display:block;text-align:left;padding:4px 0;font-size:13px}
+.fx-mini {width:15px;font-size:15px}
+.fx-settings {grid-area:settings;min-width:0;padding:0 24px}
+.fx-row {justify-content:space-between;gap:6px}
+.fx-title {height:38px;margin-bottom:10px;border-bottom:1px solid #ededf3;padding-bottom:9px}
+.fx-title h3 {font-size:14px}
+.fx-title .textbtn {font-size:11px}
+#fxFields {display:grid;gap:8px}
+.fx-field {gap:10px;min-width:0;min-height:29px}
+.fx-field>label:first-child {font-size:12px;color:#4a4d5d;min-width:65px;margin-right:auto}
+.fx-field select {width:62%;min-width:0;height:29px}
+.fx-field input[type=range] {appearance:none;min-width:36px;flex:1;width:0;accent-color:var(--accent);height:4px;margin:0 1px 0 4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--fill),#e8e7ef var(--fill))}
+.fx-field input[type=range]::-webkit-slider-thumb {appearance:none;width:13px;height:13px;border-radius:50%;border:2px solid white;background:var(--accent);box-shadow:0 0 0 1px #c8c0ef}
+.fx-field .num-unit {background:white;min-width:68px;justify-content:space-between}
+.fx-field .num-unit input {width:51px;padding:5px 0 5px 4px}
+.fx-field .color-chip {width:30px;height:25px}
+.fx-hex {width:88px;padding:5px 10px;font:12px var(--mono);min-width:0;border:1px solid #dedfe8;border-radius:5px}
+.fx-note {line-height:1.7;margin-top:13px;font-size:11px}
+.fx-proof {grid-area:preview;min-width:0;padding-left:20px;border-left:1px solid #ededf3;align-self:stretch}
+.fx-stage {display:grid;place-items:center;--preview-height:264px;height:var(--preview-height);overflow:hidden;border-radius:10px;background-color:#f0eff5;box-shadow:inset 0 0 0 1px #1c1e3912}
+.fx-stage[data-bg=dark] {background:#383d50}
+.fx-stage[data-bg=grid] {background-color:#fbfbfd;background-image:conic-gradient(#e9e9ef 25%,transparent 0 50%,#e9e9ef 0 75%,transparent 0);background-size:18px 18px}
+.fx-stage canvas {display:block;min-width:0;width:min(100%,calc(var(--preview-height) * var(--ratio)));height:auto}
+.fx-background {grid-template-columns:repeat(3,1fr);margin-top:10px}
+.fx-background button {font-size:11px}
+#fxStatus {text-align:center;margin-top:9px}
+#fxStatus.warn {color:#98501e}
+.fx-actions {gap:12px}
+.fx-actions .textbtn {font-weight:500}
+.fx-actions .textbtn:disabled {text-decoration:none}
+#fxClear {color:#656778;border-left:1px solid var(--line);padding-left:12px}
+#fxScope {padding:7px 6px;margin-right:3px}
+@media (max-width:870px) {
+  .fx-body {grid-template-columns:134px minmax(0,1fr) 210px}
+  .fx-proof {padding-left:13px}
+  .fx-settings {padding:0 14px}
+  .fx-field {gap:6px}
+  #fxDialog .fx-scroll {padding-inline:13px}
+  .fx-item {padding-inline:7px;gap:7px}
+  .fx-name {font-size:12px}
+}
+@media (max-width:720px) {
+  #fxDialog {width:calc(100% - 16px);max-height:calc(100dvh - 20px);border-radius:12px}
+  #fxDialog .dialog-head {padding:10px 13px}
+  .fx-heading {gap:9px}
+  .fx-heading .fx-icon {width:32px;height:32px;font-size:20px;border-radius:8px}
+  #fxTitle {font-size:16px}
+  #fxContext {font-size:10px}
+  #fxDialog .fx-scroll {padding:10px 12px}
+  .fx-presets {grid-template-columns:repeat(6,minmax(0,1fr));margin-bottom:8px;gap:6px;padding-bottom:3px}
+  .fx-preset span {font-size:11px;padding:3px 0 4px}
+  .fx-preset canvas {height:42px}
+  .fx-body {grid-template-areas:'preview preview' 'nav settings';grid-template-columns:120px minmax(0,1fr);gap:10px}
+  .fx-proof {padding:0 0 5px;background:white;border:0;position:sticky;top:-10px;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;align-items:center}
+  .fx-stage {grid-row:1 / span 3}
+  .fx-stage {--preview-height:clamp(104px,19dvh,144px)}
+  .fx-proof .fx-title {height:auto;flex-wrap:wrap;margin:0;padding:0;border:0}
+  .fx-title h3 {font-size:13px}
+  .fx-background,#fxStatus {margin:0}
+  #fxStatus {text-align:left}
+  .fx-note {font-size:10px;line-height:1.5}
+  .fx-settings {padding:0}
+  #fxDialog .dialog-actions {padding:10px 12px;flex-wrap:wrap;gap:6px}
+  .fx-actions {gap:10px}
+  .fx-actions:last-child {margin-left:auto}
+  .fx-actions .btn {min-height:32px;padding:6px 11px;font-size:12px}
+  #fxScope {margin:0;padding:6px;font-size:11px}
+}
+@media (max-width:870px) and (min-width:721px), (max-width:460px) {
+  .fx-proof .fx-title h3 {display:none}
+}
+@media (max-width:540px) {
+  .fx-presets {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px}
+  .fx-preset {flex-direction:row;border-radius:6px}
+  .fx-preset canvas {width:42%;height:32px}
+  .fx-preset span {height:32px;line-height:26px;font-size:10px;white-space:nowrap}
+  .fx-body {grid-template-areas:'preview' 'nav' 'settings';grid-template-columns:100%;gap:8px}
+  #fxNav {grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;gap:2px}
+  .fx-item {padding:0 5px;gap:5px}
+  .fx-name {min-height:30px;font-size:11px}
+  .fx-settings .fx-title {height:auto;padding:4px 0 6px}
+  .fx-actions {width:100%;justify-content:flex-end}
+  .fx-actions:first-child {justify-content:flex-start;gap:16px}
+  #fxScope {margin-right:auto}
+  .fx-proof {gap:4px 8px}
+  .fx-proof .fx-title {gap:2px}
+  .fx-proof .fx-title h3 {font-size:12px}
+  .fx-proof .guide-toggle {gap:3px;font-size:10px}
+  .fx-actions .textbtn {font-size:11px}
+  #fxFields {gap:7px}
+}
+@media (max-width:360px) {
+  .fx-item {padding:0 3px;gap:3px}
+  .fx-name {font-size:10px}
+  .fx-proof .fx-title h3 {display:none}
+  .fx-actions {gap:5px}
+  .fx-actions .btn {padding:5px 8px}
+}
+@media (max-height:550px) {.fx-proof {position:static}}
 </style>
 </head><body>
 <svg class="svg-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -92,12 +225,46 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
 <section class="controls stylebox"><div class="section-title"><h3>图层样式</h3><label class="sr-only" for="scope">样式作用范围</label><select id="scope" class="scope"><option value="group">作用于本组</option><option value="key">仅此键</option><option value="all">作用于所有组</option></select></div><div class="segment" id="roleTabs" aria-label="正在编辑的图层"><button data-role="main">主文本</button><button data-role="sub">辅助文本</button></div>
 <div class="field"><label for="legend">键面文字 <small>仅此键</small></label><input id="legend" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="留空则跳过本层"></div>
 <div class="field"><div class="labelline"><label for="colorHex">字体颜色</label><span class="unit">HEX</span></div><div class="colorline"><label class="color-chip" title="打开调色板"><input id="colorPick" type="color" aria-label="打开字体颜色选择器"></label><input id="colorHex" type="text" maxlength="7" spellcheck="false" aria-label="字体颜色十六进制值"><div id="swatches" class="swatches"></div></div></div>
+<button type="button" id="fxOpen" aria-haspopup="dialog" class="fx-open"><span class="fx-icon" aria-hidden="true">fx</span><b>图层效果</b><span id="fxSummary"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<p id="fxColorHint" hidden></p>
 <div class="field"><div class="labelline"><label for="fontSize">字号</label><span class="num-unit"><input type="number" min="4" max="256" step="1" id="fontSize"><span>px</span></span></div><input id="sizeRange" type="range" min="4" max="256" step="1" aria-label="字号滑块"></div>
 <div class="field"><div class="labelline"><label>水平对齐</label><div id="alignButtons" class="aligns"><button data-align="left" aria-label="左对齐" title="左对齐"><svg><use href="#i-left"/></svg></button><button data-align="center" aria-label="居中对齐" title="居中对齐"><svg><use href="#i-center"/></svg></button><button data-align="right" aria-label="右对齐" title="右对齐"><svg><use href="#i-right"/></svg></button></div></div></div><div class="field"><div class="labelline"><label>位置偏移</label><span class="unit">PX</span></div><div class="offsets"><label><span>X</span><input id="offsetX" type="number" min="-512" max="512" step="1" aria-label="水平位置偏移 X"></label><label><span>Y</span><input id="offsetY" type="number" min="-512" max="512" step="1" aria-label="垂直位置偏移 Y"></label></div></div><button class="textbtn resetbtn" id="resetStyle"><svg><use href="#i-reset"/></svg>还原当前范围的图层样式</button></section></aside>
 </div><footer class="page-foot"><span><svg><use href="#i-lock"/></svg>字体不离开浏览器</span><span>刷新后恢复默认设置</span></footer></main>
+<dialog id="fxDialog" aria-labelledby="fxTitle">
+  <header class="dialog-head">
+    <div class="fx-heading"><span class="fx-icon" aria-hidden="true">fx</span><div><h2 id="fxTitle">图层效果</h2><p id="fxContext"></p></div></div>
+    <button class="iconbtn" data-close aria-label="取消并关闭图层效果"><svg><use href="#i-x"/></svg></button>
+  </header>
+  <div class="dialog-scroll fx-scroll">
+    <div class="fx-presets" id="fxPresets" role="group" aria-label="效果预设"></div>
+    <div class="fx-body">
+      <div id="fxNav" role="group" aria-label="选择或开关效果"></div>
+      <section class="fx-settings">
+        <div class="fx-row fx-title"><h3 id="fxCurrent"></h3><button class="textbtn" id="fxReset">重置此项</button></div>
+        <div id="fxFields"></div>
+        <p class="fx-note" id="fxHint"></p>
+        <p class="fx-note warn" id="fxCover" hidden></p>
+      </section>
+      <section class="fx-proof">
+        <div class="fx-row fx-title"><h3>实时预览</h3><label class="guide-toggle"><input id="fxZoom" type="checkbox" autocomplete="off">放大</label><label class="guide-toggle"><input id="fxOriginal" type="checkbox" autocomplete="off">查看原字</label></div>
+        <div id="fxStage" class="fx-stage"><canvas id="fxPreview" aria-label="当前层效果预览"></canvas></div>
+        <div class="segment fx-background" id="fxBackground" role="group" aria-label="预览背景，不会导出">
+          <button data-bg="base">浅色</button><button data-bg="dark">深色</button><button data-bg="grid">透明</button>
+        </div>
+        <p class="fx-note" id="fxStatus" role="status"></p>
+      </section>
+    </div>
+  </div>
+  <p id="fxScopeHint" hidden>切换范围后，整套效果会替换范围内的同类图层效果，不改变字号、字色和位置。</p>
+  <footer class="dialog-actions">
+    <div class="fx-actions"><button id="fxCopy" class="textbtn">复制效果</button><button id="fxPaste" class="textbtn">粘贴效果</button><button id="fxClear" class="textbtn">清空效果</button></div>
+    <div class="fx-actions"><select id="fxScope" aria-label="效果作用范围"></select><button class="btn" data-close>取消</button><button id="fxApply" class="btn primary">应用效果</button></div>
+  </footer>
+</dialog>
+
 <dialog id="exportDialog" aria-labelledby="exportTitle"><div class="dialog-head"><div><div class="eyebrow">EXPORT ASSETS</div><h2 id="exportTitle">批量导出字图</h2></div><button class="iconbtn" data-close aria-label="关闭导出窗口"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">所选图层同时导出两套透明 PNG。浅色字图放在 <code>base/</code>，深色字图放在 <code>dark/</code>，两个目录使用相同的资源命名。</p><fieldset id="exportSettings"><legend class="sr-only">导出范围</legend><div class="section-title"><h3>选择分组</h3><div class="quick-choices"><button type="button" class="textbtn" data-pick="current">本组</button><button type="button" class="textbtn" data-pick="core">常用七组</button><button type="button" class="textbtn" data-pick="all">全选</button></div></div><div class="export-groups" id="exportGroups"></div><div class="section-title"><h3>导出图层</h3><div class="export-layers"><label><input type="checkbox" id="expMain" checked> 主文本</label><label><input type="checkbox" id="expSub" checked> 辅助文本</label></div></div></fieldset><div class="export-stats" id="exportStats" aria-live="polite"></div><div id="exportIssues" class="issue-list"></div><p class="export-status" id="exportStatus" role="status"></p><progress id="exportProgress" value="0" max="1" hidden></progress></div><div class="dialog-actions"><button class="btn" data-close>关闭</button><button class="btn primary" id="exportGo"><svg><use href="#i-download"/></svg><span>下载 ZIP</span></button></div></dialog>
 <dialog id="mapDialog" aria-labelledby="mapTitle"><div class="dialog-head"><div><div class="eyebrow">KEY MAPPING</div><h2 id="mapTitle">键文对照</h2></div><button class="iconbtn" data-close aria-label="关闭键文对照"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">只改图片上显示的文字，不改文件名。空白图层不导出；「—」表示规范没有这一层。</p><label class="map-select">资源分组<select id="mapGroup"></select></label><p class="map-note" id="mapNote"></p><div class="table-wrap"><table><thead><tr><th>表内换肤项</th><th>主文本</th><th>辅助文本</th></tr></thead><tbody id="mapRows"></tbody></table></div></div><div class="dialog-actions"><span class="muted">可从表格粘贴主、辅两列 · 修改即生效</span><button class="btn primary" data-close>完成</button></div></dialog>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><div class="eyebrow">STUDIO NOTES</div><h2 id="helpTitle">工作台使用说明</h2></div><button class="iconbtn" data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll help-content"><h3>01　选模式与字库</h3><p>在键盘预览上方选择浅色或深色模式。键文、颜色、字号、对齐和偏移按模式独立编辑。切换时会保留所选键位和图层。</p><p>两种模式共用已导入的 TTF、OTF、WOFF、WOFF2 或 ZIP 字库。深色模式默认跟随浅色字体，也可在「当前字体」里另选。刷新后需重新导入字体。</p><h3>02　排主字和辅助字</h3><p>点击预览键帽或文件名选层。「键面文字」只改一个键；字号、颜色、对齐和偏移默认改本组同类图层，也可切换为「仅此键」或「所有组」。范围内修改的属性会覆盖该属性原来的单键微调。</p><p>单键校样默认与选中的预览键帽同大。勾选「放大」可放大校样，不改变导出尺寸。拖动校样或用方向键微调当前层，Shift + 方向键移动 10 px。X 向右、Y 向下。预览键帽、参考线和棋盘底纹不会导出。</p><h3>03　核对并导出</h3><p>文件名、最大分辨率、大小上限逐项取自《资源文件命名规范.xlsx》的「规范要求」表。PNG 按表中最大画布输出；每张单独检查边界和大小。这里只生成常规态文字资源，不生成完整皮肤安装包。</p><p>表中没有逐键规定所有实显文字；26 键和 9 键字母参考设计示意；14 键辅助字、笔画等是可编辑预设，不是规范强制值。九键笔画的 8、9 键默认使用半角冒号和分号。键文对照支持从表格粘贴两列。</p><div class="preset-tools"><h3>备份我的设置</h3><p>保存一份方案 JSON 即可备份两种模式的键文、字号、颜色、对齐和位置。旧版单模式方案会载入浅色模式。自定义字体需单独导入。</p><div><button class="btn small" id="savePreset">保存方案 JSON</button><button class="btn small" id="loadPreset">载入方案 JSON</button><input id="presetInput" hidden type="file" accept=".json"></div></div></div><div class="dialog-actions"><button class="btn primary" data-close>开始制作</button></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><div class="eyebrow">STUDIO NOTES</div><h2 id="helpTitle">工作台使用说明</h2></div><button class="iconbtn" data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll help-content"><h3>01　选模式与字库</h3><p>在键盘预览上方选择浅色或深色模式。键文、颜色、字号、对齐和偏移按模式独立编辑。切换时会保留所选键位和图层。</p><p>两种模式共用已导入的 TTF、OTF、WOFF、WOFF2 或 ZIP 字库。深色模式默认跟随浅色字体，也可在「当前字体」里另选。刷新后需重新导入字体。</p><h3>02　排主字和辅助字</h3><p>点击预览键帽或文件名选层。「键面文字」只改一个键；字号、颜色、对齐和偏移默认改本组同类图层，也可切换为「仅此键」或「所有组」。范围内修改的属性会覆盖该属性原来的单键微调。</p><p>单键校样默认与选中的预览键帽同大。勾选「放大」可放大校样，不改变导出尺寸。拖动校样或用方向键微调当前层，Shift + 方向键移动 10 px。X 向右、Y 向下。预览键帽、参考线和棋盘底纹不会导出。</p><h3>03　添加图层效果</h3><p>点击「字体颜色」下的「图层效果」。勾选效果开关后，可叠加描边、斜面和浮雕、内外发光、内阴影、投影、光泽、颜色、渐变或图案。点击效果名称或调整参数会启用该项，取消勾选可关闭。混合选项中的「填充不透明度」调到 0% 可制作空心字。</p><p>顶部预设会替换当前效果组合，不改变字色、字号和位置。可以复制效果，再粘贴到其他键、图层或模式。预览背景不会导出。点「应用效果」后才会写入所选范围，取消则不保存。发光和投影不会扩大规范画布，若提示裁切，可调小效果或挪动文字。</p><h3>04　核对并导出</h3><p>文件名、最大分辨率、大小上限逐项取自《资源文件命名规范.xlsx》的「规范要求」表。PNG 按表中最大画布输出；每张单独检查边界和大小。这里只生成常规态文字资源，不生成完整皮肤安装包。</p><p>表中没有逐键规定所有实显文字；26 键和 9 键字母参考设计示意；14 键辅助字、笔画等是可编辑预设，不是规范强制值。九键笔画的 8、9 键默认使用半角冒号和分号。键文对照支持从表格粘贴两列。</p><div class="preset-tools"><h3>备份我的设置</h3><p>保存一份方案 JSON 即可备份两种模式的键文、字号、颜色、对齐、位置和图层效果（含自定义图案）。旧版单模式方案会载入浅色模式。自定义字体需单独导入。</p><div><button class="btn small" id="savePreset">保存方案 JSON</button><button class="btn small" id="loadPreset">载入方案 JSON</button><input id="presetInput" hidden type="file" accept=".json"></div></div></div><div class="dialog-actions"><button class="btn primary" data-close>开始制作</button></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div><noscript>请启用 JavaScript 以使用字体预览和 PNG 导出。</noscript>
 <script type="application/json" id="assetCatalog">[
   ["26-upper","q","main","q","26key_q_normal_title_image",140,224,500,61,"Q"],
@@ -406,6 +573,660 @@ const StudioZip = (() => {
   }
   return {store,listFonts,fontLimit};
 })();
+</script><script>/* Rasterize type at the PNG resolution. The editor, keyboard and export share
+ * this renderer. All distances are resource pixels, never CSS/device pixels. */
+const GlyphEffects = (() => {
+  'use strict';
+  const number = (label, value, min, max, unit='px', step=1) => ({type:'number', label, value, min, max, unit, step});
+  const color = (label, value) => ({type:'color', label, value});
+  const choice = (label, value, options) => ({type:'choice', label, value, options});
+  const opacity = (value=100, label='不透明度') => number(label, value, 0, 100, '%');
+  const angle = (value, label='角度') => number(label, value, -180, 180, '°');
+  const blur = value => number('大小', value, 0, 48);
+  const spread = () => number('扩展', 0, 0, 18);
+  const distance = value => number('距离', value, 0, 48);
+  const blend = (value='normal') => choice('混合模式', value, {
+    normal:'正常', multiply:'正片叠底', screen:'滤色', overlay:'叠加', soft:'柔光',
+    hard:'强光', darken:'变暗', lighten:'变亮', difference:'差值'
+  });
+  // Each field is independent so a group edit doesn't erase unrelated key overrides.
+  const sections = {
+    glow:{label:'外发光', hint:'从字形边缘向外发光。扩展增加光晕的实心部分。', fields:{
+      glowColor:color('颜色','#84C7FF'), glowOpacity:opacity(86), glowSpread:spread(), glowSize:blur(12)
+    }},
+    shadow:{label:'投影', hint:'角度表示光源方向。例如 90° 的光从上方照下，阴影朝下。', fields:{
+      shadowColor:color('颜色','#11162F'), shadowOpacity:opacity(55), shadowAngle:angle(105,'光源角度'),
+      shadowDistance:distance(5), shadowSpread:spread(), shadowSize:blur(6)
+    }},
+    stroke:{label:'描边', hint:'将填充不透明度调到 0%，可以只保留轮廓和其他效果。', fields:{
+      strokeColor:color('颜色','#7662D9'), strokeOpacity:opacity(), strokeWidth:number('大小',2,0.5,20,'px',0.5),
+      strokePosition:choice('位置','outside',{outside:'外部',center:'居中',inside:'内部'})
+    }},
+    innerShadow:{label:'内阴影',hint:'在字形内侧投下阴影，模拟凹陷的字面。',fields:{
+      innerShadowBlend:blend(), innerShadowColor:color('颜色','#17132B'), innerShadowOpacity:opacity(65),
+      innerShadowAngle:angle(120,'光源角度'), innerShadowDistance:distance(3), innerShadowSize:blur(4)
+    }},
+    innerGlow:{label:'内发光',hint:'选择从边缘或中心发光。细字体建议使用较小的光晕。',fields:{
+      innerGlowBlend:blend(), innerGlowColor:color('颜色','#B7EBFF'), innerGlowOpacity:opacity(85),
+      innerGlowSource:choice('源','edge',{edge:'边缘',center:'中心'}), innerGlowSize:blur(5)
+    }},
+    bevel:{label:'斜面和浮雕',hint:'改变光线方向、深度和高光来塑造字形的凹凸边缘。',fields:{
+      bevelStyle:choice('样式','inner',{inner:'内斜面',outer:'外斜面',both:'浮雕'}),
+      bevelDirection:choice('方向','up',{up:'上 · 凸起',down:'下 · 凹陷'}),
+      bevelDepth:number('深度',130,0,500,'%'), bevelSize:number('大小',4,1,24), bevelAngle:angle(120,'光源角度'),
+      bevelHighlight:color('高光颜色','#FFFFFF'), bevelLightOpacity:opacity(88,'高光强度'),
+      bevelShade:color('阴影颜色','#1C1640'), bevelShadeOpacity:opacity(65,'阴影强度')
+    }},
+    satin:{label:'光泽',hint:'沿笔画生成相互交叠的反光带。切换反相可调换明暗区域。',fields:{
+      satinBlend:blend(), satinColor:color('颜色','#997BFF'), satinOpacity:opacity(74), satinAngle:angle(25),
+      satinDistance:distance(4), satinSize:blur(5), satinInvert:choice('反相','off',{off:'关闭',on:'开启'})
+    }},
+    overlay:{label:'颜色叠加',hint:'保留原本的字体颜色。正常模式下 100% 的叠加色会覆盖下方的渐变和图案。',fields:{
+      overlayBlend:blend(), overlayColor:color('颜色','#755CDE'), overlayOpacity:opacity(100)
+    }},
+    gradient:{label:'渐变叠加',hint:'渐变跟随字形移动，-90° 表示从上往下。颜色叠加位于渐变上方。',fields:{
+      gradientBlend:blend(), gradientOpacity:opacity(),
+      gradientType:choice('样式','linear',{linear:'线性',radial:'径向',mirror:'对称',diamond:'菱形',angular:'角度'}),
+      gradientStops:choice('色标','two',{two:'双色',three:'三色'}),
+      gradientFrom:color('起始颜色','#4ED5FF'), gradientMid:color('中间颜色','#A992FF'), gradientTo:color('结束颜色','#783ED6'),
+      gradientAngle:angle(-90), gradientScale:number('缩放',100,10,250,'%')
+    }},
+    pattern:{label:'图案叠加',hint:'内置纹样使用所选颜色。自定义图片保留原色，最长边缩至 96 px，随方案保存。',fields:{
+      patternBlend:blend(), patternOpacity:opacity(85),
+      patternType:choice('图案','dots',{dots:'圆点',stripes:'条纹',grid:'网格',check:'棋盘格',waves:'波浪',custom:'自定义图片'}),
+      patternColor:color('图案颜色','#A395FF'), patternSize:number('平铺宽度',12,2,128), patternAngle:angle(0),
+      patternTile:{type:'image',label:'自定义图片',value:''}
+    }},
+    general:{label:'混合选项',hint:'图层不透明度影响文字和全部效果；填充不透明度只影响原本的字色。',fields:{
+      layerOpacity:opacity(100,'图层不透明度'), fillOpacity:opacity(100,'填充不透明度')
+    }}
+  };
+  const ids = Object.keys(sections).filter(id => id !== 'general');
+  const defaults = {}, validators = {};
+  // Only bounded raw RGBA tiles are stored, never URLs, markup or file paths.
+  function tileData(value) {
+    if (typeof value !== 'string' || value.length > 49160) return null;
+    const m = /^(\d{1,2})x(\d{1,2}):([a-zA-Z0-9+/]+={0,2})$/.exec(value);
+    if (!m) return null;
+    const w = Number(m[1]), h = Number(m[2]);
+    if (!w || !h || w > 96 || h > 96) return null;
+    try {
+      const pixels = atob(m[3]);
+      if (pixels.length === w*h*4) return {w, h, pixels};
+    } catch { /* Invalid base64. */ }
+    return null;
+  }
+  const checks = {
+    color: (v) => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v),
+    choice: (v,f) => typeof v === 'string' && Object.hasOwn(f.options,v),
+    number: (v,f) => Number.isFinite(v) && v>=f.min && v<=f.max && Number.isInteger(v/f.step),
+    image: (v) => v === '' || !!tileData(v)
+  };
+  for (const id of ids) {
+    defaults[id+'Enabled'] = false;
+    validators[id+'Enabled'] = value => typeof value === 'boolean';
+  }
+  for (const {fields} of Object.values(sections)) for (const [name,field] of Object.entries(fields)) {
+    defaults[name] = field.value;
+    validators[name] = value => checks[field.type](value,field);
+  }
+  const props = Object.keys(defaults);
+  const enabled = style => style.layerOpacity !== 100 || style.fillOpacity !== 100 || ids.some(id => style[id+'Enabled']);
+  const presets = [
+    {name:'冰蓝微光',bg:'#373F54',focus:'glow',style:{
+      overlayEnabled:true,overlayColor:'#DDF0FF',glowEnabled:true,glowColor:'#97CAFF',glowOpacity:98,glowSize:11,
+      shadowEnabled:true,shadowColor:'#000A25',shadowOpacity:82,shadowAngle:90,shadowDistance:7,shadowSize:7}},
+    {name:'紫粉霓虹',bg:'#221636',focus:'glow',style:{
+      gradientEnabled:true,gradientFrom:'#FFEEF8',gradientTo:'#F4A4FF',strokeEnabled:true,strokeColor:'#FF42C2',strokeWidth:1.5,
+      glowEnabled:true,glowColor:'#F028FA',glowOpacity:100,glowSize:16,glowSpread:3}},
+    {name:'奶油描边',bg:'#FFE6C6',focus:'stroke',style:{
+      overlayEnabled:true,overlayColor:'#ED814D',strokeEnabled:true,strokeColor:'#FFFEF2',strokeWidth:4,
+      shadowEnabled:true,shadowColor:'#AC5228',shadowSize:3,shadowSpread:4,shadowDistance:4,shadowAngle:90}},
+    {name:'鎏金浮雕',bg:'#302631',focus:'bevel',style:{
+      gradientEnabled:true,gradientStops:'three',gradientFrom:'#EDAD44',gradientMid:'#FFF5AF',gradientTo:'#C47629',
+      bevelEnabled:true,bevelStyle:'both',bevelHighlight:'#FFFCE2',bevelShade:'#74350B',bevelDepth:190,bevelSize:3,
+      shadowEnabled:true,shadowDistance:3,shadowSize:3}},
+    {name:'极光渐变',bg:'#EBF0FF',focus:'gradient',style:{
+      gradientEnabled:true,gradientStops:'three',gradientFrom:'#06C8C1',gradientMid:'#5C78F4',gradientTo:'#A035D3',gradientAngle:-60,
+      innerGlowEnabled:true,innerGlowColor:'#E3FDFF',innerGlowOpacity:35,innerGlowSize:3}},
+    {name:'复古印花',bg:'#F8EBD4',focus:'pattern',style:{
+      gradientEnabled:true,gradientFrom:'#F5976D',gradientTo:'#CD3A38',gradientOpacity:78,
+      patternEnabled:true,patternColor:'#FFF8DF',patternSize:7,patternAngle:30,
+      strokeEnabled:true,strokeColor:'#622B3D',strokeWidth:1.5,shadowEnabled:true,shadowColor:'#622B3D',shadowOpacity:100,
+      shadowSpread:1,shadowDistance:5,shadowSize:0,shadowAngle:130}}
+  ];
+  const rad = angle => angle*Math.PI/180;
+  const clamp = v => Math.max(0,Math.min(1,v));
+  const rgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255);
+  const mix = (a,b,k) => a+(b-a)*k;
+  function blendChannel(base, top, mode) {
+    switch (mode) {
+      case 'multiply': return base*top;
+      case 'screen': return base+top-base*top;
+      case 'overlay': return base<0.5 ? 2*base*top : 1-2*(1-base)*(1-top);
+      case 'hard': return top<0.5 ? 2*base*top : 1-2*(1-base)*(1-top);
+      case 'soft': {
+        const d = base<=0.25 ? ((16*base-12)*base+4)*base : Math.sqrt(base);
+        return top<=0.5 ? base-(1-2*top)*base*(1-base) : base+(2*top-1)*(d-base);
+      }
+      case 'lighten': return Math.max(base,top);
+      case 'darken': return Math.min(base,top);
+      case 'difference': return Math.abs(base-top);
+      default: return top;
+    }
+  }
+  function gradientSampler(s, w, h) {
+    const a = rad(s.gradientAngle), cos = Math.cos(a), sin = -Math.sin(a), scale = 100/s.gradientScale;
+    const span = Math.abs(w*cos)+Math.abs(h*sin) || 1;
+    const colors = [rgb(s.gradientFrom),rgb(s.gradientTo)], result = [0,0,0];
+    if (s.gradientStops === 'three') colors.splice(1,0,rgb(s.gradientMid));
+    return (x,y) => {
+      const u = x*cos+y*sin, v = y*cos-x*sin;
+      let t;
+      switch (s.gradientType) {
+        case 'radial': t = Math.hypot(x/w,y/h)*2*scale; break;
+        case 'mirror': t = Math.abs(u)*2*scale/span; break;
+        case 'diamond': t = (Math.abs(u)+Math.abs(v))*2*scale/span; break;
+        case 'angular': t = ((Math.atan2(v,u)/(2*Math.PI)+1)%1)*scale; break;
+        default: t = 0.5+u*scale/span;
+      }
+      t = clamp(t)*(colors.length-1);
+      const i = Math.min(colors.length-2,Math.floor(t));
+      for (let c=0;c<3;c++) result[c] = mix(colors[i][c],colors[i+1][c],t-i);
+      return result;
+    };
+  }
+  function patternSampler(s) {
+    const tile = s.patternType==='custom' && tileData(s.patternTile);
+    const a = rad(s.patternAngle), cos = Math.cos(a), sin = Math.sin(a), size = s.patternSize;
+    const result = [...rgb(s.patternColor),1];
+    return (x,y) => {
+      const u = (x*cos-y*sin)/size, v = (x*sin+y*cos)/size;
+      const dx = u-Math.floor(u), dy = v-Math.floor(v);
+      if (tile) {
+        const row = Math.floor(v*tile.w);
+        const i = (Math.min(tile.w-1,Math.floor(dx*tile.w))+((row%tile.h+tile.h)%tile.h)*tile.w)*4;
+        for (let c=0;c<4;c++) result[c] = tile.pixels.charCodeAt(i+c)/255;
+        return result;
+      }
+      let coverage;
+      switch (s.patternType) {
+        case 'stripes': coverage = 0.20-Math.abs(dx-0.5); break;
+        case 'grid': coverage = 0.075-Math.min(Math.abs(dx-0.5),Math.abs(dy-0.5)); break;
+        case 'check': coverage = (dx<0.5)===(dy<0.5) ? 1 : -1; break;
+        case 'waves': coverage = 0.095-Math.abs(dy-0.5-0.19*Math.sin(dx*2*Math.PI)); break;
+        default: coverage = 0.24-Math.hypot(dx-0.5,dy-0.5);
+      }
+      result[3] = clamp(coverage*size+0.5);
+      return result;
+    };
+  }
+  // Three separable box passes approximate a Gaussian, including on browsers
+  // without CanvasRenderingContext2D.filter. Outside the mask alpha is zero.
+  function soften(mask,w,h,size) {
+    if (!size) return mask;
+    let input = mask;
+    const tmp = new Float32Array(mask.length), out = new Float32Array(mask.length);
+    for (let pass=0;pass<3;pass++) {
+      const r = Math.floor((size+(pass===0 ? 1 : 0))/2);
+      if (!r) continue;
+      const divisor = 2*r+1;
+      for (let row=0;row<mask.length;row+=w) {
+        let sum = 0;
+        for (let x=0;x<Math.min(w,r);x++) sum += input[row+x];
+        for (let x=0;x<w;x++) {
+          if (x+r<w) sum += input[row+x+r];
+          if (x>r) sum -= input[row+x-r-1];
+          tmp[row+x] = sum/divisor;
+        }
+      }
+      for (let x=0;x<w;x++) {
+        let sum = 0;
+        for (let y=0;y<Math.min(h,r);y++) sum += tmp[y*w+x];
+        for (let y=0;y<h;y++) {
+          if (y+r<h) sum += tmp[(y+r)*w+x];
+          if (y>r) sum -= tmp[(y-r-1)*w+x];
+          out[y*w+x] = clamp(sum/divisor);
+        }
+      }
+      input = out;
+    }
+    return out;
+  }
+  const stamp = document.createElement('canvas');
+  const brush = stamp.getContext('2d',{willReadFrequently:true});
+  function render(layer,w,h,left,top) {
+    const {s,t,bounds,font} = layer;
+    const x0 = layer.x-left, y0 = layer.y-top;
+    stamp.width = w; stamp.height = h;
+    brush.font = font; brush.textAlign = 'left'; brush.textBaseline = 'alphabetic';
+    brush.direction = 'ltr'; brush.lineJoin = 'round';
+    function raster(line=0,fill=true) {
+      brush.clearRect(0,0,w,h);
+      if (fill) brush.fillText(t,x0,y0);
+      if (line) { brush.lineWidth = line; brush.strokeText(t,x0,y0); }
+      const pixels = brush.getImageData(0,0,w,h).data, alpha = new Float32Array(w*h);
+      for (let i=0;i<alpha.length;i++) alpha[i] = pixels[i*4+3]/255;
+      return alpha;
+    }
+    const mask = raster(), masks = new Map();
+    function blurred(size,expand=0) {
+      const id = size+':'+expand;
+      if (!masks.has(id)) masks.set(id,soften(expand ? raster(expand*2) : mask,w,h,size));
+      return masks.get(id);
+    }
+    function shifted(field,angle,distance) {
+      const dx = Math.round(Math.cos(rad(angle))*distance), dy = -Math.round(Math.sin(rad(angle))*distance);
+      return (x,y) => x+dx<0 || x+dx>=w || y+dy<0 || y+dy>=h ? 0 : field[(y+dy)*w+x+dx];
+    }
+    const shadow = s.shadowEnabled && shifted(blurred(s.shadowSize,s.shadowSpread),s.shadowAngle,s.shadowDistance);
+    const glow = s.glowEnabled && blurred(s.glowSize,s.glowSpread);
+    const stroke = s.strokeEnabled && raster(s.strokeWidth*(s.strokePosition==='center'?1:2),false);
+    const innerShadow = s.innerShadowEnabled && shifted(blurred(s.innerShadowSize),s.innerShadowAngle,s.innerShadowDistance);
+    const innerGlow = s.innerGlowEnabled && blurred(s.innerGlowSize);
+    const satin = s.satinEnabled && blurred(s.satinSize);
+    const satinA = satin && shifted(satin,s.satinAngle,s.satinDistance), satinB = satin && shifted(satin,s.satinAngle,-s.satinDistance);
+    const bevel = s.bevelEnabled && blurred(s.bevelSize);
+    const bevelStep = Math.max(1,s.bevelSize*0.48)*(s.bevelDirection==='up'?1:-1);
+    const light = bevel && shifted(bevel,s.bevelAngle,bevelStep), shade = bevel && shifted(bevel,s.bevelAngle,-bevelStep);
+    const centerX = (bounds.l+bounds.r)/2-left-0.5, centerY = (bounds.t+bounds.b)/2-top-0.5;
+    const gradient = s.gradientEnabled && gradientSampler(s,Math.max(1,bounds.r-bounds.l),Math.max(1,bounds.b-bounds.t));
+    const pattern = s.patternEnabled && patternSampler(s);
+    const base = rgb(s.color), fill = rgb(s.overlayColor), edge = rgb(s.strokeColor), halo = rgb(s.glowColor);
+    const cast = rgb(s.shadowColor), inset = rgb(s.innerShadowColor), rim = rgb(s.innerGlowColor), sheen = rgb(s.satinColor);
+    const high = rgb(s.bevelHighlight), low = rgb(s.bevelShade);
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d'), frame = ctx.createImageData(w,h), pixels = frame.data;
+    let r,g,b,alpha;
+    function over(c,amount,mode='normal') {
+      if (amount<=0) return;
+      if (mode!=='normal' && alpha) {
+        r = mix(r,blendChannel(r,c[0],mode),amount);
+        g = mix(g,blendChannel(g,c[1],mode),amount);
+        b = mix(b,blendChannel(b,c[2],mode),amount);
+        // Blend modes operate on the overlapping part only; transparent
+        // backdrop receives the source color, not opaque black.
+        const result = amount+alpha*(1-amount), uncovered = amount*(1-alpha)/result;
+        r = mix(r,c[0],uncovered); g = mix(g,c[1],uncovered); b = mix(b,c[2],uncovered);
+        alpha = result;
+      } else {
+        alpha += amount*(1-alpha);
+        const k = amount/alpha;
+        r = mix(r,c[0],k); g = mix(g,c[1],k); b = mix(b,c[2],k);
+      }
+    }
+    function relief(value) {
+      if (value>0) over(high,clamp(value)*s.bevelLightOpacity/100);
+      else over(low,clamp(-value)*s.bevelShadeOpacity/100);
+    }
+    let minX=w,minY=h,maxX=-1,maxY=-1,visible=false;
+    for (let y=0,i=0;y<h;y++) for (let x=0;x<w;x++,i++) {
+      const ink = mask[i];
+      const slope = bevel ? (shade(x,y)-light(x,y))*s.bevelDepth/100 : 0;
+      // Composite outside and inside separately, then apply glyph coverage
+      // exactly once. A hollow fill must not reveal the shadow through the ink.
+      r = g = b = alpha = 0;
+      if (ink<1) {
+        if (shadow) over(cast,shadow(x,y)*s.shadowOpacity/100);
+        if (glow) over(halo,glow[i]*s.glowOpacity/100);
+        if (stroke && s.strokePosition!=='inside') over(edge,stroke[i]*s.strokeOpacity/100);
+        if (bevel && s.bevelStyle!=='inner') relief(slope);
+      }
+      const outside = alpha*(1-ink), or = r*outside, og = g*outside, ob = b*outside;
+      if (ink) {
+        r = base[0]; g = base[1]; b = base[2]; alpha = s.fillOpacity/100;
+        if (pattern) {
+          const c = pattern(x-centerX,y-centerY);
+          over(c,c[3]*s.patternOpacity/100,s.patternBlend);
+        }
+        if (gradient) over(gradient(x-centerX,y-centerY),s.gradientOpacity/100,s.gradientBlend);
+        if (s.overlayEnabled) over(fill,s.overlayOpacity/100,s.overlayBlend);
+        if (satin) {
+          const v = Math.abs(satinA(x,y)-satinB(x,y));
+          over(sheen,(s.satinInvert==='on'?1-v:v)*s.satinOpacity/100,s.satinBlend);
+        }
+        if (innerGlow) {
+          const v = s.innerGlowSource==='center' ? innerGlow[i] : clamp((1-innerGlow[i])*1.8);
+          over(rim,v*s.innerGlowOpacity/100,s.innerGlowBlend);
+        }
+        if (innerShadow) over(inset,(1-innerShadow(x,y))*s.innerShadowOpacity/100,s.innerShadowBlend);
+        if (bevel && s.bevelStyle!=='outer') relief(slope);
+        if (stroke && s.strokePosition!=='outside') over(edge,stroke[i]*s.strokeOpacity/100);
+      }
+      const inside = alpha*ink, total = inside+outside;
+      const a = Math.round(total*s.layerOpacity*255/100);
+      if (!a) continue;
+      const k = i*4;
+      pixels[k] = (r*inside+or)*255/total; pixels[k+1] = (g*inside+og)*255/total;
+      pixels[k+2] = (b*inside+ob)*255/total; pixels[k+3] = a;
+      visible = true;
+      if (a>=4) { minX=Math.min(minX,x); minY=Math.min(minY,y); maxX=Math.max(maxX,x); maxY=Math.max(maxY,y); }
+    }
+    ctx.putImageData(frame,0,0);
+    return {canvas,minX,minY,maxX,maxY,visible};
+  }
+  // Reuse a cropped sprite while dragging at integer offsets. Bound the cache
+  // by pixels as well as count, including during a two-mode batch export.
+  const cache = new Map(); let cachedPixels = 0;
+  function draw(ctx,layer,asset) {
+    const {s,bounds} = layer;
+    if (layer.empty || !enabled(s)) return;
+    const pad = 3+Math.ceil(Math.max(
+      s.glowEnabled ? s.glowSize*1.5+s.glowSpread : 0,
+      s.shadowEnabled ? s.shadowSize*1.5+s.shadowSpread+s.shadowDistance : 0,
+      s.strokeEnabled ? s.strokeWidth : 0, s.bevelEnabled ? s.bevelSize*2 : 0,
+      s.innerGlowEnabled ? s.innerGlowSize : 0, s.innerShadowEnabled ? s.innerShadowSize : 0,
+      s.satinEnabled ? s.satinSize : 0));
+    // Bound very long, out-of-range legends to the visible work area.
+    const left = Math.max(-2*pad,Math.floor(bounds.l)-pad), top = Math.max(-2*pad,Math.floor(bounds.t)-pad);
+    const w = Math.min(asset.w+2*pad,Math.ceil(bounds.r)+pad)-left;
+    const h = Math.min(asset.h+2*pad,Math.ceil(bounds.b)+pad)-top;
+    if (w<=0 || h<=0) { layer.invisible = true; return; }
+    const key = JSON.stringify([layer.font,layer.t,layer.x-left,layer.y-top,w,h,s.color,...props.map(k=>s[k])]);
+    let sprite = cache.get(key);
+    if (!sprite) {
+      sprite = render(layer,w,h,left,top);
+      cachedPixels += w*h;
+      while (cache.size && (cache.size>=96 || cachedPixels>4000000)) {
+        const oldest = cache.keys().next().value, old = cache.get(oldest).canvas;
+        cachedPixels -= old.width*old.height;
+        cache.delete(oldest);
+      }
+    } else cache.delete(key);
+    cache.set(key,sprite);
+    layer.invisible = !sprite.visible;
+    layer.effectClipped = sprite.maxX>=0 && (left+sprite.minX<0 || top+sprite.minY<0 ||
+      left+sprite.maxX>=asset.w || top+sprite.maxY>=asset.h);
+    // E.g. a fully transparent fill with only a far-offset shadow. A
+    // visible sprite outside the destination must not yield an empty PNG.
+    if (layer.effectClipped && s.fillOpacity===0) {
+      const l=Math.max(0,-left), t=Math.max(0,-top), r=Math.min(w,asset.w-left), b=Math.min(h,asset.h-top);
+      layer.invisible = r<=l || b<=t || !sprite.canvas.getContext('2d').getImageData(l,t,r-l,b-t).data.some((v,i)=>i%4===3 && v);
+    }
+    if (ctx) {
+      ctx.save();
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(sprite.canvas,left,top);
+      ctx.restore();
+    }
+  }
+  return {sections, ids, defaults, validators, props, enabled, presets, draw};
+})();
+</script><script>/* Non-destructive edit session. Only changed effect fields are committed;
+ * presets, paste and clear intentionally replace the complete effect stack. */
+function createEffectEditor(options) {
+  'use strict';
+  const {$,el,selection,preview,commit} = options;
+  const {sections,ids,defaults,props,presets} = GlyphEffects;
+  const dialog = $('fxDialog'), nav = $('fxNav'), fields = $('fxFields');
+  const switches = new Map(), buttons = new Map();
+  let current, draft, edits, selected, clipboard, frame = 0;
+  const onlyEffects = style => Object.fromEntries(props.map(k=>[k,style[k]]));
+  const generalChanged = s => s.layerOpacity!==100 || s.fillOpacity!==100;
+  const active = s => ids.filter(id => s[id+'Enabled']);
+  const enabled = id => id==='general' ? generalChanged(draft) : draft[id+'Enabled'];
+  function button(label,cls) {
+    const b = el('button',cls,label); b.type = 'button'; return b;
+  }
+  function coveringLayer(s,below='base') {
+    if (s.overlayEnabled && s.overlayBlend==='normal' && s.overlayOpacity===100) return '颜色叠加';
+    if (below!=='gradient' && s.gradientEnabled && s.gradientBlend==='normal' && s.gradientOpacity===100) return '渐变叠加';
+    return '';
+  }
+  function summarize(s) {
+    const cover = coveringLayer(s);
+    $('fxColorHint').hidden = !cover;
+    if (cover) $('fxColorHint').textContent = `当前字色由「${cover}」控制。`;
+    const names = active(s).map(id=>sections[id].label);
+    if (generalChanged(s)) names.push('不透明度');
+    $('fxOpen').classList.toggle('has-fx',names.length>0);
+    $('fxOpen').title = names.length ? '已启用：'+names.join('、') : '添加描边、发光、阴影等图层效果';
+    $('fxSummary').textContent = names.length ? names[0]+(names.length>1?' +'+(names.length-1):'') : '10 种效果';
+  }
+  function background(mode) {
+    $('fxStage').dataset.bg = mode;
+    for (const b of $('fxBackground').children) b.setAttribute('aria-pressed',String(b.dataset.bg===mode));
+  }
+  $('fxBackground').onclick = e => { if (e.target.dataset.bg) background(e.target.dataset.bg); };
+  function renderPreview() {
+    frame = 0;
+    if (!dialog.open) return;
+    const original = $('fxOriginal').checked;
+    const layer = preview($('fxPreview'),original ? defaults : draft);
+    const {w,h} = current.asset, {l,r,t,b} = layer.bounds;
+    const canvas = $('fxPreview');
+    canvas.style.setProperty('--ratio',w/h);
+    const factor = Math.min(3,w/(r-l+8),h/(b-t+8));
+    canvas.style.transform = $('fxZoom').checked && !layer.empty && !layer.clipped && factor>1 ?
+      `scale(${factor}) translate(${(w-l-r)*50/w}%,${(h-t-b)*50/h}%)` : '';
+    const note = layer.empty ? '当前层文字为空，导出时跳过。' :
+      layer.clipped ? '文字超出画布，请调整字号或位置。' :
+      layer.invisible ? '此层完全透明，导出时会跳过。' :
+      layer.effectClipped ? '部分效果超出画布，导出时会裁切。' : '';
+    $('fxStatus').classList.toggle('warn',!!note);
+    $('fxStatus').textContent = note || (original ? '正在对比未加效果的原字。' :
+      `${current.asset.w} × ${current.asset.h} px · 仅导出透明字图`);
+  }
+  $('fxOriginal').onchange = $('fxZoom').onchange = renderPreview;
+  function sync() {
+    const covered = ['gradient','pattern'].includes(selected) && enabled(selected) && coveringLayer(draft,selected);
+    $('fxCover').hidden = !covered;
+    if (covered) $('fxCover').textContent = `「${covered}」盖住了当前效果，可降低它的不透明度或切换混合模式。`;
+    if ($('fxRamp')) {
+      const mid = draft.gradientStops==='three' ? draft.gradientMid+',' : '';
+      $('fxRamp').style.background = `linear-gradient(to right,${draft.gradientFrom},${mid}${draft.gradientTo})`;
+    }
+    for (const [id,box] of switches) box.checked = enabled(id);
+    for (const [id,b] of buttons) {
+      b.setAttribute('aria-pressed',String(id===selected));
+      b.parentElement.classList.toggle('active',id===selected);
+    }
+    for (const [i,b] of Array.from($('fxPresets').children).entries()) {
+      const preset = presets[i].style;
+      b.setAttribute('aria-pressed',String(props.every(k=>draft[k]===(preset[k]??defaults[k]))));
+    }
+    $('fxOriginal').checked = false;
+    $('fxPaste').disabled = !clipboard;
+    if (!frame) frame = requestAnimationFrame(renderPreview);
+  }
+  function update(changes) {
+    Object.assign(edits,changes);
+    Object.assign(draft,changes);
+    sync();
+  }
+  function adjust(key,value) {
+    if (!GlyphEffects.validators[key](value)) return;
+    const changes = {[key]:value};
+    if (selected!=='general') changes[selected+'Enabled'] = true;
+    update(changes);
+  }
+  function replaceAll(style,focus) {
+    update({...defaults,...style});
+    show(focus || active(draft)[0] || (generalChanged(draft)?'general':'glow'));
+  }
+  function drawSwatch(canvas,style) {
+    const ctx = canvas.getContext('2d'), font = 'bold 74px "Segoe UI", sans-serif';
+    ctx.font = font;
+    const t = 'Aa', m = ctx.measureText(t), x = (canvas.width+m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2;
+    const y = (canvas.height+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+    const bounds = {l:x-m.actualBoundingBoxLeft,r:x+m.actualBoundingBoxRight,t:y-m.actualBoundingBoxAscent,b:y+m.actualBoundingBoxDescent};
+    GlyphEffects.draw(ctx,{font,t,x,y,bounds,s:{...defaults,color:'#272539',...style}}, {w:canvas.width,h:canvas.height});
+  }
+  for (const [i,preset] of presets.entries()) {
+    const b = button('','fx-preset'), sample = el('canvas');
+    sample.width = 164; sample.height = 94; sample.setAttribute('aria-hidden','true');
+    b.dataset.preset = String(i); b.style.setProperty('--sample',preset.bg);
+    b.title = '应用预设：'+preset.name+'（替换当前效果组合）';
+    b.append(sample,el('span','',preset.name));
+    b.onclick = () => replaceAll(preset.style,preset.focus);
+    $('fxPresets').append(b);
+  }
+  for (const [id,section] of Object.entries(sections)) {
+    const row = el('div','fx-item'), b = button(section.label,'fx-name');
+    b.dataset.effect = id;
+    if (id==='general') row.append(el('span','fx-mini','fx'));
+    else {
+      const box = el('input'); box.type = 'checkbox'; box.id = id+'Enabled'; box.autocomplete = 'off';
+      box.setAttribute('aria-label','启用'+section.label);
+      box.onchange = () => { update({[id+'Enabled']:box.checked}); show(id); };
+      row.append(box);
+      switches.set(id,box);
+    }
+    b.onclick = () => {
+      if (id!=='general' && !enabled(id)) update({[id+'Enabled']:true});
+      show(id);
+    };
+    row.append(b); buttons.set(id,b); nav.append(row);
+  }
+  function numberField(row,key,f) {
+    const range = el('input'), value = el('input'), box = el('span','num-unit');
+    range.type = 'range'; value.type = 'number'; value.id = key; range.id = key+'Range';
+    range.setAttribute('aria-label',f.label+'滑块');
+    for (const n of [range,value]) { n.min=f.min; n.max=f.max; n.step=f.step; n.value=draft[key]; }
+    const fill = () => range.style.setProperty('--fill',`${(range.valueAsNumber-f.min)/(f.max-f.min)*100}%`);
+    fill();
+    function set(v) {
+      value.value = range.value = v;
+      fill();
+      adjust(key,v);
+    }
+    range.oninput = () => set(range.valueAsNumber);
+    value.oninput = () => {
+      const v = value.valueAsNumber;
+      if (GlyphEffects.validators[key](v)) { range.value = v; fill(); adjust(key,v); }
+    };
+    value.onchange = () => {
+      if (!Number.isFinite(value.valueAsNumber)) { value.value=draft[key]; return; }
+      set(Math.max(f.min,Math.min(f.max,Math.round(value.valueAsNumber/f.step)*f.step)));
+    };
+    value.onblur = () => { value.value=draft[key]; };
+    box.append(value,el('span','',f.unit)); row.append(range,box);
+  }
+  function colorField(row,key,f) {
+    const swatch = el('label','color-chip'), pick = el('input'), hex = el('input','fx-hex');
+    hex.type = 'text'; hex.spellcheck=false; hex.maxLength=7; hex.id=key; hex.autocomplete='off';
+    pick.type = 'color'; pick.id=key+'Pick'; pick.setAttribute('aria-label',f.label+'调色板');
+    function set(value) {
+      hex.value = value.toUpperCase(); pick.value = value; swatch.style.background = value;
+    }
+    set(draft[key]);
+    pick.oninput = () => { set(pick.value); adjust(key,hex.value); };
+    hex.onchange = () => {
+      let s = hex.value.trim().replace(/^#/,'');
+      if (/^[\da-f]{3}$/i.test(s)) s = [...s].map(c=>c+c).join('');
+      if (/^[\da-f]{6}$/i.test(s)) { set('#'+s); adjust(key,hex.value); }
+      else set(draft[key]);
+    };
+    swatch.append(pick); row.append(swatch,hex);
+  }
+  function choiceField(row,key,f) {
+    const select = el('select'); select.id=key;
+    for (const [v,label] of Object.entries(f.options)) {
+      if (key==='patternType' && v==='custom' && !draft.patternTile) continue;
+      select.add(new Option(label,v));
+    }
+    select.value=draft[key];
+    select.onchange = () => {
+      if (key==='patternType' && select.value==='custom') update({patternTile:draft.patternTile});
+      adjust(key,select.value);
+      if (key==='gradientStops' || key==='patternType') {
+        updateConditionalFields();
+      }
+    };
+    row.append(select);
+  }
+  function imageField(row,key) {
+    const input = el('input'), pick = button(draft.patternTile?'替换图片':'导入图片','btn small');
+    input.type='file'; input.accept='image/png,image/jpeg,image/webp'; input.hidden=true; input.id=key;
+    pick.onclick = () => input.click();
+    input.onchange = async () => {
+      const file = input.files[0], session = draft;
+      if (!file) return;
+      input.value='';
+      pick.disabled=true;
+      try {
+        if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size>8*1024*1024) {
+          throw Error('请选择 8 MB 以内的 PNG、JPG 或 WebP 图片。');
+        }
+        const image = await createImageBitmap(file);
+        try {
+          if (!dialog.open || draft!==session || !row.isConnected) return;
+          const ratio = Math.min(1,96/Math.max(image.width,image.height));
+          const c = el('canvas'); c.width = Math.max(1,Math.round(image.width*ratio)); c.height = Math.max(1,Math.round(image.height*ratio));
+          const ctx = c.getContext('2d'); ctx.imageSmoothingQuality='high'; ctx.drawImage(image,0,0,c.width,c.height);
+          const pixels = ctx.getImageData(0,0,c.width,c.height).data;
+          const tile = `${c.width}x${c.height}:`+btoa(String.fromCharCode(...pixels));
+          update({patternTile:tile,patternType:'custom',patternEnabled:true,patternSize:c.width<2?2:c.width});
+          show('pattern');
+        } finally { image.close(); }
+      } catch (e) { if (dialog.open && draft===session) alert('无法载入图案：'+e.message); }
+      finally { pick.disabled=false; }
+    };
+    row.append(input,pick);
+  }
+  function updateConditionalFields() {
+    if (selected==='gradient') $('gradientMid').closest('.fx-field').hidden = draft.gradientStops!=='three';
+    if (selected==='pattern') $('patternColor').closest('.fx-field').hidden = draft.patternType==='custom';
+  }
+  function show(id) {
+    selected = id;
+    const section = sections[id];
+    $('fxCurrent').textContent = section.label;
+    $('fxHint').textContent = section.hint;
+    fields.replaceChildren();
+    for (const [key,f] of Object.entries(section.fields)) {
+      const row = el('div','fx-field'), label = el('label','',f.label);
+      label.htmlFor=key; row.append(label);
+      ({number:numberField, color:colorField, choice:choiceField, image:imageField})[f.type](row,key,f);
+      fields.append(row);
+      if (key==='gradientStops') { const bar=el('div'); bar.id='fxRamp'; fields.append(bar); }
+    }
+    updateConditionalFields();
+    sync();
+  }
+  $('fxReset').onclick = () => {
+    const changes = Object.fromEntries(Object.keys(sections[selected].fields).map(k=>[k,defaults[k]]));
+    update(changes); show(selected);
+  };
+  $('fxCopy').onclick = () => {
+    clipboard = onlyEffects(draft); $('fxPaste').disabled = false;
+    $('fxCopy').textContent = '已复制';
+    setTimeout(() => $('fxCopy').textContent = '复制效果',1200);
+  };
+  $('fxPaste').onclick = () => { if (clipboard) replaceAll(clipboard); };
+  $('fxClear').onclick = () => replaceAll({},'glow');
+  for (const option of $('scope').options) $('fxScope').add(option.cloneNode(true));
+  function updateScopeHint() {
+    $('fxScopeHint').hidden = $('fxScope').value===current.scope;
+  }
+  $('fxScope').onchange = updateScopeHint;
+  $('fxApply').onclick = () => {
+    const scope = $('fxScope').value;
+    // Widening the target in this dialog copies the previewed stack, even
+    // when the user did not edit a slider. Never copy font/size or offsets.
+    commit(scope===current.scope ? edits : draft,scope);
+    dialog.close();
+  };
+  dialog.addEventListener('close',() => { cancelAnimationFrame(frame); frame=0; });
+  let swatchesReady = false;
+  $('fxOpen').onclick = () => {
+    current = selection(); draft = onlyEffects(current.style); edits = {};
+    $('fxContext').textContent = current.label;
+    $('fxScope').value = current.scope;
+    updateScopeHint();
+    $('fxZoom').checked = false;
+    background(current.mode);
+    if (!swatchesReady) {
+      for (const [i,c] of Array.from($('fxPresets').querySelectorAll('canvas')).entries()) drawSwatch(c,presets[i].style);
+      swatchesReady = true;
+    }
+    show(active(draft)[0] || (generalChanged(draft)?'general':'glow'));
+    dialog.showModal();
+    dialog.querySelector('.fx-scroll').scrollTop=0;
+    $('fxPresets').scrollLeft=0;
+  };
+  return {summarize};
+}
 </script><script>(() => {
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
@@ -441,7 +1262,7 @@ function defaultStyle(a, mode) {
   else if (a.group === '9-strokes') size = 72;
   else if (a.group === 'hand') size = a.w <= 112 ? 41 : 52;
   else size = a.w <= 112 ? 40 : 58;
-  return {size, color:modes[mode][a.role], align:'center', x:0, y:0};
+  return {...GlyphEffects.defaults, size, color:modes[mode][a.role], align:'center', x:0, y:0};
 }
 const sKey = asset => asset.group + '/' + asset.role;
 const pngPath = (mode, asset) => `${mode}/${asset.name}.png`;
@@ -449,7 +1270,7 @@ function style(asset, mode = view.mode) {
   const settings = settingsByMode[mode];
   return Object.assign(defaultStyle(asset, mode), settings.groups[sKey(asset)], settings.keys[asset.name]);
 }
-const validators={size:n=>Number.isInteger(n)&&n>=4&&n<=256,x:n=>Number.isInteger(n)&&Math.abs(n)<=512,y:n=>Number.isInteger(n)&&Math.abs(n)<=512,color:n=>typeof n==='string'&&/^#[\da-f]{6}$/i.test(n),align:n=>['left','center','right'].includes(n)};
+const validators={...GlyphEffects.validators,size:n=>Number.isInteger(n)&&n>=4&&n<=256,x:n=>Number.isInteger(n)&&Math.abs(n)<=512,y:n=>Number.isInteger(n)&&Math.abs(n)<=512,color:n=>typeof n==='string'&&/^#[\da-f]{6}$/i.test(n),align:n=>['left','center','right'].includes(n)};
 function sanitizeSettings(input){
   if(!input||![input.groups,input.keys,input.text].every(v=>v&&typeof v==='object'&&!Array.isArray(v)))throw Error('方案缺少分组、键位或键文设置。');
   const out=blankSettings(),validGroups=new Set(assets.map(sKey));
@@ -476,14 +1297,25 @@ function fontFamily(mode) {
 const paintCanvas=document.createElement('canvas'),measure=paintCanvas.getContext('2d');
 /* Use a stable Latin cap/baseline reference so j, a, commas and periods don't
  * float to unrelated heights. Horizontal centering uses each run's ink bounds. */
-function layout(a,ctx=measure,mode=view.mode){const t=legend(a,mode),s=style(a,mode);ctx.font=`${s.size}px ${fontFamily(mode)}`;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.direction='ltr';const m=ctx.measureText(t),ref=ctx.measureText('H'),left=m.actualBoundingBoxLeft,right=m.actualBoundingBoxRight,ascent=m.actualBoundingBoxAscent,descent=m.actualBoundingBoxDescent;
+function layout(a,ctx=measure,mode=view.mode,s=style(a,mode)){const t=legend(a,mode);ctx.font=`${s.size}px ${fontFamily(mode)}`;ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.direction='ltr';const m=ctx.measureText(t),ref=ctx.measureText('H'),left=m.actualBoundingBoxLeft,right=m.actualBoundingBoxRight,ascent=m.actualBoundingBoxAscent,descent=m.actualBoundingBoxDescent;
   const pad=Math.max(2,Math.round(a.w*.055)),x=(s.align==='left'?pad+left:s.align==='right'?a.w-pad-right:(a.w+left-right)/2)+s.x;
   const k=groups.get(a.group).keys.get(a.key),pos=a.role==='sub' ? 0.19 : k.sub ? 0.62 : 0.50;
   const y=a.h*pos+(ref.actualBoundingBoxAscent-ref.actualBoundingBoxDescent)/2+s.y;
   const empty=!t.trim(),bounds={l:x-left,r:x+right,t:y-ascent,b:y+descent};
-  return {t,s,x,y,empty,bounds,clipped:!empty&&(bounds.l<-.01||bounds.r>a.w+.01||bounds.t<-.01||bounds.b>a.h+.01)};
+  return {t,s,x,y,font:ctx.font,empty,bounds,clipped:!empty&&(bounds.l<-.01||bounds.r>a.w+.01||bounds.t<-.01||bounds.b>a.h+.01)};
 }
-function drawLayer(ctx,a,mode=view.mode){const l=layout(a,ctx,mode);if(!l.empty){ctx.fillStyle=l.s.color;ctx.fillText(l.t,l.x,l.y);}return l;}
+function drawLayer(ctx,asset,mode=view.mode,overrides) {
+  const s = Object.assign(style(asset,mode),overrides);
+  // Keep the original device-resolution vector path for plain text. Effects
+  // use PNG-space metrics even when the destination context is scaled.
+  const effects = GlyphEffects.enabled(s);
+  const layer = layout(asset,effects || !ctx ? measure : ctx,mode,s);
+  if (!layer.empty) {
+    if (effects) GlyphEffects.draw(ctx,layer,asset);
+    else if (ctx) { ctx.fillStyle = s.color; ctx.fillText(layer.t,layer.x,layer.y); }
+  }
+  return layer;
+}
 function sizeCanvas(c,w,h){if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);return ctx;}
 function drawKey(canvas, key, previewBounds) {
   const asset = key.main || key.sub;
@@ -521,10 +1353,14 @@ function paint() {
   paper.classList.toggle('isolated', isolated);
   if (isolated) drawLayer(sizeCanvas(proof, asset.w, asset.h), asset);
   else drawKey(proof, selected, $('zoomProof').checked ? null : capBounds);
-  const result = layout(asset);
-  $('proofStatus').classList.toggle('warn', result.empty || result.clipped);
-  say('proofStatus', result.empty ? '此层未填文字，导出时跳过。' : result.clipped ? '当前层文字超出画布，请减小字号或调整偏移。' : `透明 PNG · ≤ ${asset.kb} KB · 规范表第 ${asset.row} 行`);
-  $('singleExport').disabled = result.empty || result.clipped || busyFont || busyExport;
+  const result = drawLayer(null,asset);
+  const warning = result.empty ? '此层未填文字，导出时跳过。' :
+    result.clipped ? '当前层文字超出画布，请减小字号或调整偏移。' :
+    result.invisible ? '此层完全透明，请调整不透明度或效果。' :
+    result.effectClipped ? '部分效果超出画布，导出时会裁切。' : '';
+  $('proofStatus').classList.toggle('warn', !!warning);
+  say('proofStatus', warning || `透明 PNG · ≤ ${asset.kb} KB · 规范表第 ${asset.row} 行`);
+  $('singleExport').disabled = result.empty || result.clipped || result.invisible || busyFont || busyExport;
 }
 function initNavigation(){const nav=$('navGroups');for(const [section,code,items] of sections){const div=el('div','nav-section'),head=el('div','nav-label');head.append(el('span','',section),el('span','',code));div.append(head);for(const [id,title] of items){const g=groups.get(id),btn=el('button','nav-item');btn.dataset.group=id;btn.append(el('span','',title),el('span','num',g.assets.length));btn.setAttribute('aria-label',g.full+'，'+g.assets.length+' 项资源');div.append(btn);for(const sel of ['mobileGroup','mapGroup'])$(sel).add(new Option(g.full,id));}nav.append(div);}say('catalogCount',assets.length);}
 function ghost(which){const span=el('span','ghost side');span.setAttribute('aria-hidden','true');span.append(icon(which));return span;}
@@ -558,7 +1394,24 @@ function chooseKey(id,role){const k=activeGroup().keys.get(id);if(!k)return;view
 function updateSelection(){const k=activeKey(),a=activeAsset(),g=activeGroup();for(const b of $('keyboard').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===k.id));const display=/^\d+-(upper|lower)$/.test(g.id)?(g.id.endsWith('upper')?k.id.toUpperCase():k.id):k.label;say('keyName',display+(core.has(g.id)&&!display.includes('键')?' 键':''));
   $('proofPaper').style.setProperty('--ratio',a.w/a.h);say('proofSize',`${a.w} × ${a.h} px`);$('proofBed').classList.toggle('guides',$('guides').checked);const list=$('layerFiles');list.replaceChildren();for(const role of ['main','sub'])if(k[role]){const f=k[role],b=el('button','layerfile'+(role===view.role?' active':''));b.dataset.role=role;b.title=`规范要求 · 第 ${f.row} 行 · 切换到${roleName[role]}`;b.setAttribute('aria-pressed',String(role===view.role));b.append(el('b','',roleName[role]),el('code','',pngPath(view.mode,f)));list.append(b);}else{/* Missing layers are intentionally not synthesized. */}
   for(const b of $('roleTabs').querySelectorAll('button')){b.disabled=!k[b.dataset.role];b.setAttribute('aria-pressed',String(b.dataset.role===view.role));b.title=b.disabled?'规范中没有此图层':'';}updateControls();paint();}
-function updateControls(){const a=activeAsset(),s=style(a);const set=(id,v)=>{if($(id).value!==String(v))$(id).value=v;};set('legend',legend(a));set('fontSize',s.size);set('sizeRange',s.size);$('sizeRange').style.setProperty('--fill',(s.size-4)/252*100+'%');set('colorHex',s.color.toUpperCase());set('colorPick',s.color);$('colorPick').parentElement.style.background=s.color;set('offsetX',s.x);set('offsetY',s.y);set('scope',view.scope);for(const b of $('alignButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.align===s.align));say('dragHint',`拖动校样可移动${roleName[view.role]}，当前作用于${scopeName[view.scope]}。方向键微调 1 px。`);}
+const effectEditor = createEffectEditor({
+  $,el,
+  selection() {
+    const asset = activeAsset();
+    const label = [modes[view.mode].label,activeGroup().full,$('keyName').textContent,roleName[view.role]].join(' · ');
+    return {asset,label,style:style(asset),mode:view.mode,scope:view.scope};
+  },
+  preview(canvas,effects) {
+    const a = activeAsset();
+    return drawLayer(sizeCanvas(canvas,a.w,a.h),a,view.mode,effects);
+  },
+  commit(changes,scope) {
+    view.scope = scope;
+    if (Object.keys(changes).length) applyStyle(changes);
+    else updateControls();
+  }
+});
+function updateControls(){const a=activeAsset(),s=style(a);effectEditor.summarize(s);const set=(id,v)=>{if($(id).value!==String(v))$(id).value=v;};set('legend',legend(a));set('fontSize',s.size);set('sizeRange',s.size);$('sizeRange').style.setProperty('--fill',(s.size-4)/252*100+'%');set('colorHex',s.color.toUpperCase());set('colorPick',s.color);$('colorPick').parentElement.style.background=s.color;set('offsetX',s.x);set('offsetY',s.y);set('scope',view.scope);for(const b of $('alignButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.align===s.align));say('dragHint',`拖动校样可移动${roleName[view.role]}，当前作用于${scopeName[view.scope]}。方向键微调 1 px。`);}
 function editRole(role){if(activeKey()[role]){view.role=role;updateSelection();}}
 $('navGroups').addEventListener('click',e=>{const b=e.target.closest('[data-group]');if(b)selectGroup(b.dataset.group);});$('mobileGroup').onchange=e=>selectGroup(e.target.value);
 $('keyboard').onclick=e=>{const b=e.target.closest('.key');if(b)chooseKey(b.dataset.key);};for(const id of ['roleTabs','layerFiles'])$(id).onclick=e=>{const b=e.target.closest('[data-role]');if(b)editRole(b.dataset.role);};
@@ -645,7 +1498,8 @@ $('presetInput').onchange = async event => {
   const input = event.target, file = input.files[0];
   if (!file) return;
   try {
-    if (file.size > 1024 * 1024) throw Error('方案文件过大。');
+    // A 96 × 96 raw tile per layer in both modes still fits this limit.
+    if (file.size > 32 * 1024 * 1024) throw Error('方案文件过大。');
     const data = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
     const legacy = data?.version === 1;
     if (!legacy && data?.version !== 2) throw Error('不支持此版本的设置方案。');
@@ -676,17 +1530,20 @@ $('mapRows').addEventListener('paste',e=>{
 let exportChoice='current';
 function exportAssets(){const ids=new Set([...$('exportGroups').querySelectorAll('input:checked')].map(n=>n.value));return assets.filter(a=>ids.has(a.group)&&$(a.role==='main'?'expMain':'expSub').checked);}
 function inspectExport() {
-  const selected = exportAssets(), ready = [], empty = [], clipped = [];
+  const selected = exportAssets(), ready = [], empty = [], clipped = [], cropped = [];
   for (const mode of modeIds) {
     for (const asset of selected) {
       const item = {mode, asset};
-      const layer = layout(asset, measure, mode);
-      if (layer.empty) empty.push(item);
-      else if (layer.clipped) clipped.push(item);
-      else ready.push(item);
+      const layer = drawLayer(null,asset,mode);
+      if (layer.clipped) clipped.push(item);
+      else if (layer.empty || layer.invisible) empty.push(item);
+      else {
+        ready.push(item);
+        if (layer.effectClipped) cropped.push(item);
+      }
     }
   }
-  return {selected, ready, empty, clipped};
+  return {selected, ready, empty, clipped, cropped};
 }
 function issueLinks(title, items, open = false) {
   if (!items.length) return;
@@ -707,7 +1564,7 @@ function issueLinks(title, items, open = false) {
   $('exportIssues').append(details);
 }
 function refreshExport() {
-  const {selected, ready, empty, clipped} = inspectExport();
+  const {selected, ready, empty, clipped, cropped} = inspectExport();
   const baseCount = ready.filter(item => item.mode === 'base').length;
   const counts = [`浅色 ${baseCount} 张`, `深色 ${ready.length - baseCount} 张`];
   if (empty.length) counts.push(`留空跳过 ${empty.length} 项`);
@@ -716,7 +1573,8 @@ function refreshExport() {
     el('strong', '', `可导出 ${ready.length} 张 PNG`), el('div', '', counts.join(' · ')));
   $('exportIssues').replaceChildren();
   issueLinks('文字越界，请点击定位并调小字号或移动文字', clipped, true);
-  issueLinks('以下键文为空，本次不生成', empty);
+  issueLinks('效果超出画布的部分会被裁切，仍可导出。点击定位', cropped);
+  issueLinks('以下图层留空或全透明，本次不生成', empty);
   $('exportGo').disabled = busyFont || busyExport || !ready.length || !!clipped.length;
   say('exportStatus', clipped.length ? '请先修正越界项，或取消对应分组 / 图层。' : !selected.length ? '请选择至少一个分组和一个图层。' : '');
   $('exportProgress').hidden = true;
@@ -737,7 +1595,7 @@ function pngBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob
 async function makePng(asset, mode) {
   const canvas = el('canvas'), ctx = sizeCanvas(canvas, asset.w, asset.h);
   const layer = drawLayer(ctx, asset, mode);
-  if (layer.empty || layer.clipped) throw Error(pngPath(mode, asset) + ' 的键文为空或超出画布，请先修正。');
+  if (layer.empty || layer.invisible || layer.clipped) throw Error(pngPath(mode, asset) + ' 的键文为空、全透明或超出画布，请先修正。');
   const blob = await pngBlob(canvas);
   if (blob.size > asset.kb * 1024) throw Error(pngPath(mode, asset) + ' 超过 ' + asset.kb + ' KB。');
   return blob;
