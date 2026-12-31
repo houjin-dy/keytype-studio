@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light"><meta name="theme-color" content="#f7f7fa">
-<meta name="description" content="小艺输入法 5.0 皮肤按键字图制作工具。导入字体，校准主文本和辅助文本，按命名规范导出透明 PNG。">
+<meta name="description" content="小艺输入法 5.0 皮肤按键字图制作工具。导入字体，校准主辅文本与语言切换图标，按命名规范导出透明 PNG。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%235c49bf'/%3E%3Cpath d='m8 14 12-6 12 6-12 6zM8 20l12 6 12-6M8 26l12 6 12-6' fill='none' stroke='white' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>字键工坊 · 小艺输入法字图工作台</title><style>:root{--ink:#202331;--muted:#666b7c;--line:#e3e4ec;--accent:#6251c4;--accent-ink:#5040aa;--soft:#f1eeff;--mono:"Cascadia Code",Consolas,"SFMono-Regular",monospace;--ui:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-family:var(--ui);color:var(--ink);background:#f7f7fa;font-synthesis:weight}*{box-sizing:border-box}body{margin:0;min-width:300px;font-size:14px;line-height:1.5}button,input,select{font:inherit;color:inherit}button,select,input[type=color],input[type=checkbox],input[type=range]{cursor:pointer}button{border:0;background:none}button:disabled,input:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #9e8df3;outline-offset:2px}button{transition:background .15s,color .15s,box-shadow .15s}input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;vertical-align:-2px;margin:0}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}.svg-bank{position:absolute;width:0;height:0;overflow:hidden}h1,h2,h3,p{margin:0}h2,h3{font-weight:650}button svg{pointer-events:none}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}.topbar{background:#fff;border-bottom:1px solid var(--line)}.topwrap,.shell{max-width:1620px;margin:auto;padding-inline:clamp(16px,3vw,50px)}.topwrap{height:67px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px}.logomark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#5b49b6;box-shadow:inset 0 0 0 1px #ffffff21;color:white}.logomark svg{width:25px;height:25px;stroke-width:2}.brand b{display:block;font-size:17px;letter-spacing:1.8px;line-height:1.35}.brand small{display:block;font:700 8px/1.4 var(--mono);letter-spacing:1.3px;color:#66647e}.brand-divider{width:1px;height:23px;background:var(--line)}.topcontext{font-size:12px;color:var(--muted)}.topactions{margin-left:auto;display:flex;align-items:center;gap:18px}.local-badge,.live-pill{font-size:11px;display:inline-flex;align-items:center;gap:6px}.local-badge{color:#496359}.local-badge i,.live-pill i,.stage-dot{width:6px;height:6px;border-radius:50%;display:inline-block;background:#52947b}.btn{background:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;border-radius:8px;border:1px solid #dcdde6;padding:8px 15px;font-weight:600;white-space:nowrap;font-size:13px}.btn:hover:not(:disabled){background:#f5f4f9;border-color:#c8c5d9}.btn.primary{color:white;background:var(--accent);border-color:var(--accent);box-shadow:0 2px 4px #45388122}.btn.primary:hover:not(:disabled){background:#5040ad;border-color:#5040ad}.btn.quiet{border-color:transparent;color:#545767;font-weight:500;min-height:33px;padding:4px 0 4px 8px}.btn.quiet svg{width:16px}.btn.small{min-height:33px;padding:5px 10px;font-size:12px}.btn.small svg{width:14px;height:14px}.textbtn{color:var(--accent-ink);padding:3px 0;font-size:12px;font-weight:600}.textbtn:hover{text-decoration:underline}.hero{padding:31px 0 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}.eyebrow,.tinycap,.stage-kicker,.stage-code,.unit,.dimension{font-family:var(--mono)}.eyebrow{color:var(--accent-ink);font-weight:650;letter-spacing:1.7px;font-size:10px;display:flex;align-items:center;gap:8px}.dash{width:18px;height:2px;background:#8777d5}.edition{color:#858092;letter-spacing:1px}.hero h1{font-size:clamp(26px,2.5vw,37px);line-height:1.3;letter-spacing:-1.5px;margin:6px 0 4px;font-weight:700}.hero p{color:var(--muted);font-size:13px}.hero-actions{display:flex;gap:10px}.workbench{display:grid;grid-template-columns:clamp(163px,14vw,212px) minmax(0,1fr) clamp(259px,21vw,314px);gap:16px;align-items:start}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 5px #23213404;overflow:hidden}.cardhead{min-height:53px;padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ececf1}.cardhead h2{display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}.cardhead h2 svg{color:#66647d;width:17px;height:17px}.count{background:#f1f1f6;color:#666778;border-radius:5px;font:600 11px var(--mono);padding:4px 7px}.nav-groups{padding:3px 10px 13px}.nav-section{margin-top:17px}.nav-label{padding:0 8px 6px;display:flex;align-items:center;justify-content:space-between;color:#666978;font-size:11px;font-weight:650;letter-spacing:.5px}.nav-label span:last-child{font:10px var(--mono);letter-spacing:.8px;color:#878b99}.nav-item{min-height:31px;width:100%;display:flex;align-items:center;justify-content:space-between;border-radius:6px;padding:4px 9px 4px 14px;text-align:left;font-size:12px;margin:1px 0;color:#4a4d5b;border-left:2px solid transparent}.nav-item:hover{background:#f6f6f9}.nav-item[aria-current=true]{color:var(--accent-ink);background:var(--soft);border-left-color:#7664d5;font-weight:650}.nav-item .num{font:11px var(--mono);color:#898b97}.nav-item[aria-current=true] .num{color:var(--accent-ink)}.library-foot{border-top:1px solid var(--line);color:#767987;display:flex;gap:7px;align-items:center;padding:12px 15px;font-size:10px}.library-foot svg{width:13px;height:13px}.mobile-groups{display:none}.center-pane{display:grid;gap:16px;min-width:0}.live-pill{color:#4e7160;background:#f0f7f3;border:1px solid #ddece4;padding:2px 7px;border-radius:20px;font-size:10px}.stage{--key-bg:#f0f0f6;--key-edge:#c7c6d4;--ghost-bg:#313443;--ghost-text:#a1a1b6;position:relative;isolation:isolate;overflow:hidden;margin:13px 13px 0;border-radius:10px;background-color:#242635;background-image:radial-gradient(ellipse at 80% 8%,#55507335,transparent 60%),radial-gradient(#a8a1c02c .75px,transparent .9px);background-size:auto,12px 12px;padding:18px clamp(12px,1.8vw,29px) 13px;color:white}.stage.dark-keys{--key-bg:#363944;--key-edge:#21232b;--ghost-bg:#2a2d39}.stage-meta,.stage-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px}.stage-kicker{font-size:9px;letter-spacing:1.8px;color:#b6b1ca}.stage-meta h3{font-size:clamp(16px,1.4vw,21px);letter-spacing:.2px;margin-top:1px}.stage-code{align-self:flex-start;font-size:10px;letter-spacing:.6px;border:1px solid #ffffff36;color:#ccc9db;border-radius:5px;padding:2px 7px}.keyboard{position:relative;container-type:inline-size;margin:18px 0 16px;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 /* Only one dimension is constrained. Each cap gets its own PNG aspect ratio. */
@@ -40,7 +40,7 @@
 .proof-paper canvas { touch-action:none; cursor:move; }
 .guide-x,.guide-y{pointer-events:none;position:absolute;display:none}.guides .guide-x,.guides .guide-y{display:block}.guide-x{left:0;right:0;top:50%;border-top:1px dashed #9179d372}.guide-y{top:0;bottom:0;left:50%;border-left:1px dashed #9179d372}.dimension{color:#747586;font-size:10px;text-align:center;letter-spacing:.2px;margin-top:4px;white-space:nowrap}.tinycap{font-size:9px;color:#868897;font-weight:600;letter-spacing:1.25px}.proof-detail{min-width:0}.proof-detail h3{font-size:19px;line-height:1.3;margin:2px 0 8px}.layers-list{display:grid;gap:3px}.layerfile{color:#65697a;background:#f6f6fa;border:1px solid transparent;border-radius:5px;padding:4px 7px;text-align:left;display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 5px;width:100%;min-width:0}.layerfile.active{background:#f4f1ff;border-color:#e6defc;color:#6353a3}.layerfile b{font-size:10px;font-weight:600}.layerfile code{font:10px/1.4 var(--mono);overflow-wrap:anywhere}.info-line{color:var(--muted);font-size:11px;margin:7px 0;line-height:1.5}.info-line.warn,.warn{color:#995323}.cardnote{border-top:1px solid #ededf3;padding:8px 16px;background:#fbfbfd;font-size:11px;color:#74778a}.controls{padding:14px 16px 15px}.controls+.controls{border-top:1px solid var(--line)}.section-title,.labelline{display:flex;align-items:center;justify-content:space-between;gap:6px}.section-title{margin-bottom:10px}.section-title h3,.help-content h3{font-size:13px}.section-title>span,.field label small{color:#7d8190;font-size:10px;font-weight:400}.dropzone{width:100%;min-height:62px;border:1px dashed #bcb2de;background:#f8f6ff;border-radius:8px;display:flex;align-items:center;padding:8px 10px;gap:9px;text-align:left;color:var(--accent-ink)}.dropzone:hover,.dropzone.dragover{background:#eee9ff;border-color:var(--accent)}.font-icon{font-family:Georgia,serif;letter-spacing:-2px;font-size:27px;line-height:1}.drop-copy{min-width:0;flex:1}.drop-copy b,.drop-copy small{display:block}.drop-copy b{font-size:12px}.drop-copy small{color:#79748d;font-size:10px;margin-top:1px}.dropzone>svg{width:16px;height:16px}.font-current{display:flex;align-items:center;gap:9px;margin-top:9px}.font-current label{white-space:nowrap;color:var(--muted);font-size:11px}.font-current select,.map-select select,.mobile-groups select{min-width:0;flex:1;width:0}select{background:#fff;border:1px solid #dedfe8;border-radius:5px;padding:4px 5px;font-size:12px}.font-status{color:var(--muted);font-size:11px;overflow-wrap:anywhere}.font-status:not(:empty){margin-top:5px}.font-status.error,.error{color:#aa3c38}.scope{font-size:10px;background:#f6f6fa;border:1px solid #e6e6ed;color:#565968}.segment{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#ededf3;border-radius:7px;gap:3px}.segment button{padding:5px 3px;border-radius:5px;font-size:12px;color:#676978}.segment button[aria-pressed=true]{background:white;color:var(--accent-ink);box-shadow:0 1px 4px #302c4d1a;font-weight:650}.field{margin-top:12px}.field>label,.labelline>label{font-size:12px;font-weight:600}.field>label{display:flex;align-items:center;gap:6px;margin-bottom:4px}.field>input[type=text],.map-select select,table input{width:100%;border:1px solid #dedfe8;border-radius:6px;padding:5px 9px;background:#fff;line-height:1.4;min-height:31px}.unit{font-size:9px;letter-spacing:1px;color:#898b99}.colorline{display:flex;align-items:center;gap:7px;margin-top:4px}.color-chip{position:relative;flex:none;border-radius:5px;border:1px solid #0002;width:24px;height:24px;overflow:hidden}.color-chip input{position:absolute;inset:-8px;width:40px;height:40px;opacity:0}.color-chip:focus-within{outline:2px solid var(--accent)}#colorHex{height:28px;min-width:0;width:78px;border:1px solid #dedfe8;border-radius:5px;font:12px var(--mono);padding:4px 6px}.swatches{display:flex;gap:5px;margin-left:auto}.swatch{width:17px;height:17px;border-radius:50%;border:1px solid #0002;padding:0;box-shadow:0 0 0 1px #fff}.swatch:hover{outline:2px solid #c9c2e6}.num-unit{display:flex;align-items:center;border:1px solid #dedfe8;border-radius:5px;gap:2px;padding-right:6px;font:10px var(--mono);color:#77798a}.num-unit input{border:0;background:none;width:48px;text-align:center;font:12px var(--mono);color:var(--ink);padding:4px 0 4px 5px}.field input[type=range]{appearance:none;width:100%;height:4px;display:block;margin:10px 0 6px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--fill),#e8e7ef var(--fill))}.field input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 1px #9c91d3}.field input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid white;box-shadow:0 0 0 1px #9c91d3}.aligns{display:flex;padding:2px;gap:1px;background:#f0f0f5;border-radius:5px}.aligns button{width:28px;height:23px;display:grid;place-items:center;border-radius:3px;color:#717588}.aligns svg{width:15px;height:15px}.aligns button[aria-pressed=true]{color:var(--accent-ink);background:white;box-shadow:0 1px 2px #0001}.offsets{display:flex;gap:7px;margin-top:5px}.offsets label{font:11px var(--mono);display:flex;align-items:center;flex:1;min-width:0;border:1px solid #dedfe8;border-radius:6px;padding:3px 5px 3px 8px;color:#7b7e8e}.offsets input{border:0;min-width:0;width:100%;text-align:right;font:12px var(--mono);color:var(--ink)}.resetbtn{display:flex;align-items:center;gap:5px;margin-top:13px;color:#717487;font-size:10px;font-weight:500}.resetbtn svg{width:13px;height:13px}.page-foot{display:flex;justify-content:space-between;gap:15px;color:#777a89;font-size:11px;margin:17px 0 24px}.page-foot svg{width:13px;height:13px}.muted{color:var(--muted);font-size:12px}
 /* Dialogs keep their actions in view, even on a short mobile viewport. */
-dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;border-radius:15px;width:min(580px,calc(100% - 24px));max-width:none;max-height:min(86vh,800px);max-height:min(86dvh,800px);box-shadow:0 20px 80px #1e193b38}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#211f35a1}.dialog-head,.dialog-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 21px}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{font-size:22px;letter-spacing:-.5px;margin-top:3px}.dialog-head .eyebrow{font-size:9px}.iconbtn{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:#6b6c7c}.iconbtn:hover{background:#f0f0f6}.dialog-scroll{min-height:0;overflow:auto;padding:16px 21px}.dialog-intro,.help-content p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:14px}.dialog-actions{border-top:1px solid var(--line);justify-content:flex-end;background:#fafafd}.dialog-actions .muted{margin-right:auto}fieldset{border:0;padding:0;margin:0;min-width:0}.quick-choices,.export-layers{display:flex;gap:10px;align-items:center}.quick-choices .textbtn{font-size:11px}.export-groups{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:17px}.exp-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;min-height:32px;padding:5px 8px;font-size:12px}.exp-item:has(input:checked){border-color:#c6bbf0;background:#f5f2ff}.exp-item small{margin-left:auto;color:#818395;font:10px var(--mono)}.export-layers{font-size:12px}.export-stats{border-radius:8px;background:#f4f3f9;padding:10px 12px;font-size:12px}.export-stats strong{color:var(--accent-ink);font-family:var(--mono);font-size:16px}.export-status:not(:empty){margin-top:10px}.export-status{font-size:12px;color:#626779}.issue-list{font-size:11px;overflow-wrap:anywhere}.issue-list details{margin-top:8px}.issue-list summary{cursor:pointer;color:#875324}.issue-list ul{padding-left:18px;max-height:135px;overflow:auto}.issue-list button{text-align:left;overflow-wrap:anywhere;color:var(--accent-ink);padding:3px}.dialog-scroll progress{width:100%;accent-color:var(--accent);height:8px}.map-select{display:flex;gap:9px;align-items:center;font-weight:600;font-size:12px;margin-bottom:10px}.map-select select{flex:0 1 220px;width:auto}.table-wrap{border:1px solid var(--line);border-radius:7px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}th,td{text-align:left;border-bottom:1px solid #ededf3;padding:5px 8px}th{background:#f3f3f8;color:#555b6c;font-size:11px}th:first-child{width:38%}tr:last-child td{border-bottom:0}td small{display:block;color:#808397;font-size:10px}td input{min-width:0;width:100%;font-family:var(--ui);font-size:12px}td.no-layer{color:#888b98}.help-content h3{margin:3px 0 4px}.help-content p{margin-bottom:12px}.preset-tools{background:#f6f5fa;border-radius:8px;padding:10px 12px}.preset-tools .btn{margin-right:5px}.toast{position:fixed;z-index:8;left:50%;bottom:18px;transform:translateX(-50%);background:#282638;color:#fff;border:1px solid #ffffff35;box-shadow:0 3px 12px #1e1a3a33;border-radius:8px;padding:9px 15px;max-width:calc(100vw - 25px);font-size:12px;overflow-wrap:anywhere;pointer-events:none}[hidden]{display:none!important}
+dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;border-radius:15px;width:min(580px,calc(100% - 24px));max-width:none;max-height:min(86vh,800px);max-height:min(86dvh,800px);box-shadow:0 20px 80px #1e193b38}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#211f35a1}.dialog-head,.dialog-actions{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 21px}.dialog-head{border-bottom:1px solid var(--line)}.dialog-head h2{font-size:22px;letter-spacing:-.5px;margin-top:3px}.dialog-head .eyebrow{font-size:9px}.iconbtn{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;color:#6b6c7c}.iconbtn:hover{background:#f0f0f6}.dialog-scroll{min-height:0;overflow:auto;padding:16px 21px}.dialog-intro,.help-content p{color:var(--muted);font-size:12px;line-height:1.8;margin-bottom:14px}.dialog-actions{border-top:1px solid var(--line);justify-content:flex-end;background:#fafafd}.dialog-actions .muted{margin-right:auto}fieldset{border:0;padding:0;margin:0;min-width:0}.quick-choices,.export-layers{display:flex;gap:10px;align-items:center}.quick-choices .textbtn{font-size:11px}.export-groups{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:17px}.exp-item{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:6px;min-height:32px;padding:5px 8px;font-size:12px}.exp-item:has(input:checked){border-color:#c6bbf0;background:#f5f2ff}.exp-item small{margin-left:auto;color:#818395;font:10px var(--mono)}.export-layers{font-size:12px}.export-stats{border-radius:8px;background:#f4f3f9;padding:10px 12px;font-size:12px}.export-stats strong{color:var(--accent-ink);font-family:var(--mono);font-size:16px}.export-status:not(:empty){margin-top:10px}.export-status{font-size:12px;color:#626779}.issue-list{font-size:11px;overflow-wrap:anywhere}.issue-list details{margin-top:8px}.issue-list summary{cursor:pointer;color:#875324}.issue-list ul{padding-left:18px;max-height:135px;overflow:auto}.issue-list button{text-align:left;overflow-wrap:anywhere;color:var(--accent-ink);padding:3px}.dialog-scroll progress{width:100%;accent-color:var(--accent);height:8px}.map-select{display:flex;gap:9px;align-items:center;font-weight:600;font-size:12px;margin-bottom:10px}.map-select select{flex:0 1 220px;width:auto}.table-wrap{border:1px solid var(--line);border-radius:7px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}th,td{text-align:left;border-bottom:1px solid #ededf3;padding:5px 8px}th{background:#f3f3f8;color:#555b6c;font-size:11px}th:first-child{width:38%}tr:last-child td{border-bottom:0}td small{display:block;color:#808397;font-size:10px}td input{min-width:0;width:100%;font-family:var(--ui);font-size:12px}td.no-layer{color:#888b98}.help-content h3{margin:3px 0 4px}.help-content p{margin-bottom:12px}.help-content a{color:var(--accent-ink);text-underline-offset:3px}.preset-tools{background:#f6f5fa;border-radius:8px;padding:10px 12px}.preset-tools .btn{margin-right:5px}.toast{position:fixed;z-index:8;left:50%;bottom:18px;transform:translateX(-50%);background:#282638;color:#fff;border:1px solid #ffffff35;box-shadow:0 3px 12px #1e1a3a33;border-radius:8px;padding:9px 15px;max-width:calc(100vw - 25px);font-size:12px;overflow-wrap:anywhere;pointer-events:none}[hidden]{display:none!important}
 @media(min-width:1500px){.stage{padding-top:23px;padding-bottom:18px}.keyboard{margin:24px 0}.proof-bed{min-height:180px}.controls{padding:17px 20px}.field{margin-top:15px}.nav-item{min-height:34px}}
 @media(max-width:1150px){.workbench{grid-template-columns:144px minmax(0,1fr) 248px;gap:12px}.topwrap,.shell{padding-inline:18px}.cardhead,.controls{padding-inline:12px}.stage{margin:10px 9px 0;padding-inline:12px}.nav-groups{padding-inline:6px}.proof-body{grid-template-columns:minmax(95px,.7fr) minmax(0,1.3fr);padding:12px;gap:12px}.font-current{gap:6px}.hero{padding:23px 0 19px}.hero h1{font-size:29px}}
 @media(max-width:950px){.workbench{grid-template-columns:minmax(0,1fr) 252px}.library{grid-column:1/-1;display:flex;align-items:center;padding:8px 12px}.library .cardhead{border:0;padding:0;min-height:0;gap:8px}.library .cardhead h2{font-size:13px}.library-foot,.nav-groups{display:none}.mobile-groups{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11px}.mobile-groups select{width:176px;flex:auto;max-width:55vw}.hero{padding:19px 0}.stage{padding-top:15px}.hero p{font-size:12px}}
@@ -184,6 +184,15 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
   .fx-actions .btn {padding:5px 8px}
 }
 @media (max-height:550px) {.fx-proof {position:static}}
+
+/* The editable halves of a language key share one square output file. */
+.keyboard.language {gap:clamp(6px,1vw,14px);margin-block:24px}
+.language .keyrow {gap:clamp(5px,1.8cqw,14px)}
+.language .key {height:min(21cqw,88px)}
+.language-note {margin:10px 0 0;font-size:11px;line-height:1.65;color:var(--muted)}
+.icon-file {display:block;padding:7px 9px;font:11px/1.5 var(--mono);color:var(--accent-ink);background:#f5f3ff;border-radius:6px;overflow-wrap:anywhere}
+.export-layers {flex-wrap:wrap;justify-content:flex-end}
+.export-layers label {white-space:nowrap}
 </style>
 </head><body>
 <svg class="svg-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -210,7 +219,7 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
 <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
 </defs></svg>
 <header class="topbar"><div class="topwrap"><div class="brand"><span class="logomark"><svg><use href="#i-logo"/></svg></span><span><b>字键工坊</b><small>KEYTYPE STUDIO</small></span></div><span class="brand-divider"></span><span class="topcontext">皮肤设计工具</span><div class="topactions"><span class="local-badge"><i></i>本地处理</span><button id="helpOpen" class="btn quiet"><svg><use href="#i-book"/></svg>使用说明</button></div></div></header>
-<main class="shell"><section class="hero"><div><div class="eyebrow"><span class="dash"></span>GLYPH WORKSPACE <span class="edition">/ 5.0</span></div><h1>按键字图工作台</h1><p>为小艺输入法皮肤制作主文本与辅助文本，按规范导出透明字图。</p></div><div class="hero-actions"><button class="btn" id="mapOpen"><svg><use href="#i-grid"/></svg>键文对照</button><button class="btn primary" id="exportOpen"><svg><use href="#i-download"/></svg>批量导出</button></div></section>
+<main class="shell"><section class="hero"><div><div class="eyebrow"><span class="dash"></span>GLYPH WORKSPACE <span class="edition">/ 5.0</span></div><h1>按键字图工作台</h1><p>为小艺输入法皮肤制作主辅文本与语言切换图标，按规范导出透明 PNG。</p></div><div class="hero-actions"><button class="btn" id="mapOpen"><svg><use href="#i-grid"/></svg>键文对照</button><button class="btn primary" id="exportOpen"><svg><use href="#i-download"/></svg>批量导出</button></div></section>
 <div class="workbench">
 <nav class="card library" aria-labelledby="libTitle"><header class="cardhead"><h2 id="libTitle"><svg><use href="#i-dots"/></svg>资源目录</h2><span class="count" id="catalogCount"></span></header><label class="mobile-groups" for="mobileGroup">选择资源分组<select id="mobileGroup"></select></label><div id="navGroups" class="nav-groups"></div><div class="library-foot"><svg><use href="#i-file"/></svg><span>规范要求 · 常规态资源</span></div></nav>
 <div class="center-pane"><section class="card preview-card"><header class="cardhead"><h2><svg><use href="#i-board"/></svg>键盘预览</h2><div class="segment mode-switch" id="modeTabs" role="group" aria-label="编辑键盘模式">
@@ -220,10 +229,11 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
 <div class="preview-foot"><span><svg><use href="#i-pointer"/></svg>点击键位切换校样</span></div></section>
 <section class="card proof-card"><header class="cardhead"><h2><svg><use href="#i-cross"/></svg>单键校样</h2><div class="proof-options">
 <label class="guide-toggle" title="放大校样以便微调，取消后与预览键帽同大"><input id="zoomProof" type="checkbox" autocomplete="off">放大</label>
-<label class="guide-toggle"><input id="isolate" type="checkbox">仅看当前层</label><label class="guide-toggle"><input id="guides" type="checkbox" checked>参考线</label></div></header><div class="proof-body"><div class="proof-wrap"><div class="proof-bed" id="proofBed"><div class="proof-paper" id="proofPaper"><canvas id="proof" tabindex="0" aria-label="当前按键校样，拖动或使用方向键调整当前层的位置"></canvas><span class="guide-x"></span><span class="guide-y"></span></div></div><div class="dimension" id="proofSize" title="导出图片尺寸"></div></div><div class="proof-detail"><div class="tinycap">SELECTED KEY</div><h3 id="keyName"></h3><div class="layers-list" id="layerFiles"></div><p class="info-line" id="proofStatus"></p><button id="singleExport" class="btn small"><svg><use href="#i-download"/></svg>导出当前层 PNG</button></div></div><div class="cardnote" id="dragHint"></div></section></div>
+<label class="guide-toggle"><input id="isolate" type="checkbox">仅看当前层</label><label class="guide-toggle"><input id="guides" type="checkbox" checked>参考线</label></div></header><div class="proof-body"><div class="proof-wrap"><div class="proof-bed" id="proofBed"><div class="proof-paper" id="proofPaper"><canvas id="proof" tabindex="0" aria-label="当前按键校样，拖动或使用方向键调整当前层的位置"></canvas><span class="guide-x"></span><span class="guide-y"></span></div></div><div class="dimension" id="proofSize" title="导出图片尺寸"></div></div><div class="proof-detail"><div class="tinycap">SELECTED KEY</div><h3 id="keyName"></h3><div class="layers-list" id="layerFiles"></div><p class="info-line" id="proofStatus"></p><button id="singleExport" class="btn small"><svg><use href="#i-download"/></svg><span id="singleLabel">导出当前层 PNG</span></button></div></div><div class="cardnote" id="dragHint"></div></section></div>
 <aside class="card inspector"><header class="cardhead"><h2><svg><use href="#i-sliders"/></svg>字图设置</h2><span class="editing-mode" id="editingMode">浅色模式</span></header><section class="controls fontbox"><div class="section-title"><h3>字库</h3><span>两种模式共用字库</span></div><button class="dropzone" id="fontPick"><span class="font-icon">Aa</span><span class="drop-copy"><b>导入字体文件</b><small>点选或拖入字体 / ZIP 包</small></span><svg><use href="#i-upload"/></svg></button><input id="fontInput" type="file" accept=".ttf,.otf,.woff,.woff2,.zip" hidden multiple><div class="font-current"><label for="fontSelect">当前字体</label><select id="fontSelect"><option value="system">系统默认</option></select></div><p class="font-status" id="fontStatus" role="status"></p></section>
-<section class="controls stylebox"><div class="section-title"><h3>图层样式</h3><label class="sr-only" for="scope">样式作用范围</label><select id="scope" class="scope"><option value="group">作用于本组</option><option value="key">仅此键</option><option value="all">作用于所有组</option></select></div><div class="segment" id="roleTabs" aria-label="正在编辑的图层"><button data-role="main">主文本</button><button data-role="sub">辅助文本</button></div>
-<div class="field"><label for="legend">键面文字 <small>仅此键</small></label><input id="legend" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="留空则跳过本层"></div>
+<section class="controls stylebox"><div class="section-title"><h3>图层样式</h3><label class="sr-only" for="scope">样式作用范围</label><select id="scope" class="scope"><option value="group">作用于本组</option><option value="key">仅此键</option><option value="all">作用于所有组</option></select></div><div class="segment" id="roleTabs" aria-label="正在编辑的图层"><button data-role="main">主文本</button><button data-role="sub">辅助文本</button><button data-role="lead" hidden>左侧大字</button><button data-role="trail" hidden>右侧小字</button></div>
+<p class="language-note" id="languageNote" hidden>左右文字分别调整，合成一张图标。斜杠可在右侧文字中修改或删除。</p>
+<div class="field"><label for="legend"><span id="legendTitle">键面文字</span> <small>仅此键</small></label><input id="legend" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="留空则跳过本层"></div>
 <div class="field"><div class="labelline"><label for="colorHex">字体颜色</label><span class="unit">HEX</span></div><div class="colorline"><label class="color-chip" title="打开调色板"><input id="colorPick" type="color" aria-label="打开字体颜色选择器"></label><input id="colorHex" type="text" maxlength="7" spellcheck="false" aria-label="字体颜色十六进制值"><div id="swatches" class="swatches"></div></div></div>
 <button type="button" id="fxOpen" aria-haspopup="dialog" class="fx-open"><span class="fx-icon" aria-hidden="true">fx</span><b>图层效果</b><span id="fxSummary"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <p id="fxColorHint" hidden></p>
@@ -262,11 +272,19 @@ dialog{padding:0;color:var(--ink);background:white;border:1px solid #d9d9e5;bord
   </footer>
 </dialog>
 
-<dialog id="exportDialog" aria-labelledby="exportTitle"><div class="dialog-head"><div><div class="eyebrow">EXPORT ASSETS</div><h2 id="exportTitle">批量导出字图</h2></div><button class="iconbtn" data-close aria-label="关闭导出窗口"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">所选图层同时导出两套透明 PNG。浅色字图放在 <code>base/</code>，深色字图放在 <code>dark/</code>，两个目录使用相同的资源命名。</p><fieldset id="exportSettings"><legend class="sr-only">导出范围</legend><div class="section-title"><h3>选择分组</h3><div class="quick-choices"><button type="button" class="textbtn" data-pick="current">本组</button><button type="button" class="textbtn" data-pick="core">常用七组</button><button type="button" class="textbtn" data-pick="all">全选</button></div></div><div class="export-groups" id="exportGroups"></div><div class="section-title"><h3>导出图层</h3><div class="export-layers"><label><input type="checkbox" id="expMain" checked> 主文本</label><label><input type="checkbox" id="expSub" checked> 辅助文本</label></div></div></fieldset><div class="export-stats" id="exportStats" aria-live="polite"></div><div id="exportIssues" class="issue-list"></div><p class="export-status" id="exportStatus" role="status"></p><progress id="exportProgress" value="0" max="1" hidden></progress></div><div class="dialog-actions"><button class="btn" data-close>关闭</button><button class="btn primary" id="exportGo"><svg><use href="#i-download"/></svg><span>下载 ZIP</span></button></div></dialog>
-<dialog id="mapDialog" aria-labelledby="mapTitle"><div class="dialog-head"><div><div class="eyebrow">KEY MAPPING</div><h2 id="mapTitle">键文对照</h2></div><button class="iconbtn" data-close aria-label="关闭键文对照"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">只改图片上显示的文字，不改文件名。空白图层不导出；「—」表示规范没有这一层。</p><label class="map-select">资源分组<select id="mapGroup"></select></label><p class="map-note" id="mapNote"></p><div class="table-wrap"><table><thead><tr><th>表内换肤项</th><th>主文本</th><th>辅助文本</th></tr></thead><tbody id="mapRows"></tbody></table></div></div><div class="dialog-actions"><span class="muted">可从表格粘贴主、辅两列 · 修改即生效</span><button class="btn primary" data-close>完成</button></div></dialog>
-<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><div class="eyebrow">STUDIO NOTES</div><h2 id="helpTitle">工作台使用说明</h2></div><button class="iconbtn" data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll help-content"><h3>01　选模式与字库</h3><p>在键盘预览上方选择浅色或深色模式。键文、颜色、字号、对齐和偏移按模式独立编辑。切换时会保留所选键位和图层。</p><p>两种模式共用已导入的 TTF、OTF、WOFF、WOFF2 或 ZIP 字库。深色模式默认跟随浅色字体，也可在「当前字体」里另选。刷新后需重新导入字体。</p><h3>02　排主字和辅助字</h3><p>点击预览键帽或文件名选层。「键面文字」只改一个键；字号、颜色、对齐和偏移默认改本组同类图层，也可切换为「仅此键」或「所有组」。范围内修改的属性会覆盖该属性原来的单键微调。</p><p>单键校样默认与选中的预览键帽同大。勾选「放大」可放大校样，不改变导出尺寸。拖动校样或用方向键微调当前层，Shift + 方向键移动 10 px。X 向右、Y 向下。预览键帽、参考线和棋盘底纹不会导出。</p><h3>03　添加图层效果</h3><p>点击「字体颜色」下的「图层效果」。勾选效果开关后，可叠加描边、斜面和浮雕、内外发光、内阴影、投影、光泽、颜色、渐变或图案。点击效果名称或调整参数会启用该项，取消勾选可关闭。混合选项中的「填充不透明度」调到 0% 可制作空心字。</p><p>顶部预设会替换当前效果组合，不改变字色、字号和位置。可以复制效果，再粘贴到其他键、图层或模式。预览背景不会导出。点「应用效果」后才会写入所选范围，取消则不保存。发光和投影不会扩大规范画布，若提示裁切，可调小效果或挪动文字。</p><h3>04　核对并导出</h3><p>文件名、最大分辨率、大小上限逐项取自《资源文件命名规范.xlsx》的「规范要求」表。PNG 按表中最大画布输出；每张单独检查边界和大小。这里只生成常规态文字资源，不生成完整皮肤安装包。</p><p>表中没有逐键规定所有实显文字；26 键和 9 键字母参考设计示意；14 键辅助字、笔画等是可编辑预设，不是规范强制值。九键笔画的 8、9 键默认使用半角冒号和分号。键文对照支持从表格粘贴两列。</p><div class="preset-tools"><h3>备份我的设置</h3><p>保存一份方案 JSON 即可备份两种模式的键文、字号、颜色、对齐、位置和图层效果（含自定义图案）。旧版单模式方案会载入浅色模式。自定义字体需单独导入。</p><div><button class="btn small" id="savePreset">保存方案 JSON</button><button class="btn small" id="loadPreset">载入方案 JSON</button><input id="presetInput" hidden type="file" accept=".json"></div></div></div><div class="dialog-actions"><button class="btn primary" data-close>开始制作</button></div></dialog>
+<dialog id="exportDialog" aria-labelledby="exportTitle"><div class="dialog-head"><div><div class="eyebrow">EXPORT ASSETS</div><h2 id="exportTitle">批量导出字图</h2></div><button class="iconbtn" data-close aria-label="关闭导出窗口"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">所选资源同时导出两套透明 PNG。浅色字图放在 <code>base/</code>，深色字图放在 <code>dark/</code>，两个目录使用相同的资源命名。</p><fieldset id="exportSettings"><legend class="sr-only">导出范围</legend><div class="section-title"><h3>选择分组</h3><div class="quick-choices"><button type="button" class="textbtn" data-pick="current">本组</button><button type="button" class="textbtn" data-pick="core">常用七组</button><button type="button" class="textbtn" data-pick="all">全选</button></div></div><div class="export-groups" id="exportGroups"></div><div class="section-title"><h3>导出图层</h3><div class="export-layers"><label><input type="checkbox" id="expMain" checked> 主文本</label><label><input type="checkbox" id="expSub" checked> 辅助文本</label><label hidden><input type="checkbox" id="expIcon" checked> 图标</label></div></div></fieldset><div class="export-stats" id="exportStats" aria-live="polite"></div><div id="exportIssues" class="issue-list"></div><p class="export-status" id="exportStatus" role="status"></p><progress id="exportProgress" value="0" max="1" hidden></progress></div><div class="dialog-actions"><button class="btn" data-close>关闭</button><button class="btn primary" id="exportGo"><svg><use href="#i-download"/></svg><span>下载 ZIP</span></button></div></dialog>
+<dialog id="mapDialog" aria-labelledby="mapTitle"><div class="dialog-head"><div><div class="eyebrow">KEY MAPPING</div><h2 id="mapTitle">键文对照</h2></div><button class="iconbtn" data-close aria-label="关闭键文对照"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll"><p class="dialog-intro">只改图片上显示的文字，不改文件名。空白图层不导出；「—」表示规范没有这一层。</p><label class="map-select">资源分组<select id="mapGroup"></select></label><p class="map-note" id="mapNote"></p><div class="table-wrap"><table><thead><tr><th>表内换肤项</th><th id="mapFirst">主文本</th><th id="mapSecond">辅助文本</th></tr></thead><tbody id="mapRows"></tbody></table></div></div><div class="dialog-actions"><span class="muted">可从表格粘贴两列文字 · 修改即生效</span><button class="btn primary" data-close>完成</button></div></dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-head"><div><div class="eyebrow">STUDIO NOTES</div><h2 id="helpTitle">工作台使用说明</h2></div><button class="iconbtn" data-close aria-label="关闭说明"><svg><use href="#i-x"/></svg></button></div><div class="dialog-scroll help-content"><h3>01　选模式与字库</h3><p>在键盘预览上方选择浅色或深色模式。键文、颜色、字号、对齐和偏移按模式独立编辑。切换时会保留所选键位和图层。</p><p>两种模式共用已导入的 TTF、OTF、WOFF、WOFF2 或 ZIP 字库。深色模式默认跟随浅色字体，也可在「当前字体」里另选。刷新后需重新导入字体。</p><h3>02　排主字和辅助字</h3><p>点击预览键帽或文件名选层。「键面文字」只改一个键；字号、颜色、对齐和偏移默认改本组同类图层，也可切换为「仅此键」或「所有组」。范围内修改的属性会覆盖该属性原来的单键微调。</p><p>单键校样默认与选中的预览键帽同大。勾选「放大」可放大校样，不改变导出尺寸。拖动校样或用方向键微调当前层，Shift + 方向键移动 10 px。X 向右、Y 向下。预览键帽、参考线和棋盘底纹不会导出。</p><h3>语言切换图标</h3><p>在「扩展资源 → 语言切换图标」中选择方向。左大右小是排版预设，字号、颜色、位置和效果可分别调整。右侧的斜杠也可编辑。两侧使用独立样式，不跟随其他分组的主辅文本。默认调整同侧的全部 8 个图标，也可选「仅此键」。</p><p>「仅看当前层」只影响校样，导出图标始终合并两侧。一侧留空时另一侧自动居中，两侧都留空则跳过。「批量导出 → 本组」可生成浅色、深色各 8 张。</p><h3>03　添加图层效果</h3><p>点击「字体颜色」下的「图层效果」。勾选效果开关后，可叠加描边、斜面和浮雕、内外发光、内阴影、投影、光泽、颜色、渐变或图案。点击效果名称或调整参数会启用该项，取消勾选可关闭。混合选项中的「填充不透明度」调到 0% 可制作空心字。</p><p>顶部预设会替换当前效果组合，不改变字色、字号和位置。可以复制效果，再粘贴到其他键、图层或模式。预览背景不会导出。点「应用效果」后才会写入所选范围，取消则不保存。发光和投影不会扩大规范画布，若提示裁切，可调小效果或挪动文字。</p><h3>04　核对并导出</h3><p>文件名、最大分辨率和大小上限来自<a href="https://developer.huawei.com/consumer/cn/doc/content/keyboard_designguide_filesname-0000002801098965" target="_blank" rel="noopener noreferrer">华为「资源文件命名规范」</a>附件中的「规范要求」表。PNG 按表中最大画布输出；每张单独检查边界和大小。这里只生成常规态文字和语言切换图标，不生成完整皮肤安装包。</p><p>表中没有逐键规定所有实显文字；26 键和 9 键字母参考设计示意；14 键辅助字、笔画等是可编辑预设，不是规范强制值。九键笔画的 8、9 键默认使用半角冒号和分号。键文对照支持从表格粘贴两列。</p><div class="preset-tools"><h3>备份我的设置</h3><p>保存一份方案 JSON 即可备份两种模式的键文、字号、颜色、对齐、位置和图层效果（含自定义图案）。旧版单模式方案会载入浅色模式。自定义字体需单独导入。</p><div><button class="btn small" id="savePreset">保存方案 JSON</button><button class="btn small" id="loadPreset">载入方案 JSON</button><input id="presetInput" hidden type="file" accept=".json"></div></div></div><div class="dialog-actions"><button class="btn primary" data-close>开始制作</button></div></dialog>
 <div id="toast" class="toast" role="status" hidden></div><noscript>请启用 JavaScript 以使用字体预览和 PNG 导出。</noscript>
 <script type="application/json" id="assetCatalog">[
+  ["language","cn_en","icon","语言切换（中/英）","switch_cn_en_normal_icon",112,112,500,16,"中/英"],
+  ["language","en_cn","icon","语言切换（英/中）","switch_en_cn_normal_icon",112,112,500,17,"英/中"],
+  ["language","pen_en","icon","语言切换（笔/英）","switch_pen_en_normal_icon",112,112,500,18,"笔/英"],
+  ["language","en_pen","icon","语言切换（英/笔）","switch_en_pen_normal_icon",112,112,500,19,"英/笔"],
+  ["language","five_en","icon","语言切换（五/英）","switch_five_en_normal_icon",112,112,500,20,"五/英"],
+  ["language","en_five","icon","语言切换（英/五）","switch_en_five_normal_icon",112,112,500,21,"英/五"],
+  ["language","double_en","icon","语言切换（双/英）","switch_double_en_normal_icon",112,112,500,22,"双/英"],
+  ["language","en_double","icon","语言切换（英/双）","switch_en_double_normal_icon",112,112,500,23,"英/双"],
   ["26-upper","q","main","q","26key_q_normal_title_image",140,224,500,61,"Q"],
   ["26-upper","q","sub","q","26key_q_normal_sub_title_image",140,224,500,62,"1"],
   ["26-upper","w","main","w","26key_w_normal_title_image",140,224,500,67,"W"],
@@ -1231,17 +1249,37 @@ function createEffectEditor(options) {
 'use strict';
 const $=id=>document.getElementById(id), el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const icon=id=>{const n=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS(n.namespaceURI,'use');u.setAttribute('href','#i-'+id);n.setAttribute('aria-hidden','true');n.append(u);return n;};
-const say=(id,msg)=>$(id).textContent=msg, roleName={main:'主文本',sub:'辅助文本'}, scopeName={key:'此键',group:'本组',all:'所有组'};
-const sections=[['26 键','QWERTY',[['26-upper','大写字母'],['26-lower','小写字母'],['26-extra','功能与标点']]],['14 键','DUAL',[['14-upper','大写字母'],['14-lower','小写字母'],['14-extra','功能与标点']]],['9 键','T9',[['9-alpha','字母'],['9-number','数字'],['9-strokes','笔画'],['9-extra','功能与标点']]],['扩展资源','MORE',[['hand','手写面板'],['symbol','符号面板'],['candidates','候选词展开页']]]];
+const say=(id,msg)=>$(id).textContent=msg, roleName={main:'主文本',sub:'辅助文本',lead:'左侧大字',trail:'右侧小字',icon:'语言切换图标'}, scopeName={key:'此键',group:'本组',all:'所有组'};
+const sections=[['26 键','QWERTY',[['26-upper','大写字母'],['26-lower','小写字母'],['26-extra','功能与标点']]],['14 键','DUAL',[['14-upper','大写字母'],['14-lower','小写字母'],['14-extra','功能与标点']]],['9 键','T9',[['9-alpha','字母'],['9-number','数字'],['9-strokes','笔画'],['9-extra','功能与标点']]],['扩展资源','MORE',[['language','语言切换图标'],['hand','手写面板'],['symbol','符号面板'],['candidates','候选词展开页']]]];
 const core=new Set(['26-upper','26-lower','14-upper','14-lower','9-alpha','9-number','9-strokes']);
-const groups=new Map();for(const [section,code,items] of sections)for(const [id,title] of items)groups.set(id,{id,title,section,code,full:section==='扩展资源'?title:`${section} · ${title}`,assets:[],keys:new Map()});
+const groups=new Map();for(const [section,code,items] of sections)for(const [id,title] of items)groups.set(id,{id,title,section,code,full:section==='扩展资源'?title:`${section} · ${title}`,assets:[],layers:[],keys:new Map()});
 const assets=JSON.parse($('assetCatalog').textContent).map(([group,key,role,label,name,w,h,kb,row,text])=>({group,key,role,label,name,w,h,kb,row,text}));
-const byName=new Map(assets.map(a=>[a.name,a]));for(const a of assets){const g=groups.get(a.group);g.assets.push(a);if(!g.keys.has(a.key))g.keys.set(a.key,{id:a.key,group:a.group,label:a.label});g.keys.get(a.key)[a.role]=a;}
+// Keep the export catalog one-to-one with the workbook. Each icon has two
+// editable parts, but their internal IDs never become filenames.
+const byName = new Map(assets.map(a=>[a.name,a])), byLayer = new Map();
+const textRoles = ['main','sub'], iconRoles = ['lead','trail'];
+const rolesOf = g => g.id==='language' ? iconRoles : textRoles;
+const firstRole = k => k.icon ? 'lead' : k.main ? 'main' : 'sub';
+const outputOf = k => k.icon || k.main || k.sub;
+for (const asset of assets) {
+  const g = groups.get(asset.group);
+  g.assets.push(asset);
+  if (!g.keys.has(asset.key)) g.keys.set(asset.key,{id:asset.key,group:g.id,label:asset.label});
+  const key = g.keys.get(asset.key);
+  key[asset.role] = asset;
+  if (asset.role==='icon') {
+    const slash = asset.text.indexOf('/');
+    key.lead = {...asset,role:'lead',name:asset.name+'#lead',text:asset.text.slice(0,slash)};
+    key.trail = {...asset,role:'trail',name:asset.name+'#trail',text:asset.text.slice(slash)};
+    g.layers.push(key.lead,key.trail);
+  } else g.layers.push(asset);
+}
+for (const group of groups.values()) for (const layer of group.layers) byLayer.set(layer.name,layer);
 const qRows=['qwertyuiop','asdfghjkl','zxcvbnm'].map(s=>[...s]), dualRows=[['qw','er','ty','ui','op'],['as','df','gh','jk','l'],['zx','cv','bn','m']], nineRows=[['1','2','3'],['4','5','6'],['7','8','9']];
 function rowsOf(g){if(g.id.match(/^26-(upper|lower)$/))return qRows;if(g.id.match(/^14-(upper|lower)$/))return dualRows;if(['9-alpha','9-number','9-strokes'].includes(g.id))return g.id==='9-number'?[...nineRows,['0']]:nineRows;const ids=[...g.keys.keys()],rows=[];for(let i=0;i<ids.length;i+=4)rows.push(ids.slice(i,i+4));return rows;}
 const modes = {
-  base: {label:'浅色模式', main:'#26283A', sub:'#645B7B'},
-  dark: {label:'深色模式', main:'#FFFFFF', sub:'#CEC8DE'}
+  base: {label:'浅色模式', main:'#26283A', sub:'#645B7B', lead:'#26283A', trail:'#777986'},
+  dark: {label:'深色模式', main:'#FFFFFF', sub:'#CEC8DE', lead:'#FFFFFF', trail:'#B9BDCC'}
 };
 const modeIds = Object.keys(modes);
 const blankSettings = () => ({groups:{}, keys:{}, text:{}});
@@ -1254,7 +1292,9 @@ function legend(asset, mode = view.mode) {
 }
 function defaultStyle(a, mode) {
   let size;
-  if (a.role === 'sub') size = a.group.startsWith('14-') ? 30 : 34;
+  if (a.role === 'lead') size = 50;
+  else if (a.role === 'trail') size = 32;
+  else if (a.role === 'sub') size = a.group.startsWith('14-') ? 30 : 34;
   else if (/^26-(upper|lower)$/.test(a.group)) size = 90;
   else if (/^14-(upper|lower)$/.test(a.group)) size = 70;
   else if (a.group === '9-alpha') size = 68;
@@ -1273,15 +1313,15 @@ function style(asset, mode = view.mode) {
 const validators={...GlyphEffects.validators,size:n=>Number.isInteger(n)&&n>=4&&n<=256,x:n=>Number.isInteger(n)&&Math.abs(n)<=512,y:n=>Number.isInteger(n)&&Math.abs(n)<=512,color:n=>typeof n==='string'&&/^#[\da-f]{6}$/i.test(n),align:n=>['left','center','right'].includes(n)};
 function sanitizeSettings(input){
   if(!input||![input.groups,input.keys,input.text].every(v=>v&&typeof v==='object'&&!Array.isArray(v)))throw Error('方案缺少分组、键位或键文设置。');
-  const out=blankSettings(),validGroups=new Set(assets.map(sKey));
-  for(const type of ['groups','keys'])for(const [id,d] of Object.entries(input[type])){if(!(type==='groups'?validGroups.has(id):byName.has(id)))continue;if(!d||typeof d!=='object')throw Error('样式数据无效。');const obj={};for(const [k,check] of Object.entries(validators))if(Object.hasOwn(d,k)){if(!check(d[k]))throw Error('方案含无效的样式值：'+k);obj[k]=d[k];}out[type][id]=obj;}
-  for(const [name,t] of Object.entries(input.text))if(byName.has(name)){if(typeof t!=='string'||t.length>40||/[\r\n\0]/.test(t))throw Error('键面文字格式无效。');out.text[name]=t;}return out;
+  const out=blankSettings(),validGroups=new Set(Array.from(byLayer.values(),sKey));
+  for(const type of ['groups','keys'])for(const [id,d] of Object.entries(input[type])){if(!(type==='groups'?validGroups.has(id):byLayer.has(id)))continue;if(!d||typeof d!=='object')throw Error('样式数据无效。');const obj={};for(const [k,check] of Object.entries(validators))if(Object.hasOwn(d,k)){if(!check(d[k]))throw Error('方案含无效的样式值：'+k);obj[k]=d[k];}out[type][id]=obj;}
+  for(const [name,t] of Object.entries(input.text))if(byLayer.has(name)){if(typeof t!=='string'||t.length>40||/[\r\n\0]/.test(t))throw Error('键面文字格式无效。');out.text[name]=t;}return out;
 }
 function setText(a,t){const settings=settingsByMode[view.mode];if(t===a.text)delete settings.text[a.name];else settings.text[a.name]=t;}
 function applyStyle(changes){const settings=settingsByMode[view.mode],a=activeAsset();if(!a)return;const props=Object.keys(changes);if(props.some(p=>!validators[p]?.(changes[p])))return;
   if(view.scope==='key')Object.assign(settings.keys[a.name]??={},changes);
-  else {const target=view.scope==='group'?[activeGroup()]:[...groups.values()];for(const g of target){const layer=g.assets.filter(b=>b.role===a.role);if(!layer.length)continue;Object.assign(settings.groups[g.id+'/'+a.role]??={},changes);for(const b of layer){const o=settings.keys[b.name];if(!o)continue;for(const p of props)delete o[p];if(!Object.keys(o).length)delete settings.keys[b.name];}}}updateControls();schedulePaint();}
-function resetStyle(){const settings=settingsByMode[view.mode],a=activeAsset(),target=view.scope==='key'?[a]:(view.scope==='all'?assets:activeGroup().assets).filter(b=>b.role===view.role);if(view.scope==='all'&&!confirm('还原'+modes[view.mode].label+'下所有分组的'+roleName[view.role]+'样式？'))return;for(const b of target){delete settings.keys[b.name];if(view.scope!=='key')delete settings.groups[sKey(b)];}updateControls();schedulePaint();toast(view.scope==='key'?'此键已恢复使用分组样式':'已还原所选范围的图层样式');}
+  else {const target=view.scope==='group'?[activeGroup()]:[...groups.values()];for(const g of target){const layer=g.layers.filter(b=>b.role===a.role);if(!layer.length)continue;Object.assign(settings.groups[g.id+'/'+a.role]??={},changes);for(const b of layer){const o=settings.keys[b.name];if(!o)continue;for(const p of props)delete o[p];if(!Object.keys(o).length)delete settings.keys[b.name];}}}updateControls();schedulePaint();}
+function resetStyle(){const settings=settingsByMode[view.mode],a=activeAsset(),target=view.scope==='key'?[a]:(view.scope==='all'?[...byLayer.values()]:activeGroup().layers).filter(b=>b.role===view.role);if(view.scope==='all'&&!confirm('还原'+modes[view.mode].label+'下所有分组的'+roleName[view.role]+'样式？'))return;for(const b of target){delete settings.keys[b.name];if(view.scope!=='key')delete settings.groups[sKey(b)];}updateControls();schedulePaint();toast(view.scope==='key'?'此键已恢复使用分组样式':'已还原所选范围的图层样式');}
 let toastTimer;function toast(msg){const n=$('toast');n.textContent=msg;n.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.hidden=true,3500);}
 function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 const familySystem='"Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif';let busyFont=false,busyExport=false;let fontCount=0;const fontList=new Map();
@@ -1304,30 +1344,79 @@ function layout(a,ctx=measure,mode=view.mode,s=style(a,mode)){const t=legend(a,m
   const empty=!t.trim(),bounds={l:x-left,r:x+right,t:y-ascent,b:y+descent};
   return {t,s,x,y,font:ctx.font,empty,bounds,clipped:!empty&&(bounds.l<-.01||bounds.r>a.w+.01||bounds.t<-.01||bounds.b>a.h+.01)};
 }
-function drawLayer(ctx,asset,mode=view.mode,overrides) {
-  const s = Object.assign(style(asset,mode),overrides);
-  // Keep the original device-resolution vector path for plain text. Effects
-  // use PNG-space metrics even when the destination context is scaled.
-  const effects = GlyphEffects.enabled(s);
-  const layer = layout(asset,effects || !ctx ? measure : ctx,mode,s);
+function paintLayer(ctx,asset,layer) {
   if (!layer.empty) {
-    if (effects) GlyphEffects.draw(ctx,layer,asset);
-    else if (ctx) { ctx.fillStyle = s.color; ctx.fillText(layer.t,layer.x,layer.y); }
+    if (GlyphEffects.enabled(layer.s)) GlyphEffects.draw(ctx,layer,asset);
+    else if (ctx) {
+      ctx.font=layer.font; ctx.textAlign='left'; ctx.textBaseline='alphabetic'; ctx.direction='ltr';
+      ctx.fillStyle=layer.s.color;
+      ctx.fillText(layer.t,layer.x,layer.y);
+    }
   }
   return layer;
 }
+function drawLayer(ctx,asset,mode=view.mode,overrides) {
+  const s = Object.assign(style(asset,mode),overrides);
+  // Plain keyboard text remains at device resolution to preserve thin strokes.
+  return paintLayer(ctx,asset,layout(asset,GlyphEffects.enabled(s) || !ctx ? measure : ctx,mode,s));
+}
+
+// Use ink widths rather than advance widths so that an imported font's side
+// bearings cannot open a large gap around the slash. Offsets move just one run.
+function drawIcon(ctx,asset,mode,editRole,overrides,isolated=false) {
+  const key = groups.get(asset.group).keys.get(asset.key);
+  const parts = iconRoles.map(role=>{
+    const part=key[role], s=style(part,mode), t=legend(part,mode);
+    if (role===editRole) Object.assign(s,overrides);
+    measure.font = `${s.size}px ${fontFamily(mode)}`;
+    measure.textAlign='left'; measure.textBaseline='alphabetic'; measure.direction='ltr';
+    const m=measure.measureText(t), empty=!t.trim();
+    const width=empty ? 0 : m.actualBoundingBoxLeft+m.actualBoundingBoxRight;
+    const height=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+    return {part,t,s,empty,m,width,height,font:measure.font};
+  });
+  const both=parts.every(p=>!p.empty), gap=both ? 4 : 0;
+  let cursor=(asset.w-parts[0].width-parts[1].width-gap)/2;
+  const bounds={l:Infinity,t:Infinity,r:-Infinity,b:-Infinity};
+  const out={empty:true,invisible:true,clipped:false,effectClipped:false,clippedRoles:[],bounds};
+  for (const p of parts) {
+    const {s,m,part,width,height}=p;
+    const left=cursor+s.x;
+    const top=(asset.h-height)/2+s.y+(both && part.role==='trail' ? 6 : 0);
+    cursor+=width+gap;
+    if (p.empty || (isolated && part.role!==editRole)) continue;
+    p.x=left+m.actualBoundingBoxLeft;
+    p.y=top+m.actualBoundingBoxAscent;
+    p.bounds={l:left,t:top,r:left+width,b:top+height};
+    paintLayer(ctx,part,p);
+    out.empty=false;
+    if (!p.invisible) out.invisible=false;
+    bounds.l=Math.min(bounds.l,left); bounds.t=Math.min(bounds.t,top);
+    bounds.r=Math.max(bounds.r,p.bounds.r); bounds.b=Math.max(bounds.b,p.bounds.b);
+    if (left<-.01 || top<-.01 || p.bounds.r>asset.w+.01 || p.bounds.b>asset.h+.01) {
+      out.clipped=true; out.clippedRoles.push(part.role);
+    }
+    if (p.effectClipped) {out.effectClipped=true; out.issueRole ??= part.role;}
+  }
+  if (out.clipped) out.issueRole=out.clippedRoles[0];
+  if (out.empty) out.bounds={l:0,t:0,r:0,b:0};
+  return out;
+}
+function drawAsset(ctx,asset,mode=view.mode) {
+  return asset.role==='icon' ? drawIcon(ctx,asset,mode) : drawLayer(ctx,asset,mode);
+}
 function sizeCanvas(c,w,h){if(c.width!==w)c.width=w;if(c.height!==h)c.height=h;const ctx=c.getContext('2d');ctx.clearRect(0,0,w,h);return ctx;}
 function drawKey(canvas, key, previewBounds) {
-  const asset = key.main || key.sub;
+  const asset = outputOf(key);
   // Render previews at device resolution so thin strokes survive dragging.
   const width = previewBounds ? Math.max(1, Math.round(previewBounds.width * devicePixelRatio)) : asset.w;
   const height = previewBounds ? Math.max(1, Math.round(previewBounds.height * devicePixelRatio)) : asset.h;
   const ctx = sizeCanvas(canvas, width, height);
-  for (const layer of [key.main, key.sub]) {
+  for (const layer of key.icon ? [key.icon] : [key.main, key.sub]) {
     if (!layer) continue;
     ctx.save();
     ctx.scale(width / layer.w, height / layer.h);
-    drawLayer(ctx, layer);
+    drawAsset(ctx, layer);
     ctx.restore();
   }
 }
@@ -1341,7 +1430,7 @@ function paint() {
     const bounds = button.getBoundingClientRect();
     if (key === selected) capBounds = bounds;
     drawKey(canvas, key, bounds);
-    const empty = ![key.main, key.sub].some(layer => layer && legend(layer).trim());
+    const empty = !rolesOf(group).some(role => key[role] && legend(key[role]).trim());
     const hint = button.querySelector('.empty-key');
     if (empty && !hint) button.append(el('span', 'empty-key', '待填'));
     else if (!empty) hint?.remove();
@@ -1351,10 +1440,14 @@ function paint() {
   paper.style.setProperty('--cap-width', `${capBounds.width}px`);
   paper.style.setProperty('--cap-height', `${capBounds.height}px`);
   paper.classList.toggle('isolated', isolated);
-  if (isolated) drawLayer(sizeCanvas(proof, asset.w, asset.h), asset);
+  if (isolated && selected.icon) drawIcon(sizeCanvas(proof,asset.w,asset.h),selected.icon,view.mode,view.role,null,true);
+  else if (isolated) drawLayer(sizeCanvas(proof, asset.w, asset.h), asset);
   else drawKey(proof, selected, $('zoomProof').checked ? null : capBounds);
-  const result = drawLayer(null,asset);
-  const warning = result.empty ? '此层未填文字，导出时跳过。' :
+  const result = drawAsset(null,selected.icon || asset);
+  const warning = selected.icon && result.empty ? '两侧均未填文字，导出时跳过此图标。' :
+    selected.icon && result.clipped ? (result.clippedRoles.length===2 ? '左右两侧均' : roleName[result.issueRole])+'越界，请调整字号或偏移。' :
+    selected.icon && result.invisible ? '图标完全透明，导出时跳过。' :
+    result.empty ? '此层未填文字，导出时跳过。' :
     result.clipped ? '当前层文字超出画布，请减小字号或调整偏移。' :
     result.invisible ? '此层完全透明，请调整不透明度或效果。' :
     result.effectClipped ? '部分效果超出画布，导出时会裁切。' : '';
@@ -1364,9 +1457,20 @@ function paint() {
 }
 function initNavigation(){const nav=$('navGroups');for(const [section,code,items] of sections){const div=el('div','nav-section'),head=el('div','nav-label');head.append(el('span','',section),el('span','',code));div.append(head);for(const [id,title] of items){const g=groups.get(id),btn=el('button','nav-item');btn.dataset.group=id;btn.append(el('span','',title),el('span','num',g.assets.length));btn.setAttribute('aria-label',g.full+'，'+g.assets.length+' 项资源');div.append(btn);for(const sel of ['mobileGroup','mapGroup'])$(sel).add(new Option(g.full,id));}nav.append(div);}say('catalogCount',assets.length);}
 function ghost(which){const span=el('span','ghost side');span.setAttribute('aria-hidden','true');span.append(icon(which));return span;}
-function selectGroup(id,key=null,role=null){if(!groups.has(id))return;view.group=id;const g=activeGroup();const rows=rowsOf(g);view.key=key&&g.keys.has(key)?key:rows[0][0];const k=activeKey();view.role=role&&k[role]?role:k[view.role]?view.role:k.main?'main':'sub';say('layoutTitle',g.full);say('layoutCode',g.code+' / '+String(g.keys.size).padStart(2,'0'));say('stageSpec',`${g.keys.size} 键位 / ${g.assets.length} 图层`);$('mobileGroup').value=id;
+function selectGroup(id,key=null,role=null){if(!groups.has(id))return;view.group=id;const g=activeGroup();const rows=rowsOf(g);view.key=key&&g.keys.has(key)?key:rows[0][0];const k=activeKey();view.role=role&&rolesOf(g).includes(role)&&k[role]?role:k[view.role]?view.role:firstRole(k);say('layoutTitle',g.full);say('layoutCode',g.code+' / '+String(g.keys.size).padStart(2,'0'));say('stageSpec',k.icon ? `${g.assets.length} 个图标 · ${k.icon.w} × ${k.icon.h} px` : `${g.keys.size} 键位 / ${g.assets.length} 图层`);$('mobileGroup').value=id;
   for(const b of $('navGroups').querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.group===id));
   const board=$('keyboard');board.replaceChildren();board.className='keyboard '+(/^26-(upper|lower)$/.test(id)?'g26':/^14-(upper|lower)$/.test(id)?'g14':core.has(id)?'g9':'misc')+(id==='9-number'?' has-zero':'');
+  board.classList.toggle('language',!!k.icon);
+  if (k.icon && view.scope==='all') view.scope='group';
+  for (const control of [$('scope'),$('fxScope')]) {
+    const all=control.querySelector('[value="all"]');
+    all.hidden=all.disabled=!!k.icon;
+  }
+  $('alignButtons').closest('.field').hidden=!!k.icon;
+  $('languageNote').hidden=!k.icon;
+  say('legendTitle',k.icon ? '图标文字' : '键面文字');
+  $('legend').placeholder=k.icon ? '留空不绘制这一侧' : '留空则跳过本层';
+  say('singleLabel',k.icon ? '导出完整图标 PNG' : '导出当前层 PNG');
   rows.forEach((arr, i) => {
     const row = el('div','keyrow');
     const sides = i === 2 && (board.classList.contains('g26') || board.classList.contains('g14'));
@@ -1374,7 +1478,7 @@ function selectGroup(id,key=null,role=null){if(!groups.has(id))return;view.group
     for (const key of arr) {
       const item = g.keys.get(key);
       if (!item) continue;
-      const a = item.main || item.sub, b = el('button','key');
+      const a = outputOf(item), b = el('button','key');
       b.type = 'button';
       b.dataset.key = key;
       b.style.setProperty('--ratio', a.w / a.h);
@@ -1390,10 +1494,12 @@ function selectGroup(id,key=null,role=null){if(!groups.has(id))return;view.group
   });
   updateSelection();
 }
-function chooseKey(id,role){const k=activeGroup().keys.get(id);if(!k)return;view.key=id;view.role=k[role]?role:k[view.role]?view.role:k.main?'main':'sub';updateSelection();}
+function chooseKey(id,role){const k=activeGroup().keys.get(id);if(!k)return;view.key=id;view.role=k[role]?role:k[view.role]?view.role:firstRole(k);updateSelection();}
 function updateSelection(){const k=activeKey(),a=activeAsset(),g=activeGroup();for(const b of $('keyboard').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.key===k.id));const display=/^\d+-(upper|lower)$/.test(g.id)?(g.id.endsWith('upper')?k.id.toUpperCase():k.id):k.label;say('keyName',display+(core.has(g.id)&&!display.includes('键')?' 键':''));
-  $('proofPaper').style.setProperty('--ratio',a.w/a.h);say('proofSize',`${a.w} × ${a.h} px`);$('proofBed').classList.toggle('guides',$('guides').checked);const list=$('layerFiles');list.replaceChildren();for(const role of ['main','sub'])if(k[role]){const f=k[role],b=el('button','layerfile'+(role===view.role?' active':''));b.dataset.role=role;b.title=`规范要求 · 第 ${f.row} 行 · 切换到${roleName[role]}`;b.setAttribute('aria-pressed',String(role===view.role));b.append(el('b','',roleName[role]),el('code','',pngPath(view.mode,f)));list.append(b);}else{/* Missing layers are intentionally not synthesized. */}
-  for(const b of $('roleTabs').querySelectorAll('button')){b.disabled=!k[b.dataset.role];b.setAttribute('aria-pressed',String(b.dataset.role===view.role));b.title=b.disabled?'规范中没有此图层':'';}updateControls();paint();}
+  $('proofPaper').style.setProperty('--ratio',a.w/a.h);say('proofSize',`${a.w} × ${a.h} px`);$('proofBed').classList.toggle('guides',$('guides').checked);const list=$('layerFiles');list.replaceChildren();
+  if (k.icon) list.append(el('code','icon-file',pngPath(view.mode,k.icon)));
+  else for(const role of textRoles)if(k[role]){const f=k[role],b=el('button','layerfile'+(role===view.role?' active':''));b.dataset.role=role;b.title=`规范要求 · 第 ${f.row} 行 · 切换到${roleName[role]}`;b.setAttribute('aria-pressed',String(role===view.role));b.append(el('b','',roleName[role]),el('code','',pngPath(view.mode,f)));list.append(b);}else{/* Missing layers are intentionally not synthesized. */}
+  for(const b of $('roleTabs').querySelectorAll('button')){b.hidden=!rolesOf(g).includes(b.dataset.role);b.disabled=!k[b.dataset.role];b.setAttribute('aria-pressed',String(b.dataset.role===view.role));b.title=b.disabled?'规范中没有此图层':'';}updateControls();paint();}
 const effectEditor = createEffectEditor({
   $,el,
   selection() {
@@ -1403,7 +1509,9 @@ const effectEditor = createEffectEditor({
   },
   preview(canvas,effects) {
     const a = activeAsset();
-    return drawLayer(sizeCanvas(canvas,a.w,a.h),a,view.mode,effects);
+    const ctx=sizeCanvas(canvas,a.w,a.h);
+    if (activeKey().icon) return drawIcon(ctx,activeKey().icon,view.mode,view.role,effects);
+    return drawLayer(ctx,a,view.mode,effects);
   },
   commit(changes,scope) {
     view.scope = scope;
@@ -1515,26 +1623,62 @@ $('presetInput').onchange = async event => {
   } catch (err) { alert('载入失败：' + err.message); }
   finally { input.value = ''; }
 };
-function renderMap(){const g=groups.get($('mapGroup').value),body=$('mapRows');body.replaceChildren();say('mapNote',g.id==='9-strokes'?'主文本显示笔形、功能文字或标点，辅助文本默认显示对应键号。':g.id.startsWith('14-')?'14 键的键位和画布尺寸取自原表。辅助字可按皮肤修改。':'表内换肤项用于定位资源；主、辅两列是实际绘制的文字，可按皮肤修改。');for(const id of rowsOf(g).flat()){const k=g.keys.get(id),tr=el('tr'),name=el('td','',k.label);name.append(el('small','',('行 '+[k.main?.row,k.sub?.row].filter(Boolean).join(' / '))));tr.append(name);for(const role of ['main','sub']){const a=k[role],td=el('td');if(!a){td.className='no-layer';td.textContent='—';}else{const input=el('input');input.type='text';input.maxLength=40;input.autocomplete='off';input.spellcheck=false;input.value=legend(a);input.placeholder='待填 / 跳过';input.dataset.name=a.name;input.setAttribute('aria-label',g.full+' '+k.label+' '+roleName[role]);input.title=a.name+'.png';td.append(input);}tr.append(td);}body.append(tr);}}
-$('mapOpen').onclick=()=>{$('mapGroup').value=view.group;renderMap();openDialog('mapDialog');};$('mapGroup').onchange=renderMap;$('mapRows').oninput=e=>{const a=byName.get(e.target.dataset.name);if(!a)return;setText(a,e.target.value);if(a.group===view.group){updateControls();schedulePaint();}};
+function renderMap() {
+  const g=groups.get($('mapGroup').value), body=$('mapRows'), roles=rolesOf(g);
+  body.replaceChildren();
+  say('mapFirst',roleName[roles[0]]); say('mapSecond',roleName[roles[1]]);
+  say('mapNote', g.id==='language' ? '两列合为一个图标。斜杠属于右侧文字，可修改；两列都留空才跳过此图标。' :
+    g.id==='9-strokes' ? '主文本显示笔形、功能文字或标点，辅助文本默认显示对应键号。' :
+    g.id.startsWith('14-') ? '14 键的键位和画布尺寸取自原表。辅助字可按皮肤修改。' :
+    '表内换肤项用于定位资源；主、辅两列是实际绘制的文字，可按皮肤修改。');
+  for (const id of rowsOf(g).flat()) {
+    const k=g.keys.get(id), tr=el('tr'), name=el('td','',k.label);
+    const rows=k.icon ? [k.icon.row] : [k.main?.row,k.sub?.row].filter(Boolean);
+    name.append(el('small','','行 '+rows.join(' / '))); tr.append(name);
+    for (const role of roles) {
+      const a=k[role], td=el('td');
+      if (!a) {td.className='no-layer'; td.textContent='—';}
+      else {
+        const input=el('input');
+        input.type='text'; input.maxLength=40; input.autocomplete='off'; input.spellcheck=false;
+        input.value=legend(a); input.placeholder='待填 / 跳过'; input.dataset.name=a.name;
+        input.setAttribute('aria-label',g.full+' '+k.label+' '+roleName[role]);
+        input.title=(k.icon || a).name+'.png';
+        td.append(input);
+      }
+      tr.append(td);
+    }
+    body.append(tr);
+  }
+}
+$('mapOpen').onclick=()=>{$('mapGroup').value=view.group;renderMap();openDialog('mapDialog');};$('mapGroup').onchange=renderMap;$('mapRows').oninput=e=>{const a=byLayer.get(e.target.dataset.name);if(!a)return;setText(a,e.target.value);if(a.group===view.group){updateControls();schedulePaint();}};
 // Native single-cell paste stays native; TSV fills the visible key order.
 $('mapRows').addEventListener('paste',e=>{
-  const a=byName.get(e.target.dataset.name),raw=e.clipboardData?.getData('text/plain');if(!a||!raw||!/[\t\r\n]/.test(raw))return;
-  e.preventDefault();const g=groups.get(a.group),keys=rowsOf(g).flat(),start=keys.indexOf(a.key),col=a.role==='main'?0:1;
+  const a=byLayer.get(e.target.dataset.name),raw=e.clipboardData?.getData('text/plain');if(!a||!raw||!/[\t\r\n]/.test(raw))return;
+  e.preventDefault();const g=groups.get(a.group),keys=rowsOf(g).flat(),start=keys.indexOf(a.key),col=rolesOf(g).indexOf(a.role);
   const lines=raw.replace(/\r\n?/g,'\n').replace(/\n$/,'').split('\n'),changes=[];
   for(const [i,line] of lines.entries()){const cells=line.split('\t');if(i+start>=keys.length||col+cells.length>2||cells.some(t=>t.length>40)){alert('粘贴范围超出当前表格，或单格超过 40 个字符。此次未修改。');return;}
-    for(const [j,t] of cells.entries()){const k=g.keys.get(keys[start+i]),b=k[['main','sub'][col+j]];if(b)changes.push([b,t]);}}
+    for(const [j,t] of cells.entries()){const k=g.keys.get(keys[start+i]),b=k[rolesOf(g)[col+j]];if(b)changes.push([b,t]);}}
   for(const [asset,text] of changes)setText(asset,text);
   renderMap();updateControls();schedulePaint();
 });
 let exportChoice='current';
-function exportAssets(){const ids=new Set([...$('exportGroups').querySelectorAll('input:checked')].map(n=>n.value));return assets.filter(a=>ids.has(a.group)&&$(a.role==='main'?'expMain':'expSub').checked);}
+function exportAssets() {
+  const ids=new Set([...$('exportGroups').querySelectorAll('input:checked')].map(n=>n.value));
+  const filters={main:$('expMain'),sub:$('expSub'),icon:$('expIcon')};
+  const onlyIcons=ids.size===1 && ids.has('language');
+  filters.main.parentElement.hidden=filters.sub.parentElement.hidden=onlyIcons;
+  filters.icon.parentElement.hidden=!ids.has('language');
+  return assets.filter(a=>ids.has(a.group) && filters[a.role].checked);
+}
 function inspectExport() {
   const selected = exportAssets(), ready = [], empty = [], clipped = [], cropped = [];
   for (const mode of modeIds) {
     for (const asset of selected) {
       const item = {mode, asset};
-      const layer = drawLayer(null,asset,mode);
+      const layer = drawAsset(null,asset,mode);
+      item.role = layer.issueRole || asset.role;
+      if (layer.clippedRoles?.length===2) item.bothSides = true;
       if (layer.clipped) clipped.push(item);
       else if (layer.empty || layer.invisible) empty.push(item);
       else {
@@ -1550,12 +1694,13 @@ function issueLinks(title, items, open = false) {
   const details = el('details'), list = el('ul');
   details.open = open;
   details.append(el('summary', '', `${title}（${items.length}）`));
-  for (const {mode, asset} of items) {
-    const label = `${modes[mode].label} · ${groups.get(asset.group).full} / ${asset.label} · ${roleName[asset.role]}（第 ${asset.row} 行）`;
+  for (const {mode, asset, role, bothSides} of items) {
+    const label = `${modes[mode].label} · ${groups.get(asset.group).full} / ${asset.label} · ${bothSides ? '左右两侧' : roleName[role]}（第 ${asset.row} 行）`;
     const item = el('li'), button = el('button', '', label);
     button.type = 'button';
     button.dataset.issue = asset.name;
     button.dataset.mode = mode;
+    button.dataset.role = role;
     button.title = pngPath(mode, asset);
     item.append(button);
     list.append(item);
@@ -1585,7 +1730,7 @@ $('exportIssues').onclick = event => {
   const asset = byName.get(button.dataset.issue);
   $('exportDialog').close();
   view.scope = 'key';
-  selectMode(button.dataset.mode, asset.group, asset.key, asset.role);
+  selectMode(button.dataset.mode, asset.group, asset.key, button.dataset.role);
   $('legend').focus();
 };
 function chooseExport(which){exportChoice=which;for(const n of $('exportGroups').querySelectorAll('input'))n.checked=which==='all'||(which==='core'?core.has(n.value):n.value===view.group);refreshExport();}
@@ -1594,7 +1739,7 @@ $('exportOpen').onclick=()=>{if(exportChoice==='current')chooseExport('current')
 function pngBlob(canvas){return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('浏览器未能编码 PNG。')),'image/png'));}
 async function makePng(asset, mode) {
   const canvas = el('canvas'), ctx = sizeCanvas(canvas, asset.w, asset.h);
-  const layer = drawLayer(ctx, asset, mode);
+  const layer = drawAsset(ctx, asset, mode);
   if (layer.empty || layer.invisible || layer.clipped) throw Error(pngPath(mode, asset) + ' 的键文为空、全透明或超出画布，请先修正。');
   const blob = await pngBlob(canvas);
   if (blob.size > asset.kb * 1024) throw Error(pngPath(mode, asset) + ' 超过 ' + asset.kb + ' KB。');
@@ -1602,7 +1747,7 @@ async function makePng(asset, mode) {
 }
 $('singleExport').onclick = async () => {
   if (busyFont || busyExport) return;
-  const asset = activeAsset(), mode = view.mode;
+  const asset = activeKey().icon || activeAsset(), mode = view.mode;
   try {
     const blob = await makePng(asset, mode);
     saveBlob(blob, asset.name + '.png');
